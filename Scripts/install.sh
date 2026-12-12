@@ -4,7 +4,9 @@
 set -eu
 
 APPCAST_URL="https://qampanion.com/releases/appcast.xml"
-LATEST_DMG_URL="https://github.com/qampanion/qampanion/releases/latest/download/Qampanion.dmg"
+DMG_URL_PREFIX="https://github.com/qampanion/qampanion/releases/"
+LATEST_DMG_URL="${DMG_URL_PREFIX}latest/download/Qampanion.dmg"
+TEAM_ID="AWB8DKZQ82"
 APP_PATH="/Applications/Qampanion.app"
 BIN_DIR="$HOME/.local/bin"
 
@@ -75,30 +77,51 @@ esac
 
 step="downloading Qampanion"
 echo "==> Downloading Qampanion"
-dmg_url=$(curl -fsSL --max-time 30 "$APPCAST_URL" 2>/dev/null | grep -o 'enclosure url="[^"]*"' | head -1 | cut -d'"' -f2 || true)
+dmg_url=$(curl -fsSL --proto '=https' --tlsv1.2 --max-time 30 "$APPCAST_URL" 2>/dev/null | grep -o 'enclosure url="[^"]*"' | head -1 | cut -d'"' -f2 || true)
 if [ -z "$dmg_url" ]; then
     echo "Could not read the download link from $APPCAST_URL. Using the latest GitHub release."
     dmg_url="$LATEST_DMG_URL"
 fi
+case "$dmg_url" in
+    "$DMG_URL_PREFIX"*) ;;
+    *)
+        echo "Error: the download link is not a Qampanion GitHub release: $dmg_url" >&2
+        exit 1
+        ;;
+esac
 
 tmp_dir=$(mktemp -d)
 dmg_file="$tmp_dir/Qampanion.dmg"
-curl -fSL -o "$dmg_file" "$dmg_url"
+curl -fSL --proto '=https' --tlsv1.2 -o "$dmg_file" "$dmg_url"
 
-step="installing Qampanion.app"
+step="mounting the disk image"
 echo "==> Installing Qampanion.app"
 mount_dir="$tmp_dir/mount"
 mkdir -p "$mount_dir"
+hdiutil attach -nobrowse -quiet -readonly -mountpoint "$mount_dir" "$dmg_file"
+new_app="$tmp_dir/Qampanion.app"
+ditto "$mount_dir/Qampanion.app" "$new_app"
+hdiutil detach -quiet "$mount_dir"
+mount_dir=""
+
+step="checking the signature of Qampanion.app"
+echo "==> Checking the signature"
+codesign --verify --deep --strict "$new_app"
+found_team=$(codesign -dv "$new_app" 2>&1 | sed -n 's/^TeamIdentifier=//p')
+if [ "$found_team" != "$TEAM_ID" ]; then
+    echo "Error: the app is signed by team '$found_team'. Expected '$TEAM_ID'. Nothing is installed." >&2
+    exit 1
+fi
+spctl --assess --type execute "$new_app"
+
+step="installing Qampanion.app"
 if pgrep -x Qampanion >/dev/null 2>&1; then
     echo "Qampanion was running. It is now closed."
     pkill -x Qampanion || true
     sleep 2
 fi
-hdiutil attach -nobrowse -quiet -mountpoint "$mount_dir" "$dmg_file"
 rm -rf "$APP_PATH"
-ditto "$mount_dir/Qampanion.app" "$APP_PATH"
-hdiutil detach -quiet "$mount_dir"
-mount_dir=""
+ditto "$new_app" "$APP_PATH"
 
 step="adding commands to $BIN_DIR"
 echo "==> Adding commands to $BIN_DIR"
