@@ -23,14 +23,11 @@ struct DataPrivacySettingsFactory: SceneFactory {
 
     static func build(with context: Context) -> some View {
         @InjectDependency
-        var analyticsService: AnalyticsServicing
-        @InjectDependency
         var systemUtilitiesManager: QampanionSystemUtilitiesManaging
 
         DataPrivacySettingsView(
             presenter: DataPrivacySettingsPresenter(
-                analyticsService: analyticsService,
-                systemUtilitiesManager: systemUtilitiesManager,
+                systemUtilitiesManager: systemUtilitiesManager
             ),
             onDismiss: context.onDismiss,
         )

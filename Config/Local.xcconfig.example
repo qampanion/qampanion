@@ -1,6 +1,3 @@
-// Enable Firebase Analytics: YES or NO.
-ANALYTICS_ENABLED =
-
 // Apple Developer Team ID for code signing.
 DEVELOPMENT_TEAM =
 

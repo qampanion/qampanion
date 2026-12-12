@@ -43,18 +43,12 @@ Run these commands on your Mac in the repository root. They send each value stra
    rm sparkle-private.txt
    ```
 
-5. Analytics (optional). Without this secret the release has no analytics.
-
-   ```bash
-   base64 -i Qampanion/Resources/GoogleService-Info.plist | gh secret set GOOGLE_SERVICE_INFO_PLIST_BASE64 --env release
-   ```
-
 | Name | Type | Environment |
 |---|---|---|
 | `APPLE_TEAM_ID`, `EXPECTED_CERT_SHA1`, `SPARKLE_FEED_URL`, `SPARKLE_PUBLIC_ED_KEY` | variable | release |
 | `SIGNING_IDENTITY` (optional, default `Developer ID Application`) | variable | release |
 | `DEVELOPER_ID_P12_BASE64`, `DEVELOPER_ID_P12_PASSWORD`, `APPLE_ID`, `APPLE_APP_PASSWORD`, `SPARKLE_ED_PRIVATE_KEY` | secret | release |
-| `GOOGLE_SERVICE_INFO_PLIST_BASE64`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` (all optional) | secret | release |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` (all optional) | secret | release |
 
 `.env.example` lists every name.
 

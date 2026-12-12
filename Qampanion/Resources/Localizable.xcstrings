@@ -1384,46 +1384,6 @@
         }
       }
     },
-    "Scene.DataPrivacySettings.UsageData.Footer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qampanion sends anonymous usage events, such as \"test run started\", to understand how the app is used. They never include project names, test content, screenshots, or data from your apps."
-          }
-        }
-      }
-    },
-    "Scene.DataPrivacySettings.UsageData.SectionTitle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Usage Data"
-          }
-        }
-      }
-    },
-    "Scene.DataPrivacySettings.UsageData.ToggleTitle" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share anonymous usage data"
-          }
-        }
-      }
-    },
-    "Scene.DataPrivacySettings.UsageData.UnavailableMessage" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This build has no analytics configuration, so usage data is never collected."
-          }
-        }
-      }
-    },
     "Scene.DependenciesSettings.AboutMessage" : {
       "localizations" : {
         "en" : {

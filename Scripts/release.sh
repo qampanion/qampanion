@@ -40,18 +40,17 @@ ENV_NAMES="RELEASE_TAG APPLE_TEAM_ID EXPECTED_CERT_SHA1 SIGNING_IDENTITY
 DEVELOPER_ID_P12_BASE64 DEVELOPER_ID_P12_PASSWORD
 APPLE_ID APPLE_APP_PASSWORD NOTARY_KEYCHAIN_PROFILE ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64 ASC_KEY_P8_PATH
 SPARKLE_FEED_URL SPARKLE_PUBLIC_ED_KEY SPARKLE_ED_PRIVATE_KEY SEED_APPCAST
-GOOGLE_SERVICE_INFO_PLIST_BASE64 RELEASE_NOTES_FILE RELEASE_NOTES_URL_PREFIX
+RELEASE_NOTES_FILE RELEASE_NOTES_URL_PREFIX
 RELEASE_GITHUB_REPOSITORY RELEASE_OUTPUT_DIR RELEASE_DRY_BUILD CREATE_DMG"
 
 # Child processes must not get these values. The script passes them only where it needs them.
 SECRET_NAMES="DEVELOPER_ID_P12_BASE64 DEVELOPER_ID_P12_PASSWORD APPLE_ID APPLE_APP_PASSWORD ASC_KEY_ID ASC_ISSUER_ID
-ASC_KEY_P8_BASE64 SPARKLE_ED_PRIVATE_KEY GOOGLE_SERVICE_INFO_PLIST_BASE64"
+ASC_KEY_P8_BASE64 SPARKLE_ED_PRIVATE_KEY"
 
 # State for the cleanup trap.
 WORK_DIR=""
 KEYCHAIN_PATH=""
 ORIGINAL_KEYCHAINS=()
-CREATED_PLIST=""
 MOUNT_POINT=""
 NOTARY_ARGS=()
 NOTARY_MODE=""
@@ -175,9 +174,6 @@ cleanup() {
             security list-keychains -d user -s "${ORIGINAL_KEYCHAINS[@]}"
         fi
         security delete-keychain "$KEYCHAIN_PATH" > /dev/null 2>&1
-    fi
-    if [[ -n "$CREATED_PLIST" ]]; then
-        rm -f "$CREATED_PLIST"
     fi
     if [[ -n "$WORK_DIR" ]]; then
         rm -rf "$WORK_DIR"
@@ -429,32 +425,9 @@ check_git_state() {
     [[ "$head" == "$tag" ]] || fail "HEAD is not the tag $RELEASE_TAG. Run: git checkout $RELEASE_TAG"
 }
 
-# Sets ANALYTICS_ENABLED. Writes GoogleService-Info.plist from the secret if it is set.
-prepare_analytics() {
-    local plist="$REPO_ROOT/Qampanion/Resources/GoogleService-Info.plist"
-    if is_dry_build; then
-        ANALYTICS_ENABLED="NO"
-    elif [[ -n "${GOOGLE_SERVICE_INFO_PLIST_BASE64:-}" ]]; then
-        [[ ! -e "$plist" ]] || fail "GoogleService-Info.plist already exists. Move it away, or unset GOOGLE_SERVICE_INFO_PLIST_BASE64."
-        CREATED_PLIST="$plist"
-        (umask 077 && printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > "$plist") \
-            || fail "GOOGLE_SERVICE_INFO_PLIST_BASE64 is not valid base64"
-        plutil -lint -s "$plist" || fail "GOOGLE_SERVICE_INFO_PLIST_BASE64 is not a valid plist"
-        ANALYTICS_ENABLED="YES"
-    elif [[ -f "$plist" ]]; then
-        # Only on a Mac: the ignored local file is used as it is. The script does not delete it.
-        warn "uses the local GoogleService-Info.plist. Analytics is on."
-        ANALYTICS_ENABLED="YES"
-    else
-        warn "GOOGLE_SERVICE_INFO_PLIST_BASE64 is not set. This build has no analytics (ANALYTICS_ENABLED=NO)."
-        ANALYTICS_ENABLED="NO"
-    fi
-}
-
 archive_app() {
     local archive="$1" settings
     settings=(
-        "ANALYTICS_ENABLED=$ANALYTICS_ENABLED"
         "SPARKLE_FEED_URL=${SPARKLE_FEED_URL:-}"
         "SPARKLE_PUBLIC_ED_KEY=${SPARKLE_PUBLIC_ED_KEY:-}"
     )
@@ -506,8 +479,6 @@ check_app_contents() {
     if [[ -n "${SPARKLE_PUBLIC_ED_KEY:-}" ]]; then
         [[ "$(plist_value "$app" SUPublicEDKey)" == "$SPARKLE_PUBLIC_ED_KEY" ]] || fail "SUPublicEDKey in the app is not SPARKLE_PUBLIC_ED_KEY"
     fi
-    [[ "$(plist_value "$app" QampanionAnalyticsEnabled)" == "$ANALYTICS_ENABLED" ]] \
-        || fail "QampanionAnalyticsEnabled in the app is not $ANALYTICS_ENABLED"
     for binary in QampanionCLI QampanionMCP; do
         [[ -x "$app/Contents/MacOS/$binary" ]] || fail "the app has no Contents/MacOS/$binary"
     done
@@ -676,7 +647,7 @@ main() {
         "$out/release-notes.md" "$out/DRY-BUILD-DO-NOT-PUBLISH.txt"
 
     if is_dry_build; then
-        warn "dry build: no signing, no notarization, no analytics. Do not publish the output."
+        warn "dry build: no signing, no notarization. Do not publish the output."
     else
         check_git_state
         if [[ -n "${DEVELOPER_ID_P12_BASE64:-}" ]]; then
@@ -685,7 +656,6 @@ main() {
         check_signing_identity
         prepare_notary_auth
     fi
-    prepare_analytics
 
     local seed=""
     if [[ -n "${SEED_APPCAST:-}" || -n "${SPARKLE_FEED_URL:-}" ]]; then

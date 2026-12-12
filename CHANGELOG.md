@@ -21,8 +21,8 @@ How to write entries:
 - Adds the "Report an Issue" button. It opens GitHub Issues.
 
 ### Changed
-- Turns off analytics in builds from source. Release builds keep it, and you can turn it off in Settings → Data & Privacy.
 - Downloads the agent skill and the demo project from GitHub releases.
 
 ### Removed
 - Removes the old feedback form.
+- Removes Firebase Analytics. The app has no telemetry and sends no usage data.

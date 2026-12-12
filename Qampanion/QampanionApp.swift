@@ -5,7 +5,6 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
-import FirebaseCore
 import QampanionCore
 import Sparkle
 import SwiftUI
