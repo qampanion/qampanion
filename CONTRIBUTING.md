@@ -21,7 +21,7 @@ Qampanion uses GPL-3.0-only. Read [CLA.md](CLA.md) before you open a pull reques
 - You keep the copyright of your contribution.
 - You also give the Owners the extra rights that the CLA lists (see [CLA.md](CLA.md)).
 
-You sign the CLA with a comment on your first pull request: `I agree to the terms of CLA.md`. A CLA bot will ask for it. Until the bot is set up, add the comment yourself.
+You sign the CLA with a comment on your first pull request: `I agree to the terms of CLA.md`. The CLA bot checks your pull request and asks for it. It saves your signature in the `cla-signatures` branch. Comment `recheck` to run the check again.
 
 ## Help
 
