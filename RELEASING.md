@@ -4,7 +4,7 @@
 `.github/workflows/release.yml` runs the script for a `v*` tag and publishes the DMG in a GitHub Release.
 You upload the appcast and the notes to the website.
 
-`appcast.xml` has one item: the new release. It replaces the live file. The script reads the live appcast only to check that the new build number is greater.
+`appcast.xml` has one item: the new release. It replaces the live file. The script reads the seed appcast only to check that the new build number is greater. The seed is `appcast.xml` of the latest GitHub Release. The first release uses `Scripts/seed-appcast.xml`. The script does not read the website.
 
 ## One-time setup
 
@@ -54,7 +54,7 @@ Run these commands on your Mac in the repository root. They send each value stra
 
 ## Cut a release
 
-1. Set the new `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in **all** targets. The build number must be greater than every build in the live appcast.
+1. Set the new `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in **all** targets. The build number must be greater than every build in the seed appcast.
 2. In `CHANGELOG.md`, rename `[Unreleased]` to `## [<version>] - <date>` and add a new empty `[Unreleased]`. The release notes come from this section.
 3. Merge to `main`. Then tag the merge commit and push the tag:
 
@@ -63,7 +63,7 @@ Run these commands on your Mac in the repository root. They send each value stra
    ```
 
 4. In **Actions → Release**, approve the `release` environment. The job checks the tag, builds, signs, notarizes and publishes the GitHub Release.
-5. Download the artifact `release-v<version>`. Upload `Qampanion-<version>.html` to `https://qampanion.com/releases/`. Then replace the live `appcast.xml` with the new one.
+5. Download `appcast.xml` and `Qampanion-<version>.html` from the GitHub Release (or from the artifact `release-v<version>`). Upload `Qampanion-<version>.html` to `https://qampanion.com/releases/`. Then replace the live `appcast.xml` with the new one.
 6. Check the live appcast. Check that an installed older version finds the update.
 7. Update the cask in `qampanion/homebrew-tap` by hand (version and SHA-256 from the release output).
 

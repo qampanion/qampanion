@@ -1,0 +1,15 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Qampanion</title>
+        <item>
+            <title>0.0.72</title>
+            <pubDate>Fri, 04 Dec 2026 08:01:11 +0200</pubDate>
+            <sparkle:version>72</sparkle:version>
+            <sparkle:shortVersionString>0.0.72</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26</sparkle:minimumSystemVersion>
+			<sparkle:releaseNotesLink>https://qampanion.com/releases/release_notes.html</sparkle:releaseNotesLink>
+            <enclosure url="https://qampanion.com/releases/Qampanion-0.0.72.dmg" length="22912667" type="application/octet-stream" sparkle:edSignature="RFYib4+Wy5CR20hUtHnxwz5SLCA4bT8nDFOR8JA7HFwlLCHXpv4a0XKfFf1zYtbDUyUc+yh6ixCVp5xPR5GCDA=="/>
+        </item>
+    </channel>
+</rss>

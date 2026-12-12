@@ -155,7 +155,7 @@ check_settings() {
         require DEVELOPER_ID_P12_BASE64 SPARKLE_ED_PRIVATE_KEY
         [[ -n "${APPLE_ID:-}${ASC_KEY_ID:-}" ]] || fail "CI needs APPLE_ID and APPLE_APP_PASSWORD (or an ASC_* API key)"
         [[ -z "${NOTARY_KEYCHAIN_PROFILE:-}" ]] || fail "CI cannot use NOTARY_KEYCHAIN_PROFILE. Use APPLE_ID and APPLE_APP_PASSWORD."
-        [[ -z "${SEED_APPCAST:-}" ]] || fail "CI downloads the live appcast. Do not set SEED_APPCAST."
+        [[ -z "${SEED_APPCAST:-}" ]] || fail "CI reads the seed appcast from GitHub. Do not set SEED_APPCAST."
     fi
 }
 
@@ -230,7 +230,7 @@ check_build_is_newer() {
             highest=$((10#$existing))
         fi
     done
-    ((10#$build > highest)) || fail "build $build must be greater than build $highest in the live appcast"
+    ((10#$build > highest)) || fail "build $build must be greater than build $highest in the seed appcast"
     printf 'Build %s is newer than build %s in the appcast.\n' "$build" "$highest"
 }
 
@@ -548,18 +548,25 @@ check_dmg() {
 # Appcast
 # ---------------------------------------------------------------------------
 
-# Gets the live appcast, or SEED_APPCAST on a Mac. Fails if it is missing or not valid.
-# The script uses it only to check the build number. The new appcast does not keep its items.
+# Gets the seed appcast. The order is:
+#   1. SEED_APPCAST (a file, only on a Mac).
+#   2. appcast.xml of the latest GitHub Release. Every release publishes it.
+#   3. Scripts/seed-appcast.xml. It is for the first release, which has no appcast on GitHub.
+# The script uses the seed only to check the build number. The new appcast does not keep its items.
+# It does not read the website: the website can block the GitHub runners.
 get_seed_appcast() {
-    local seed="$1"
+    local seed="$1" repo="${GITHUB_REPOSITORY:-qampanion/qampanion}"
+    local github_url="https://github.com/$repo/releases/latest/download/appcast.xml"
     if [[ -n "${SEED_APPCAST:-}" ]]; then
         [[ -f "$SEED_APPCAST" ]] || fail "SEED_APPCAST does not point to a file"
         cp "$SEED_APPCAST" "$seed"
         echo "Seed appcast: $SEED_APPCAST"
+    elif curl -fsSL --proto '=https' --retry 3 --max-time 60 -o "$seed" "$github_url" 2> /dev/null; then
+        echo "Seed appcast: $github_url"
     else
-        curl -fsSL --proto '=https' --retry 3 --max-time 60 -o "$seed" "$SPARKLE_FEED_URL" \
-            || fail "could not download $SPARKLE_FEED_URL"
-        echo "Seed appcast: $SPARKLE_FEED_URL"
+        [[ -f "$SCRIPT_DIR/seed-appcast.xml" ]] || fail "no appcast in the latest GitHub Release, and Scripts/seed-appcast.xml is missing"
+        cp "$SCRIPT_DIR/seed-appcast.xml" "$seed"
+        echo "Seed appcast: Scripts/seed-appcast.xml (no appcast in a GitHub Release yet)"
     fi
     check_seed_appcast "$seed"
 }
