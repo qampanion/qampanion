@@ -140,9 +140,17 @@ jobs:
             echo "::error::A GitHub Release for $TAG already exists. The workflow does not replace it."
             exit 1
           fi
-          gh release create "$TAG" "$dmg" --verify-tag --title "Qampanion $version" --notes-file "$OUT/release-notes.md"
+          # The website and install.sh use the stable name Qampanion.dmg (releases/latest/download).
+          # It is a copy outside $OUT, so it does not enter the appcast.
+          latest_dmg="$RUNNER_TEMP/latest/Qampanion.dmg"
+          mkdir -p "$(dirname "$latest_dmg")"
+          cp "$dmg" "$latest_dmg"
+          gh release create "$TAG" "$dmg" "$latest_dmg" --verify-tag --title "Qampanion $version" --notes-file "$OUT/release-notes.md"
           # The appcast uses this public URL. Check that it gives the same file.
           curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/published.dmg" \
             "https://github.com/$GH_REPO/releases/download/$TAG/Qampanion-$version.dmg"
           test "$(shasum -a 256 < "$RUNNER_TEMP/published.dmg")" = "$(shasum -a 256 < "$dmg")"
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/published-latest.dmg" \
+            "https://github.com/$GH_REPO/releases/download/$TAG/Qampanion.dmg"
+          test "$(shasum -a 256 < "$RUNNER_TEMP/published-latest.dmg")" = "$(shasum -a 256 < "$dmg")"
           echo "Published $TAG. Next: upload appcast.xml and Qampanion-$version.html to the website."

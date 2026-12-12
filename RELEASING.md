@@ -75,6 +75,8 @@ Run these commands on your Mac in the repository root. They send each value stra
 
 The workflow stops if a GitHub Release for the tag already exists. It never replaces a DMG.
 
+The GitHub Release has two copies of the DMG: `Qampanion-<version>.dmg` (the appcast uses it) and `Qampanion.dmg`. The website download button and `Scripts/install.sh` use `https://github.com/qampanion/qampanion/releases/latest/download/Qampanion.dmg`. Only `appcast.xml` and the notes go to the website.
+
 ## Dry run
 
 Open **Actions → Release → Run workflow**. In **Use workflow from**, select the tag (not a branch).
