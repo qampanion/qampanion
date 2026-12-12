@@ -1,0 +1,57 @@
+# SwiftLint only checks what SwiftFormat (.swiftformat) cannot fix.
+# SwiftFormat owns: formatting, imports, trailing commas, extension access modifiers,
+# fileprivate, for-where and the order of declarations inside types.
+# Run from this folder (the app, the CLI, the MCP server and QampanionCore): `swiftlint lint`.
+
+only_rules:
+  - file_header
+  - mark
+  - force_unwrapping
+  - force_try
+  - implicitly_unwrapped_optional
+  - empty_collection_literal
+  - missing_docs
+  - line_length
+  - custom_rules
+
+excluded:
+  - "**/.build"
+  - "**/xcuserdata"
+  - "**/Package.swift"
+
+force_try:
+  severity: warning
+
+# SwiftFormat cannot keep the creation date of each file, so SwiftLint checks the header format.
+# The same format is the FILEHEADER template in Qampanion.xcworkspace/xcshareddata/IDETemplateMacros.plist.
+file_header:
+  required_pattern: |
+    \A//
+    //  SWIFTLINT_CURRENT_FILENAME
+    //  Qampanion
+    //
+    //  Created by [^\n]+ on \d{2}[./]\d{2}[./]\d{4}\.
+    //
+
+# Same limit as `--max-width` in .swiftformat. SwiftFormat does not wrap every long line,
+# so SwiftLint reports the rest.
+line_length:
+  warning: 120
+  ignores_urls: true
+  # A localization key or a log message with interpolation cannot be split without a change of the text.
+  ignores_interpolated_strings: true
+
+custom_rules:
+  # Core is the only target with a public API, so these rules check the public declarations there.
+  public_protocol_and_enum_docs:
+    name: "Public protocol and enum need documentation"
+    message: "Document the public protocol or enum with a short `///` comment."
+    regex: '^(?<!///[^\n]{0,300}\n)[ \t]*public[ \t]+(?:protocol|enum)\b'
+    severity: warning
+  doc_starts_with_verb:
+    name: "Documentation starts with a verb"
+    message: "Start the comment with a verb in the third person, for example `Returns` or `Creates`."
+    regex: '^(?<!///[^\n]{0,300}\n)[ \t]*///[ \t]+(?:The|A|An|This|Public)\b'
+    included: '.*/QampanionCore/Sources/QampanionCore/.*'
+    excluded: '.*/QampanionCore/Sources/QampanionCore/Models/.*'
+    severity: warning

@@ -1,0 +1,28 @@
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.env
+
+# Local config and secrets
+Config/Local.xcconfig
+Qampanion/Resources/GoogleService-Info.plist
+
+# Agent tools
+.sc
+.super.engineering
+
+# Xcode / SwiftPM
+.build
+.swiftpm
+DerivedData/
+xcuserdata/
+# Xcode recreates it; the tracked copy is in Qampanion.xcworkspace
+Qampanion.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+# The workspace pins the dependencies of the package
+QampanionCore/Package.resolved
+
+# Editors
+.vscode
+.idea
+.fleet

@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  # release.yml runs the same checks before a release.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the older run. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SWIFTFORMAT_VERSION: 0.64.8
+  SWIFTFORMAT_SHA256: 0e72c4bbd35c795723fcb1d9baf672eecac1a9569fed1bd8afc2f79f0c0ce67b
+  SWIFTLINT_VERSION: 0.65.1
+  SWIFTLINT_SHA256: c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0
+
+# The label xcode-27 is a GitHub-hosted macOS arm64 image with Xcode 27.
+# The project needs Xcode 27 or later (Swift 6.4) and macOS 26 or later.
+jobs:
+  lint:
+    name: lint
+    runs-on: xcode-27
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install SwiftFormat and SwiftLint in the fixed versions
+        run: |
+          set -euo pipefail
+          tools="$RUNNER_TEMP/tools"
+          mkdir -p "$tools/bin" "$tools/dl"
+          curl -fsSL -o "$tools/dl/swiftformat.zip" \
+            "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat.zip"
+          curl -fsSL -o "$tools/dl/portable_swiftlint.zip" \
+            "https://github.com/realm/SwiftLint/releases/download/${SWIFTLINT_VERSION}/portable_swiftlint.zip"
+          echo "${SWIFTFORMAT_SHA256}  $tools/dl/swiftformat.zip" | shasum -a 256 -c -
+          echo "${SWIFTLINT_SHA256}  $tools/dl/portable_swiftlint.zip" | shasum -a 256 -c -
+          unzip -q "$tools/dl/swiftformat.zip" swiftformat -d "$tools/bin"
+          unzip -q "$tools/dl/portable_swiftlint.zip" swiftlint -d "$tools/bin"
+          echo "$tools/bin" >> "$GITHUB_PATH"
+
+      - name: Check the tool versions
+        run: |
+          set -euo pipefail
+          test "$(swiftformat --version)" = "$SWIFTFORMAT_VERSION"
+          test "$(swiftlint --version)" = "$SWIFTLINT_VERSION"
+
+      - name: SwiftFormat
+        run: swiftformat --lint .
+
+      - name: SwiftLint
+        run: swiftlint lint --quiet --strict
+
+  test:
+    name: test
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show the toolchain version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run the Core tests
+        working-directory: QampanionCore
+        run: swift test
+
+  build:
+    name: build
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show the toolchain version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      # Config/Local.xcconfig and GoogleService-Info.plist are not in the repository.
+      # The build works without them. Signing is off and nothing is archived.
+      - name: Build the Qampanion scheme
+        run: |
+          xcodebuild build \
+            -workspace Qampanion.xcworkspace \
+            -scheme Qampanion \
+            -destination 'platform=macOS' \
+            -skipMacroValidation \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO

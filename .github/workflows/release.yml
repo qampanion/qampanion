@@ -1,0 +1,148 @@
+name: Release
+
+# A v* tag builds, signs and notarizes Qampanion with Scripts/release.sh.
+# Then it publishes the DMG in a GitHub Release.
+# A manual run ("Run workflow" on a tag) does the same build and uploads the files as an artifact.
+# A manual run never creates a release.
+# Read RELEASING.md before you change this file.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run for each tag. A second run waits. A run that can publish is never cancelled.
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  CREATE_DMG_VERSION: 1.3.0
+  CREATE_DMG_COMMIT: a2b71d0fda6d0df2a86dc7f67082d4d73e84c59f
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [ "$REF_TYPE" != "tag" ]; then
+            echo "::error::Run this workflow on a tag. In 'Run workflow', select the tag, not a branch."
+            exit 1
+          fi
+          if ! [[ "$TAG" =~ ^v[0-9] ]]; then
+            echo "::error::The tag $TAG must look like v<version>, for example v0.0.78."
+            exit 1
+          fi
+          if [ "$EVENT" = "push" ]; then
+            tags="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+            if grep -qxF "$TAG" <<< "$tags"; then
+              echo "::error::A GitHub Release for $TAG already exists. The workflow does not replace it."
+              exit 1
+            fi
+          fi
+
+  # The same lint, test and build checks as for a pull request.
+  ci:
+    name: ci
+    needs: check
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  release:
+    name: release
+    needs: [check, ci]
+    runs-on: xcode-27
+    environment: release
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Show the toolchain version
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Install create-dmg in the fixed version
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/create-dmg"
+          git init -q "$dir"
+          git -C "$dir" fetch -q --depth 1 https://github.com/create-dmg/create-dmg.git "$CREATE_DMG_COMMIT"
+          git -C "$dir" checkout -q FETCH_HEAD
+          test "$(git -C "$dir" rev-parse HEAD)" = "$CREATE_DMG_COMMIT"
+          test "$("$dir/create-dmg" --version)" = "create-dmg $CREATE_DMG_VERSION"
+          echo "CREATE_DMG=$dir/create-dmg" >> "$GITHUB_ENV"
+
+      # Only this step gets the release secrets.
+      - name: Build, sign and notarize
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_OUTPUT_DIR: ${{ runner.temp }}/release-output
+          APPLE_TEAM_ID: ${{ vars.APPLE_TEAM_ID }}
+          EXPECTED_CERT_SHA1: ${{ vars.EXPECTED_CERT_SHA1 }}
+          SIGNING_IDENTITY: ${{ vars.SIGNING_IDENTITY }}
+          SPARKLE_FEED_URL: ${{ vars.SPARKLE_FEED_URL }}
+          SPARKLE_PUBLIC_ED_KEY: ${{ vars.SPARKLE_PUBLIC_ED_KEY }}
+          DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+          DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+          # Notarization with the Apple ID. The ASC_* API key below is optional.
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          SPARKLE_ED_PRIVATE_KEY: ${{ secrets.SPARKLE_ED_PRIVATE_KEY }}
+          GOOGLE_SERVICE_INFO_PLIST_BASE64: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST_BASE64 }}
+        run: Scripts/release.sh
+
+      # The owner uploads appcast.xml and the notes to the website from this artifact.
+      - name: Upload the release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.ref_name }}
+          path: ${{ runner.temp }}/release-output/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish the GitHub Release
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          OUT: ${{ runner.temp }}/release-output
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          dmg="$OUT/Qampanion-$version.dmg"
+          # Never replace a public DMG: its signature is in the appcast.
+          tags="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+          if grep -qxF "$TAG" <<< "$tags"; then
+            echo "::error::A GitHub Release for $TAG already exists. The workflow does not replace it."
+            exit 1
+          fi
+          gh release create "$TAG" "$dmg" --verify-tag --title "Qampanion $version" --notes-file "$OUT/release-notes.md"
+          # The appcast uses this public URL. Check that it gives the same file.
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/published.dmg" \
+            "https://github.com/$GH_REPO/releases/download/$TAG/Qampanion-$version.dmg"
+          test "$(shasum -a 256 < "$RUNNER_TEMP/published.dmg")" = "$(shasum -a 256 < "$dmg")"
+          echo "Published $TAG. Next: upload appcast.xml and Qampanion-$version.html to the website."

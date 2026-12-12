@@ -1,0 +1,791 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 90;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9A428D092F65C62800D51C04 /* ServiceLifecycle in Frameworks */ = {isa = PBXBuildFile; productRef = 9A428D082F65C62800D51C04 /* ServiceLifecycle */; };
+		9A428D0B2F65C62800D51C04 /* UnixSignals in Frameworks */ = {isa = PBXBuildFile; productRef = 9A428D0A2F65C62800D51C04 /* UnixSignals */; };
+		9A5045832F46534100FE8CEA /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 9A5045822F46534100FE8CEA /* ArgumentParser */; };
+		9A8C07392E031BD6005E9BAE /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 9A8C07382E031BD6005E9BAE /* Sparkle */; };
+		9AABFA002F47A23C002CE838 /* QampanionCLI in CopyFiles */ = {isa = PBXBuildFile; fileRef = 9A5045782F46502D00FE8CEA /* QampanionCLI */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		9ACC770F2F65C1D600DE8C35 /* QampanionMCP in CopyFiles */ = {isa = PBXBuildFile; fileRef = 9ACC77022F65C1AA00DE8C35 /* QampanionMCP */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		9ACC77122F65C42400DE8C35 /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = 9ACC77112F65C42400DE8C35 /* MCP */; settings = {ATTRIBUTES = (Required, ); }; };
+		9AF4CC952F6EF35000B13029 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */; };
+		9B1000012F90000000000001 /* Hummingbird in Frameworks */ = {isa = PBXBuildFile; productRef = 9B1000032F90000000000001 /* Hummingbird */; };
+		9B1000022F90000000000001 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 9B1000042F90000000000001 /* ArgumentParser */; };
+		9C0000012FA0000000000001 /* QampanionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000112FA0000000000001 /* QampanionCore */; };
+		9C0000022FA0000000000001 /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000122FA0000000000001 /* Logging */; };
+		9C0000032FA0000000000001 /* QampanionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000132FA0000000000001 /* QampanionCore */; };
+		9C0000042FA0000000000001 /* Logging in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000142FA0000000000001 /* Logging */; };
+		9C0000052FA0000000000001 /* QampanionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000152FA0000000000001 /* QampanionCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9ACC77152F65C51300DE8C35 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AEC3E9C2E003D2700F96EAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9A5045772F46502D00FE8CEA;
+			remoteInfo = QampanionCLI;
+		};
+		9ACC77172F65C51300DE8C35 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9AEC3E9C2E003D2700F96EAE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9ACC77012F65C1AA00DE8C35;
+			remoteInfo = QampanionMCP;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		9AABF9FF2F47A22F002CE838 /* CopyFiles */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = Executables;
+			files = (
+				9ACC770F2F65C1D600DE8C35 /* QampanionMCP in CopyFiles */,
+				9AABFA002F47A23C002CE838 /* QampanionCLI in CopyFiles */,
+			);
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		9A11CE002F90000000000001 /* Config/Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Shared.xcconfig; sourceTree = "<group>"; };
+		9A5045782F46502D00FE8CEA /* QampanionCLI */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = QampanionCLI; sourceTree = BUILT_PRODUCTS_DIR; };
+		9ACC77022F65C1AA00DE8C35 /* QampanionMCP */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = QampanionMCP; sourceTree = BUILT_PRODUCTS_DIR; };
+		9AEC3EA42E003D2700F96EAE /* Qampanion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Qampanion.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		9ACC6BB92E033305002F078C /* Exceptions for "Qampanion" folder in "Qampanion" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/Info.plist,
+			);
+			target = 9AEC3EA32E003D2700F96EAE /* Qampanion */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		9A5045792F46502D00FE8CEA /* QampanionCLI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = QampanionCLI;
+			sourceTree = "<group>";
+		};
+		9ACC77032F65C1AA00DE8C35 /* QampanionMCP */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = QampanionMCP;
+			sourceTree = "<group>";
+		};
+		9AEC3EA62E003D2700F96EAE /* Qampanion */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9ACC6BB92E033305002F078C /* Exceptions for "Qampanion" folder in "Qampanion" target */,
+			);
+			path = Qampanion;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9A5045752F46502D00FE8CEA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				9C0000032FA0000000000001 /* QampanionCore in Frameworks */,
+				9C0000042FA0000000000001 /* Logging in Frameworks */,
+				9A5045832F46534100FE8CEA /* ArgumentParser in Frameworks */,
+			);
+		};
+		9ACC76FF2F65C1AA00DE8C35 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				9C0000052FA0000000000001 /* QampanionCore in Frameworks */,
+				9A428D0B2F65C62800D51C04 /* UnixSignals in Frameworks */,
+				9ACC77122F65C42400DE8C35 /* MCP in Frameworks */,
+				9A428D092F65C62800D51C04 /* ServiceLifecycle in Frameworks */,
+				9B1000012F90000000000001 /* Hummingbird in Frameworks */,
+				9B1000022F90000000000001 /* ArgumentParser in Frameworks */,
+			);
+		};
+		9AEC3EA12E003D2700F96EAE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+				9C0000012FA0000000000001 /* QampanionCore in Frameworks */,
+				9C0000022FA0000000000001 /* Logging in Frameworks */,
+				9AF4CC952F6EF35000B13029 /* FirebaseAnalytics in Frameworks */,
+				9A8C07392E031BD6005E9BAE /* Sparkle in Frameworks */,
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9A0B506E2F3A929C002C8F25 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9AEC3E9B2E003D2700F96EAE = {
+			isa = PBXGroup;
+			children = (
+				9AEC3EA62E003D2700F96EAE /* Qampanion */,
+				9A5045792F46502D00FE8CEA /* QampanionCLI */,
+				9ACC77032F65C1AA00DE8C35 /* QampanionMCP */,
+				9A11CE002F90000000000001 /* Config/Shared.xcconfig */,
+				9A0B506E2F3A929C002C8F25 /* Frameworks */,
+				9AEC3EA52E003D2700F96EAE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9AEC3EA52E003D2700F96EAE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9AEC3EA42E003D2700F96EAE /* Qampanion.app */,
+				9A5045782F46502D00FE8CEA /* QampanionCLI */,
+				9ACC77022F65C1AA00DE8C35 /* QampanionMCP */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9A5045772F46502D00FE8CEA /* QampanionCLI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A50457E2F46502D00FE8CEA /* Build configuration list for PBXNativeTarget "QampanionCLI" */;
+			buildPhases = (
+				9A5045742F46502D00FE8CEA /* Sources */,
+				9A5045752F46502D00FE8CEA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				9A5045792F46502D00FE8CEA /* QampanionCLI */,
+			);
+			name = QampanionCLI;
+			packageProductDependencies = (
+				9A5045822F46534100FE8CEA /* ArgumentParser */,
+				9C0000132FA0000000000001 /* QampanionCore */,
+				9C0000142FA0000000000001 /* Logging */,
+			);
+			productName = QampanionCLI;
+			productReference = 9A5045782F46502D00FE8CEA /* QampanionCLI */;
+			productType = "com.apple.product-type.tool";
+		};
+		9ACC77012F65C1AA00DE8C35 /* QampanionMCP */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9ACC77082F65C1AA00DE8C35 /* Build configuration list for PBXNativeTarget "QampanionMCP" */;
+			buildPhases = (
+				9ACC76FE2F65C1AA00DE8C35 /* Sources */,
+				9ACC76FF2F65C1AA00DE8C35 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				9ACC77032F65C1AA00DE8C35 /* QampanionMCP */,
+			);
+			name = QampanionMCP;
+			packageProductDependencies = (
+				9ACC77112F65C42400DE8C35 /* MCP */,
+				9A428D082F65C62800D51C04 /* ServiceLifecycle */,
+				9A428D0A2F65C62800D51C04 /* UnixSignals */,
+				9B1000032F90000000000001 /* Hummingbird */,
+				9B1000042F90000000000001 /* ArgumentParser */,
+				9C0000152FA0000000000001 /* QampanionCore */,
+			);
+			productName = QampanionMCP;
+			productReference = 9ACC77022F65C1AA00DE8C35 /* QampanionMCP */;
+			productType = "com.apple.product-type.tool";
+		};
+		9AEC3EA32E003D2700F96EAE /* Qampanion */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9AEC3EB02E003D2900F96EAE /* Build configuration list for PBXNativeTarget "Qampanion" */;
+			buildPhases = (
+				9AEC3EA02E003D2700F96EAE /* Sources */,
+				9AEC3EA12E003D2700F96EAE /* Frameworks */,
+				9AEC3EA22E003D2700F96EAE /* Resources */,
+				9AABF9FF2F47A22F002CE838 /* CopyFiles */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9ACC77162F65C51300DE8C35 /* PBXTargetDependency */,
+				9ACC77182F65C51300DE8C35 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				9AEC3EA62E003D2700F96EAE /* Qampanion */,
+			);
+			name = Qampanion;
+			packageProductDependencies = (
+				9A8C07382E031BD6005E9BAE /* Sparkle */,
+				9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */,
+				9C0000112FA0000000000001 /* QampanionCore */,
+				9C0000122FA0000000000001 /* Logging */,
+			);
+			productName = QampanionApp;
+			productReference = 9AEC3EA42E003D2700F96EAE /* Qampanion.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9AEC3E9C2E003D2700F96EAE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				ORGANIZATIONNAME = Qampanion;
+				TargetAttributes = {
+					9A5045772F46502D00FE8CEA = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					9ACC77012F65C1AA00DE8C35 = {
+						CreatedOnToolsVersion = 26.3;
+					};
+					9AEC3EA32E003D2700F96EAE = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 9AEC3E9F2E003D2700F96EAE /* Build configuration list for PBXProject "Qampanion" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9AEC3E9B2E003D2700F96EAE;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				9A8C07372E031BD6005E9BAE /* XCRemoteSwiftPackageReference "Sparkle" */,
+				9A5045812F46534100FE8CEA /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
+				9ACC77102F65C42400DE8C35 /* XCRemoteSwiftPackageReference "swift-sdk" */,
+				9A428D072F65C62800D51C04 /* XCRemoteSwiftPackageReference "swift-service-lifecycle" */,
+				9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				9B1000052F90000000000001 /* XCRemoteSwiftPackageReference "hummingbird" */,
+				9B30000A2F90000000000001 /* XCRemoteSwiftPackageReference "swift-log" */,
+				9C0000102FA0000000000001 /* XCLocalSwiftPackageReference "QampanionCore" */,
+			);
+			preferredProjectObjectVersion = 90;
+			productRefGroup = 9AEC3EA52E003D2700F96EAE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9AEC3EA32E003D2700F96EAE /* Qampanion */,
+				9A5045772F46502D00FE8CEA /* QampanionCLI */,
+				9ACC77012F65C1AA00DE8C35 /* QampanionMCP */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9AEC3EA22E003D2700F96EAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9A5045742F46502D00FE8CEA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		9ACC76FE2F65C1AA00DE8C35 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		9AEC3EA02E003D2700F96EAE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9ACC77162F65C51300DE8C35 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9A5045772F46502D00FE8CEA /* QampanionCLI */;
+			targetProxy = 9ACC77152F65C51300DE8C35 /* PBXContainerItemProxy */;
+		};
+		9ACC77182F65C51300DE8C35 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9ACC77012F65C1AA00DE8C35 /* QampanionMCP */;
+			targetProxy = 9ACC77172F65C51300DE8C35 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9A50457C2F46502D00FE8CEA /* Debug configuration for PBXNativeTarget "QampanionCLI" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleShortVersionString = "$(MARKETING_VERSION)";
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos.cli;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9A50457D2F46502D00FE8CEA /* Release configuration for PBXNativeTarget "QampanionCLI" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleShortVersionString = "$(MARKETING_VERSION)";
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos.cli;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9ACC77062F65C1AA00DE8C35 /* Debug configuration for PBXNativeTarget "QampanionMCP" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleShortVersionString = "$(MARKETING_VERSION)";
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos.mcp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9ACC77072F65C1AA00DE8C35 /* Release configuration for PBXNativeTarget "QampanionMCP" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CREATE_INFOPLIST_SECTION_IN_BINARY = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleShortVersionString = "$(MARKETING_VERSION)";
+				INFOPLIST_KEY_CFBundleVersion = "$(CURRENT_PROJECT_VERSION)";
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos.mcp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9AEC3EAE2E003D2900F96EAE /* Debug configuration for PBXProject "Qampanion" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A11CE002F90000000000001 /* Config/Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 77;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9AEC3EAF2E003D2900F96EAE /* Release configuration for PBXProject "Qampanion" */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9A11CE002F90000000000001 /* Config/Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 77;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		9AEC3EB12E003D2900F96EAE /* Debug configuration for PBXNativeTarget "Qampanion" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_LINK_OBJC_RUNTIME = NO;
+				CODE_SIGN_ENTITLEMENTS = Qampanion/Resources/QampanionApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Qampanion/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Qampanion;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_MODULES_AUTOLINK = YES;
+				SWIFT_SKIP_AUTOLINKING_LIBRARIES = "";
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		9AEC3EB22E003D2900F96EAE /* Release configuration for PBXNativeTarget "Qampanion" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				BUILD_LIBRARY_FOR_DISTRIBUTION = NO;
+				CLANG_LINK_OBJC_RUNTIME = NO;
+				CODE_SIGN_ENTITLEMENTS = Qampanion/Resources/QampanionApp.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 77;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Qampanion/Resources/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Qampanion;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26;
+				MARKETING_VERSION = 0.0.77;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.qampanion.macos;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_MODULES_AUTOLINK = YES;
+				SWIFT_SKIP_AUTOLINKING_LIBRARIES = "";
+				SWIFT_STRICT_MEMORY_SAFETY = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9A50457E2F46502D00FE8CEA /* Build configuration list for PBXNativeTarget "QampanionCLI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A50457C2F46502D00FE8CEA /* Debug configuration for PBXNativeTarget "QampanionCLI" */,
+				9A50457D2F46502D00FE8CEA /* Release configuration for PBXNativeTarget "QampanionCLI" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9ACC77082F65C1AA00DE8C35 /* Build configuration list for PBXNativeTarget "QampanionMCP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9ACC77062F65C1AA00DE8C35 /* Debug configuration for PBXNativeTarget "QampanionMCP" */,
+				9ACC77072F65C1AA00DE8C35 /* Release configuration for PBXNativeTarget "QampanionMCP" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9AEC3E9F2E003D2700F96EAE /* Build configuration list for PBXProject "Qampanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9AEC3EAE2E003D2900F96EAE /* Debug configuration for PBXProject "Qampanion" */,
+				9AEC3EAF2E003D2900F96EAE /* Release configuration for PBXProject "Qampanion" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		9AEC3EB02E003D2900F96EAE /* Build configuration list for PBXNativeTarget "Qampanion" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9AEC3EB12E003D2900F96EAE /* Debug configuration for PBXNativeTarget "Qampanion" */,
+				9AEC3EB22E003D2900F96EAE /* Release configuration for PBXNativeTarget "Qampanion" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		9C0000102FA0000000000001 /* XCLocalSwiftPackageReference "QampanionCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = QampanionCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		9A428D072F65C62800D51C04 /* XCRemoteSwiftPackageReference "swift-service-lifecycle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/swift-server/swift-service-lifecycle.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
+		9A5045812F46534100FE8CEA /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-argument-parser.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.7.0;
+			};
+		};
+		9A8C07372E031BD6005E9BAE /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.4;
+			};
+		};
+		9ACC77102F65C42400DE8C35 /* XCRemoteSwiftPackageReference "swift-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/modelcontextprotocol/swift-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.12.0;
+			};
+		};
+		9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
+		9B1000052F90000000000001 /* XCRemoteSwiftPackageReference "hummingbird" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/hummingbird-project/hummingbird.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+		9B30000A2F90000000000001 /* XCRemoteSwiftPackageReference "swift-log" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/apple/swift-log";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.6.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9A428D082F65C62800D51C04 /* ServiceLifecycle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A428D072F65C62800D51C04 /* XCRemoteSwiftPackageReference "swift-service-lifecycle" */;
+			productName = ServiceLifecycle;
+		};
+		9A428D0A2F65C62800D51C04 /* UnixSignals */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A428D072F65C62800D51C04 /* XCRemoteSwiftPackageReference "swift-service-lifecycle" */;
+			productName = UnixSignals;
+		};
+		9A5045822F46534100FE8CEA /* ArgumentParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A5045812F46534100FE8CEA /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
+			productName = ArgumentParser;
+		};
+		9A8C07382E031BD6005E9BAE /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A8C07372E031BD6005E9BAE /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+		9ACC77112F65C42400DE8C35 /* MCP */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9ACC77102F65C42400DE8C35 /* XCRemoteSwiftPackageReference "swift-sdk" */;
+			productName = MCP;
+		};
+		9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		9B1000032F90000000000001 /* Hummingbird */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9B1000052F90000000000001 /* XCRemoteSwiftPackageReference "hummingbird" */;
+			productName = Hummingbird;
+		};
+		9B1000042F90000000000001 /* ArgumentParser */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A5045812F46534100FE8CEA /* XCRemoteSwiftPackageReference "swift-argument-parser" */;
+			productName = ArgumentParser;
+		};
+		9C0000112FA0000000000001 /* QampanionCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QampanionCore;
+		};
+		9C0000122FA0000000000001 /* Logging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9B30000A2F90000000000001 /* XCRemoteSwiftPackageReference "swift-log" */;
+			productName = Logging;
+		};
+		9C0000132FA0000000000001 /* QampanionCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QampanionCore;
+		};
+		9C0000142FA0000000000001 /* Logging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9B30000A2F90000000000001 /* XCRemoteSwiftPackageReference "swift-log" */;
+			productName = Logging;
+		};
+		9C0000152FA0000000000001 /* QampanionCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QampanionCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9AEC3E9C2E003D2700F96EAE /* Project object */;
+}

@@ -1,0 +1,33 @@
+# SwiftFormat config. It formats code and orders declarations inside types.
+# SwiftLint (.swiftlint.yml) only checks what SwiftFormat cannot fix.
+# Run from this folder: `swiftformat .` (fix) or `swiftformat --lint .` (check).
+
+--exclude .build,xcuserdata
+
+# Only these rules are active.
+--rules indent,trailingSpace,consecutiveBlankLines,blankLinesAtStartOfScope,blankLinesAtEndOfScope,linebreakAtEndOfFile,linebreaks,sortImports,trailingCommas,spaceAroundBraces,spaceAroundBrackets,spaceAroundComments,spaceAroundGenerics,spaceAroundOperators,spaceAroundParens,spaceInsideBraces,spaceInsideBrackets,spaceInsideComments,spaceInsideGenerics,spaceInsideParens,elseOnSameLine,braces,emptyBraces,wrap,wrapArguments,extensionAccessControl,redundantFileprivate,forWhere,organizeDeclarations
+
+# Layout
+--indent 4
+--tab-width 4
+--max-width 120
+--ranges no-space
+--ifdef indent
+--indent-case false
+--else-position same-line
+--import-grouping alpha
+--type-blank-lines remove
+
+# Wrapping: keep the line breaks that are already in the code
+--wrap-arguments preserve
+--wrap-parameters preserve
+--wrap-collections preserve
+
+# Trailing commas: collections and multi-element argument lists
+--trailing-commas multi-element-lists
+
+# Order of declarations inside a type: grouped by kind (properties, lifecycle, functions),
+# then by visibility. SwiftFormat writes the MARK comments.
+--organization-mode type
+--mark-categories true
+--type-body-marks remove

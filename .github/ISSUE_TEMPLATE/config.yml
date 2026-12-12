@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Support
+    url: mailto:support@qampanion.com
+    about: Write to us when you need help.
+  - name: Documentation
+    url: https://qampanion.com/docs/
+    about: Read the guides and the CLI reference.
+  - name: Security report
+    url: https://github.com/qampanion/Qampanion/security/policy
+    about: Do not open a public issue for a vulnerability. Read SECURITY.md.

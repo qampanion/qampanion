@@ -1,0 +1,91 @@
+name: Bug report
+description: Report a problem in Qampanion.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste secrets or private data. This includes API keys, tokens, and screenshots of private apps.
+        Report a security problem as [SECURITY.md](https://github.com/qampanion/Qampanion/security/policy) describes.
+        For help, write to support@qampanion.com.
+  - type: input
+    id: version
+    attributes:
+      label: Qampanion version
+      description: Open the About window of the app, or run the CLI with `--version`.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "26.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part
+      options:
+        - App
+        - CLI
+        - MCP server
+        - Skill
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed from
+      options:
+        - Download from qampanion.com
+        - GitHub Releases
+        - Homebrew
+        - Built from source
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target platform
+      options:
+        - iOS
+        - Android
+        - Both
+    validations:
+      required: false
+  - type: input
+    id: device
+    attributes:
+      label: Device or simulator type and OS
+      description: For example, iOS simulator with iOS 26, Android emulator with Android 16, or a physical device.
+    validations:
+      required: false
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Remove secrets and private data first.
+      render: shell

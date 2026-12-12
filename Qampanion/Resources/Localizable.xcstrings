@@ -1,0 +1,4869 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "Common.ActionData.SwipeDescription_%@_%@_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe from “%1$@, %2$@” to “%3$@, %4$@”"
+          }
+        }
+      }
+    },
+    "Common.ActionData.TapDescription_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap at “%1$@, %2$@”"
+          }
+        }
+      }
+    },
+    "Common.ActionData.TypeDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type “%@”"
+          }
+        }
+      }
+    },
+    "Common.ActionData.WaitDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait “%@” seconds"
+          }
+        }
+      }
+    },
+    "Common.ActionType.Swipe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe"
+          }
+        }
+      }
+    },
+    "Common.ActionType.Tap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap"
+          }
+        }
+      }
+    },
+    "Common.ActionType.Type" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "Common.ActionType.Wait" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expectation"
+          }
+        }
+      }
+    },
+    "Common.BundleSourceType.Local" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Local"
+          }
+        }
+      }
+    },
+    "Common.BundleSourceType.Network" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network"
+          }
+        }
+      }
+    },
+    "Common.Cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Common.Close" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Common.Confirm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm"
+          }
+        }
+      }
+    },
+    "Common.DeviceStatus.Booted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booted"
+          }
+        }
+      }
+    },
+    "Common.DeviceStatus.Shutdown" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shutdown"
+          }
+        }
+      }
+    },
+    "Common.Empty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty"
+          }
+        }
+      }
+    },
+    "Common.Error.CommonDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong. Please try again."
+          }
+        }
+      }
+    },
+    "Common.Error.CommonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oops…"
+          }
+        }
+      }
+    },
+    "Common.Error.ProjectUpdateFailed_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to update project: %@"
+          }
+        }
+      }
+    },
+    "Common.Message_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "Common.OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Common.ProjectName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qampanion"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.Cancelled" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.Failed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.InProgress" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Progress"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.Pending" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pending"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.SelfHealing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.Skipped" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped"
+          }
+        }
+      }
+    },
+    "Common.StepProcessStatus.Success" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Success"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Cancelled" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Failed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Passed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Running" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.SelfHealing" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Skipped" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped"
+          }
+        }
+      }
+    },
+    "Common.TestStatus.Waiting" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting"
+          }
+        }
+      }
+    },
+    "Common.WindowTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qampanion"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.DescriptionPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.SelectTypeLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.SwipeEndLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Point"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.SwipeStartLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Point"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.TapGroupLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap coordinates"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.TapXFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.TapYFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.TypeFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.WaitFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expectation time, seconds"
+          }
+        }
+      }
+    },
+    "Component.DefaultStepCell.NoActions" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No actions yet"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.DescriptionPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.PositionGroupLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.PositionXFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.PositionYFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Y"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.SizeGroupLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Size"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.SizeHeightFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Height"
+          }
+        }
+      }
+    },
+    "Component.ExcludedZoneCell.SizeWidhtFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Width"
+          }
+        }
+      }
+    },
+    "Component.FlowStepCard.ActionsCount_%lld" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld action"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld actions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Component.FlowStepCard.PreviewActual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual"
+          }
+        }
+      }
+    },
+    "Component.FlowStepCard.PreviewDiff" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diff"
+          }
+        }
+      }
+    },
+    "Component.FlowStepCard.PreviewExpected" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected"
+          }
+        }
+      }
+    },
+    "Component.FlowStepCard.UntitledStep" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled step"
+          }
+        }
+      }
+    },
+    "Component.LinkedStepCell.NoSteps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No steps yet"
+          }
+        }
+      }
+    },
+    "Component.LinkedStepCell.TypeLabel" : {
+      "comment" : "A label for a button that expands a linked step.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LINK"
+          }
+        }
+      }
+    },
+    "Component.NetworkRequestStepCell.NoResponseParameters" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No response parameters yet"
+          }
+        }
+      }
+    },
+    "Component.NetworkRequestStepCell.TypeLabel" : {
+      "comment" : "A label for the type of a network request step.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API"
+          }
+        }
+      }
+    },
+    "Component.ParameterCell.KeyTextFieldPlaceholder" : {
+      "comment" : "A placeholder label for the key text field in the parameter cell.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Key"
+          }
+        }
+      }
+    },
+    "Component.ParameterCell.ValueTextFieldPlaceholder" : {
+      "comment" : "A placeholder text for a text field in the parameter cell view.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.ComparisonLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparison"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.DescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.DescriptionPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameter description"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.EnvironmentKeyLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to Environment"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.EnvironmentKeyNotSelected" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not selected"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.ExpectedValueLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected Value"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.ExpectedValuePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.KindEqual" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equal"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.KindExists" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exists"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.KindWithout" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.NoEnvironmentKeys" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No environment keys"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.ParameterLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameter"
+          }
+        }
+      }
+    },
+    "Component.ResponseComparisonCell.ParameterPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "key.name"
+          }
+        }
+      }
+    },
+    "Component.ScriptStepCell.EmptyScript" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No script"
+          }
+        }
+      }
+    },
+    "Component.ScriptStepCell.TypeLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SCRIPT"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.AdditionalToolsTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI/MCP"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.BuildsTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applications"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.DataPrivacyTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data & Privacy"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.DependenciesTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependencies"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.DevicesTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices"
+          }
+        }
+      }
+    },
+    "Component.SettingsContainer.ProjectTabTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project"
+          }
+        }
+      }
+    },
+    "Component.SnapshotComparison.ActualImageSnapshot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actual"
+          }
+        }
+      }
+    },
+    "Component.SnapshotComparison.DiffImageSnapshot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Difference"
+          }
+        }
+      }
+    },
+    "Component.SnapshotComparison.OriginalImageSnapshot" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expected"
+          }
+        }
+      }
+    },
+    "Component.TestCaseCell.EnterNameTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Component.TestCaseCellComponent.DeleteButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Component.TestCaseCellComponent.DuplicateButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
+          }
+        }
+      }
+    },
+    "Component.TestCaseCellComponent.EditNameButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Menu.File.CloseProject" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close Project"
+          }
+        }
+      }
+    },
+    "Menu.File.OpenProject" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Project..."
+          }
+        }
+      }
+    },
+    "Menu.Help.CheckForUpdates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for Updates..."
+          }
+        }
+      }
+    },
+    "Menu.Help.Documentation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentation"
+          }
+        }
+      }
+    },
+    "Menu.Project.Run" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run"
+          }
+        }
+      }
+    },
+    "Menu.Project.Stop" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Menu.Project.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project"
+          }
+        }
+      }
+    },
+    "Menu.Settings.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings..."
+          }
+        }
+      }
+    },
+    "Menu.View.ToggleConsole" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toggle Console"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.AboutMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI and MCP tools are embedded in the app bundle. Use the paths below to integrate them into your workflows and AI agents."
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.AboutTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Additional Tools"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.BinPathLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Binary Path"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.CLI.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A command-line interface for interacting with Qampanion projects. Use it to run and automate tests in CI/CD pipelines without opening the app."
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.CLI.SectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.CopyBinPathButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy path"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.InstallMCPSkillButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install AI Skill"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.InstallSkillSuccess.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The skill was installed to ~/.agents/skills/qampanion/SKILL.md. Restart your AI agent to apply the changes."
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.InstallSkillSuccess.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI Skill Installed"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.MCP.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A Model Context Protocol server that exposes Qampanion capabilities to AI agents. Integrate it with any AI assistant of your choice to bring test automation into your AI-powered workflows."
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.MCP.SectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP"
+          }
+        }
+      }
+    },
+    "Scene.AdditionalToolsSettings.OpenDocumentationButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Documentation"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.BundleFilePathPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File path (app, apk, zip)"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.BundlesSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imported applications"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.CloseButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.DeleteBundleConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This action cannot be undone"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.DeleteBundleConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm application deletion?"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can add an application to run test cases.\nSupports ‘app’ and ‘apk’ formats, or ‘zip’ with these files."
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No applications added"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.EnterLinkPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL (app, apk, zip)"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.Error.InvalidBundleName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid application name"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.Error.InvalidBundleURL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid file path"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.ImportNewBuildButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Application"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.ImportSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import application"
+          }
+        }
+      }
+    },
+    "Scene.BundlesSettings.NamePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Scene.Console.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run a test case or test plan to see output here"
+          }
+        }
+      }
+    },
+    "Scene.Console.EmptyState.SearchDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try a different search term"
+          }
+        }
+      }
+    },
+    "Scene.Console.EmptyState.SearchTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No results"
+          }
+        }
+      }
+    },
+    "Scene.Console.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No messages"
+          }
+        }
+      }
+    },
+    "Scene.Console.SearchTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.Error.OpenCacheFolderFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not create or open the cache folder."
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.Storage.CachePathLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cache folder"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.Storage.OpenCacheFolderButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Cache Folder"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.Storage.SectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.UsageData.Footer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qampanion sends anonymous usage events, such as \"test run started\", to understand how the app is used. They never include project names, test content, screenshots, or data from your apps."
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.UsageData.SectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage Data"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.UsageData.ToggleTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share anonymous usage data"
+          }
+        }
+      }
+    },
+    "Scene.DataPrivacySettings.UsageData.UnavailableMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This build has no analytics configuration, so usage data is never collected."
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.AboutMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The following SDK packages and tools are required for testing. Check their installation status below and install any missing dependencies you need."
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.AboutTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required Dependencies"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.DownloadingProgress_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloading %@"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.LicenseLinkTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "License terms"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.OpenToolsDirectoryButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Dependencies Directory"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.Platform.AndroidTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android Platform"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.Platform.AppleTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Platform"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.RefreshButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.ResolveButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resolve Dependencies"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AndroidBuildToolsDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build-tools is an Android SDK package distributed via the Android SDK Manager (sdkmanager).\nIt contains the tools required to build Android applications and libraries and is installed under <sdk>/build-tools/.\nIt is required by Qampanion for Android build and tooling workflows.\nMore information can be found on the official developer's website: https://developer.android.com/tools\n\n**Installed automatically by Qampanion** "
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AndroidCmdlineToolsDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cmdline-tools is an Android SDK package distributed via the Android SDK Manager (sdkmanager).\nIt provides core command-line utilities such as sdkmanager, avdmanager, and related tooling.\nIt is required by Qampanion for managing Android SDK packages and virtual devices.\nMore information can be found on the official developer's website: https://developer.android.com/tools\n\n**Installed automatically by Qampanion** "
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AndroidEmulatorDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulator is an Android SDK package distributed via the Android SDK Manager (sdkmanager).\nIt provides the Android Emulator binaries and related components used to run Android Virtual Devices (AVDs).\nIt is required by Qampanion for launching and using Android emulators.\nMore information can be found on the official developer's website: https://developer.android.com/tools\n\n**Installed automatically by Qampanion** "
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AndroidPlatformToolsDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platform-tools is an Android SDK package distributed via the Android SDK Manager (sdkmanager).\nIt includes core Android platform utilities such as adb and fastboot, used for communicating with devices and emulators.\nIt is required by Qampanion for device and emulator interaction.\nMore information can be found on the official developer's website: https://developer.android.com/tools\n\n**Installed automatically by Qampanion** "
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AndroidSDKManagerDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sdkmanager is a command-line tool that lets you view, install, update, and uninstall Android SDK packages.\nIt is provided as part of the Android SDK Command-Line Tools package and is required by Qampanion for managing Android SDK components.\nMore information can be found on the official developer's website: https://developer.android.com/tools\n\n**Installed automatically by Qampanion**"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.AxeDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AXe is a CLI tool for working with iOS Simulators using Apple's Accessibility and HID APIs.\nIt is critically required by Qampanion for working with the application and Ios simulators.\nMore information about AXe framework can be found on the official GitHub repo: https://github.com/cameroncooke/AXe\n\n**Installed automatically by Qampanion**"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.JavaDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenJDK is a free and open-source implementation of the Java Platform, Standard Edition.\nIt is required by Qampanion as a Java runtime for Android command-line tools, launch test cases on android devices and emulators.\nMore information about OpenJDK can be found on the official OpenJDK website: https://openjdk.org\n\n**Installed automatically by Qampanion**"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityInstruction.XcodeToolsDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xcode is Apple's integrated development environment (IDE) for macOS, required for building, running, and testing iOS applications.\nIt includes essential tools such as simulators, SDKs, and system utilities like simctl, xcrun, and xcodebuild.\nQampanion requires Xcode to run iOS simulators and execute iOS-related workflows.\nMore information can be found on the official Apple website: https://developer.apple.com/xcode/\n\n**Installation via App Store is required**"
+          }
+        }
+      }
+    },
+    "Scene.DependenciesSettings.UtilityVersionUnspecified" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not installed"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.BootDeviceButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boot Device"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.NoDeviceDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a simulator or emulator in the toolbar to see its screen"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.NoDeviceTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No device selected"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.ShutdownDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start the simulator or emulator to refresh the preview."
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.ShutdownTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device is not running"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.TestRunningDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device preview is unavailable while a test is running."
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Empty.TestRunningTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test Run in Progress"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Error.CaptureDecodingFailed" : {
+      "comment" : "Error message when the capture data cannot be decoded.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to decode captured device screen"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Error.DeviceNotBooted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device is not running"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Error.DeviceNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not found"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.Error.SnapshotSizeNotReady" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wait for the first screenshot before tapping"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.LoadingPreview" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Capturing screen…"
+          }
+        }
+      }
+    },
+    "Scene.DevicePreview.NavigationTitle" : {
+      "comment" : "The title of the screen.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device Preview"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CheckConnectionButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check Connection"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CloseButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CreateDeviceSuccess.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now you can use this device to run test cases"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CreateDeviceSuccess.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device is created"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CreateNewDeviceButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Device"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.CreateSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device creation"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.DeleteDeviceConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device will be permanently removed"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.DeleteDeviceConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm device deletion?"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.DevicesSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Available devices"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.DevicesTypeFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device type"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.DeviceTypeNotSelectedPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select device type"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your first device so you can begin testing the app"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No devices found"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.EmulatorsSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulators"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Error.CreatingDeviceMissingDependencies" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing required dependencies"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Error.CreatingDeviceMissingParameters" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required parameters are missing. Please provide the device name, system version, and device."
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Error.DeviceNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not found"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.MissingRuntimesActionButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Install Runtime"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.MissingRuntimesWarningDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To create a device for this operating system, you need to download the runtime. This may take some time."
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.MissingRuntimesWarningTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtimes are not installed"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.NameFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device name"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.OperatingSystemFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operating system"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.PhysicalDevicesSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.RefreshButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.RuntimeFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtime"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.RuntimeNotSelectedPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select runtime"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.SimulatorsSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulators"
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add steps to this test case to see its flow map."
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No steps to show"
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.Cycle_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked step \"%@\" creates a loop"
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.CycleDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The linked test case leads back to a test case that is already on this path. The flow map stops here."
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.GraphTruncated" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The flow map is too large"
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.GraphTruncatedDescription_%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The map shows the first %lld steps only."
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.LinkedTestCaseNotFound_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked step \"%@\" has no test case"
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.LinkedTestCaseNotFoundDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The test case is not selected or does not exist. The flow map shows no steps for it."
+          }
+        }
+      }
+    },
+    "Scene.FlowMap.Warning.UntitledLinkedStep" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled linked step"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.DescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.Error.StepNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step not found"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.OptionalStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.ParametersSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.SelectTestCaseEmptyPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select test case"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.SelectTestCasePlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test case"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.AddResponseParameterButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Parameter"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.BodyLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Body (JSON)"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.DescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.Error.StepNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step not found"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.ExpectedStatusCodeLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status Code"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.ExpectedValuesSectionTitle" : {
+      "comment" : "A section that displays the expected status code.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.HeadersLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Headers (JSON)"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.MethodLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Method"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.NoResponseParametersPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No response parameters yet"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.ParametersSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.RequestSectionTitle" : {
+      "comment" : "A section title for the request details.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.RequiredStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "Scene.NetworkRequestStepDetails.UrlLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL"
+          }
+        }
+      }
+    },
+    "Scene.Project.ConflictAlert.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The project file was modified externally (via CLI or MCP). You can reload the latest version from file, or overwrite it with your current in-memory changes."
+          }
+        }
+      }
+    },
+    "Scene.Project.ConflictAlert.ReloadProject" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload Project"
+          }
+        }
+      }
+    },
+    "Scene.Project.ConflictAlert.SaveAnyway" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save Anyway"
+          }
+        }
+      }
+    },
+    "Scene.Project.ConflictAlert.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project File Conflict"
+          }
+        }
+      }
+    },
+    "Scene.Project.EmptyState.NoStepSelectedDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a step from the test case to view its details"
+          }
+        }
+      }
+    },
+    "Scene.Project.EmptyState.NoStepSelectedTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No step selected"
+          }
+        }
+      }
+    },
+    "Scene.Project.EmptyState.NoTestCaseSelectedDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select a test case or plan from the list to view its details"
+          }
+        }
+      }
+    },
+    "Scene.Project.EmptyState.NoTestCaseSelectedTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No test case or plan selected"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.DeviceNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not found"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.InvalidProjectURL" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invalid project URL"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.StepRequiredTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What step?"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.TestCaseOrPlanRequired" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You first need to select the test case or test plan that needs to be run"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.TestCaseRequiredTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What test-case?"
+          }
+        }
+      }
+    },
+    "Scene.Project.Error.TestStepRequired" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To run the step in debug mode, first select it"
+          }
+        }
+      }
+    },
+    "Scene.Project.LaunchProjectToolbarButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launch"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionExecutionFailedFailureReason_%@" : {
+      "comment" : "A failure reason that describes an error that occurred during the execution of a test action. The argument is the error message.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "action failed (%@)"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusCancelled_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled action \"%1$@\" in step \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusFailed_%@_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed action \"%1$@\" in step \"%2$@\": %3$@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusPassed_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed action \"%1$@\" in step \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusRunning_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running action \"%1$@\" in step \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusSelfHealing_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing action \"%1$@\" in step \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusSkipped_%@_%@_%@" : {
+      "comment" : "A log message for a skipped test action. The first argument is the action description. The second argument is the step description. The third argument is the string “Scene.Project.Log.InternalFailureReason”, the string “Scene.Project.Log.SnapshotMismatchFailureReason”, or the string “Scene.Project.Log.ActionExecutionFailedFailureReason”.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped action \"%1$@\" in step \"%2$@\": %3$@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ActionStatusWaiting_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting action \"%1$@\" in step \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.AppInstalled_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App \"%1$@\" installed on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.AppLaunched_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App \"%1$@\" launched on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.BootingDevice_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booting device \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.CancelledTestCase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test case execution cancelled"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.DebugTestStatusError_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debug step failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.DeviceBooted_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device \"%@\" booted"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.EnvironmentUpdated_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environment \"%1$@\" updated to \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.InstallingApp_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installing \"%1$@\" on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.InternalFailureReason" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "internal error"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.InternalFailureReason_%@" : {
+      "comment" : "A log message for an internal test failure reason. The argument is the reason name.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "internal error (%@)"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.LaunchingApp_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Launching \"%1$@\" on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.NetworkRequestResponseMismatchEqualFailureReason_%@_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "response key '%1$@' expected '%2$@', got '%3$@'"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.NetworkRequestResponseMismatchExistsFailureReason_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "response key '%@' not found"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.NetworkRequestStatusMismatchFailureReason_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "status code mismatch (expected %1$@, got %2$@)"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ReportGenerationError_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test report generation failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.ScriptExecutionFailedFailureReason_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingFailed_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: agent call for step \"%@\" failed"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingFixesApplied_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: fixes applied, restarting test case \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingLimitReached_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: call limit reached for step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingStepSent_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing started for step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingStepSkipped_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: step \"%@\" skipped"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingTerminated_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: test case stopped at step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingVerdict_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing: verdict for step \"%1$@\" is \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingVerdictSkip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "skip"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingVerdictTerminated" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "terminated"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SelfHealingVerdictUpdate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "update"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.SnapshotMismatchFailureReason" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "snapshot mismatch"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.StartingTestCase_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running test case \"%1$@\" on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestCaseExecutionFinished_%@_%@" : {
+      "comment" : "The log message displayed when a test case finishes executing. The first argument is the name of the test case. The second argument is the name of the device.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test case \"%1$@\" finished on \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestPlanStatusError_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test plan execution failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusCancelled_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelled step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusError_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test case execution failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusFailed_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed step \"%1$@\": %2$@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusPassed_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passed step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusRunning_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusSelfHealing_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusSkipped_%@_%@" : {
+      "comment" : "The log message for a skipped test case. The first argument is the test case description. The second argument is the string “Scene.Project.Log.InternalFailureReason”, the string “Scene.Project.Log.SnapshotMismatchFailureReason”, or the string “Scene.Project.Log.ActionExecutionFailedFailureReason”.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skipped step \"%1$@\": %2$@"
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.TestStatusWaiting_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting step \"%@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.Log.UninstallingApp_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uninstalling \"%1$@\" from \"%2$@\""
+          }
+        }
+      }
+    },
+    "Scene.Project.OpenIssuesToolbarButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report an Issue"
+          }
+        }
+      }
+    },
+    "Scene.Project.OpenProjectSettingsToolbarButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Scene.Project.StopProjectToolbarButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Scene.Project.ViewModeFlowMap" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow map"
+          }
+        }
+      }
+    },
+    "Scene.Project.ViewModeList" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List"
+          }
+        }
+      }
+    },
+    "Scene.Project.ViewModeToolbarPicker" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View mode"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AddNewEnvironmentButtonTitle" : {
+      "comment" : "Title of a button that allows the user to add a new environment to the project.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Environment"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AIBaseURLLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Base URL"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AIModelLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Model"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AIPrivacyNote" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test screenshots and step data are sent to the AI provider. The token is saved on this Mac, outside the project file."
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AISectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.AITokenLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Token"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.CloseButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.DescriptionTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project description"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.EmptyState.NoEnvironmentsDescription" : {
+      "comment" : "Description of an empty state when there are no environments in the list.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environments help you reuse dynamic data in steps"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.EmptyState.NoEnvironmentsTitle" : {
+      "comment" : "Title of an empty state view when there are no environments in the project settings.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No environments added"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.EnvironmentsSectionTitle" : {
+      "comment" : "The title of the section that lists the project's environments.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Environments"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.GeneralSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.NameTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project name"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.SaveButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.SelfHealingEnabledLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enable self-healing"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.SelfHealingMaxCallsPerStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max agent calls per step"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.SelfHealingMaxCallsPerTestCaseLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Max agent calls per test case"
+          }
+        }
+      }
+    },
+    "Scene.ProjectSettings.SelfHealingPromptLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-healing prompt"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.DoNotSelectedApp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without application"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.EmulatorsSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Emulators"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Error.BundleNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected application not found"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Error.DeviceNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device not found"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.ForceReloadButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload Devices"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.AppInstallFailed_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Application installation failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.AppInstallFinished" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Application installation finished"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.AppInstallStarted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Application installation started"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.DevicesReloaded" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices list updated"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.DeviceStatusFailed_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device status check failed: %@"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.NoBundlesAvailable" : {
+      "comment" : "Log message indicating that there are no bundles available.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No applications available to run test cases"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.NoDevicesAvailable" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No devices available to run test cases"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.Log.UtilitiesHealthCheckFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The dependencies required for the Qampanion are not installed"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.NoDeviceSelected" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No device selected"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.OpenBundlesSettingsButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Applications"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.OpenDevicesSettingsButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Devices"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.PhysicalDevicesSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Physical Devices"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.ReinstallApplicationButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinstall Application"
+          }
+        }
+      }
+    },
+    "Scene.ProjectStatus.SimulatorsSection" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulators"
+          }
+        }
+      }
+    },
+    "Scene.RootList.AddTestCaseButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Test Case"
+          }
+        }
+      }
+    },
+    "Scene.RootList.AddTestPlanButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Test Plan"
+          }
+        }
+      }
+    },
+    "Scene.RootList.CreateItemMenuButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create List Item"
+          }
+        }
+      }
+    },
+    "Scene.RootList.DeleteTestCaseConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will permanently remove the test case along with all its steps and settings"
+          }
+        }
+      }
+    },
+    "Scene.RootList.DeleteTestCaseConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm current test case deletion?"
+          }
+        }
+      }
+    },
+    "Scene.RootList.DeleteTestPlanConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will permanently remove the test plan along with all its settings"
+          }
+        }
+      }
+    },
+    "Scene.RootList.DeleteTestPlanConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm current test plan deletion?"
+          }
+        }
+      }
+    },
+    "Scene.RootList.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your first test case to get started"
+          }
+        }
+      }
+    },
+    "Scene.RootList.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No test cases yet"
+          }
+        }
+      }
+    },
+    "Scene.RootList.SortAscending" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ascending"
+          }
+        }
+      }
+    },
+    "Scene.RootList.SortByDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By Date Created"
+          }
+        }
+      }
+    },
+    "Scene.RootList.SortByName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By Name"
+          }
+        }
+      }
+    },
+    "Scene.RootList.SortByUpdatedDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By Date Updated"
+          }
+        }
+      }
+    },
+    "Scene.RootList.SortDescending" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descending"
+          }
+        }
+      }
+    },
+    "Scene.RootList.TestCasesSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cases"
+          }
+        }
+      }
+    },
+    "Scene.RootList.TestPlansSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plans"
+          }
+        }
+      }
+    },
+    "Scene.ScriptStepDetails.DescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.ScriptStepDetails.Error.StepNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script step not found"
+          }
+        }
+      }
+    },
+    "Scene.ScriptStepDetails.ParametersSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.ScriptStepDetails.RequiredStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "Scene.ScriptStepDetails.ScriptSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bash script"
+          }
+        }
+      }
+    },
+    "Scene.Snapshot.Errors.StepNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step not found"
+          }
+        }
+      }
+    },
+    "Scene.SnapshotVisualEditor.Error.LoadingFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapshot loading failed"
+          }
+        }
+      }
+    },
+    "Scene.SnapshotVisualEditor.NoScreenshotPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No snapshot found"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.ActionsSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actions"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.AddActionButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Action"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.AddExcludedZoneButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Zone"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.DescriptionLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.Errors.ActionNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action not found"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.Errors.StepNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step not found"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.Errors.ZoneNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zone not found"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.ExcludedZinesSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluded zones"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.NewZone.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New zone"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.NoActionsPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No actions added yet"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.NoExcludedZonesPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No excluded zones added yet"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.OptionalStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.ParametersSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.SnapshotThresholdLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapshot threshold"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.TakeSnapshotButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take Snapshot"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.UploadScreenshotPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No screenshot"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.CreateDefaultStepButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Default Step"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.CreateLinkedStepButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Linked Step"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.CreateNetworkRequestStepButton" : {
+      "comment" : "Button title to create a network request step.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Network Request Step"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.CreateScriptStepButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Script Step"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.CreateStepMenuButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Step"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.DeleteStepConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will permanently remove the step along with all its actions and settings"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.DeleteStepConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm step deletion?"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.DeleteTestCaseConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will permanently remove the test case along with all its steps and settings"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.DeleteTestCaseConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm current test case deletion?"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.EmptyStepsDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add steps to start building your workflow"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.EmptyStepsTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No steps yet"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.HealthCheck.DeviceSize_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device Size: %1$@x%2$@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.HealthCheck.MultipleSnapshotsWarning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Multiple screenshot sizes found"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.HealthCheck.OperatingSystem_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operating System: %@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.LinkedStepDescription_%@_%@_%@" : {
+      "comment" : "A description for a linked step in the test case details view. The first argument is the number of steps in the linked test case. The second argument is the string “Scene.TestCaseDetails.RequiredStepLabel” or the string “Scene.TestCaseDetails.OptionalStepLabel”. The third argument is the description of the linked test case step.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; Steps: %2$@; Test Case: %3$@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.LinkedStepWithoutDescription" : {
+      "comment" : "Description of a linked step in the test case details screen when the step does not have a description.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a test case to create a link"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.LinkedStepWithoutTitle" : {
+      "comment" : "Title for a step in the test case details view that does not have a title.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not selected"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.NetworkRequestStepDescription_%@_%@_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%4$@; Method: %1$@; Status Code: %2$@; Host: %3$@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.NetworkRequestStepDescription_UnknownHost" : {
+      "comment" : "A placeholder for the host name of the network request.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not specified"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.OpenReportButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View report"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.OpenSettingsButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.OptionalStepLabel" : {
+      "comment" : "A string that describes whether a step is required or optional.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.RequiredStepLabel" : {
+      "comment" : "A label for a step that is marked as required.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.ScriptStepDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseDetails.StepDescriptionLabel_%@_%@_%@" : {
+      "comment" : "A step description. The first argument is the number of actions. The second argument is the number of excluded zones. The third argument is the value of the localized string key “Common.RequiredStepLabel” or the value of the localized string key “Common.OptionalStepLabel”.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@; Actions: %2$@; Excluded Zones: %3$@"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.AddExcludedZoneButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Global Zone"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.AddExcludedZoneButton.NewZone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Zone"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ApplyToAllAlert.ApplyButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply to All Steps"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ApplyToAllAlert.Message" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have changed the default threshold or excluded zones. Do you want to apply these new parameters to all steps in this test case?"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ApplyToAllAlert.SkipButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't Apply to Steps"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ApplyToAllAlert.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Changes to All Steps?"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.CancelButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.DefaultExcludedZonesLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Excluded zones"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.DefaultSnapshotThresholdLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapshot threshold"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.DefaultValuesSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default steps parameters"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.DescriptionTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.Error.TestCaseNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test case not found"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.Error.UpdateFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to update test case"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.GeneralSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.NameTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.NoExcludedZonesDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No global excluded zone added yet"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ParametersSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.ParametersSnapshotTimeIntervalTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snapshot comparison interval"
+          }
+        }
+      }
+    },
+    "Scene.TestCaseSettings.SaveButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.DeleteTestPlanConfirmationDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It will permanently remove the test plan along with all settings"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.DeleteTestPlanConfirmationTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm current test plan deletion?"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.EmptyTestCasesDescription" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add first test case to start building your plan"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.EmptyTestCasesTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No test cases yet"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.OpenReportButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View report"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanDetails.OpenSettingsButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.CancelButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.DescriptionTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Description"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.Error.TestPlanNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test plan not found"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.Error.UpdateFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to update test plan"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.GeneralSectionTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.NameTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Scene.TestPlanSettings.SaveButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.CancelNewProjectButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.CreateProjectButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create project"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.DocumentationButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Documentation"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.EmptyState.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a new project or open an existing one to get started"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.EmptyState.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No projects yet"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.Error.DemoProjectCopyFailed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Failed to copy demo project"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.Error.DemoProjectNotFound" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo project file not found"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.Error.ProjectURLNotSpecified" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project URL not specified"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.OpenProjectButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Project"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.ProjectDirectoryTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project directory"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.ProjectNameTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project name"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.RemoveProjectButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Project"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.SaveNewProjectButtonTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.ShowProjectFileButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Project File"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.TryDemoProjectButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Demo Project"
+          }
+        }
+      }
+    },
+    "Scene.Welcome.WebsiteButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Website"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.AdditionalTools.Subtitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run tests from the terminal or AI agents"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.AdditionalTools.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CLI & MCP"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.AndroidDevicesCount %lld" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Android: %lld device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Android: %lld devices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.Bundles.Title" : {
+      "comment" : "Title of a section in the welcome screen that describes the current state of the bundles.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applications"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.BundlesCount_%lld" : {
+      "comment" : "A pluralized string that describes the number of bundles. The argument is the number of bundles.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld application"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld applications"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.BundlesDetailError" : {
+      "comment" : "Detail text for the bundles status in the welcome instruction view.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add first application in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.BundlesDetailSuccess" : {
+      "comment" : "Detail text for the bundles status.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applications are configured"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.BundlesNoBundles" : {
+      "comment" : "Text displayed in the \"Bundles\" section of the welcome instruction view when there are no bundles installed.",
+      "isCommentAutoGenerated" : true,
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No applications added"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.Dependencies.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dependencies"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesDetailAndroidOnly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android ready. Add iOS support in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesDetailAppleOnly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS ready. Add Android support in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesDetailError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of the platforms are ready. Go to settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesDetailSuccess" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both platforms ready"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesStatusError %lld %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesStatusSuccess %lld %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DependenciesStatusWarning %lld %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installed %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.Devices.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Devices"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DevicesDetailAndroidOnly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Android devices only. Add iOS devices in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DevicesDetailError" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add first device in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DevicesDetailIOSOnly" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS devices only. Add Android devices in Settings"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DevicesDetailSuccess" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Both platforms available"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DevicesNoDevices" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No devices created"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.DocumentationButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Documentation"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.FirstTestCase.CreateButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Test Case"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.FirstTestCase.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now you're ready to create your first test case! Click the button below to start adding test steps."
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.FirstTestCase.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First test-case"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.IOSDevicesCount %lld" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "iOS: %lld device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "iOS: %lld devices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.NewTestCase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Test Case"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.Project.Description" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This guide will help you set up everything you need to start testing your application"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.Project.Title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to Qampanion"
+          }
+        }
+      }
+    },
+    "Scene.WelcomeInstruction.RefreshButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

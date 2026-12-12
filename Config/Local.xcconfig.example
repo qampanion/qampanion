@@ -1,0 +1,17 @@
+// Enable Firebase Analytics: YES or NO.
+ANALYTICS_ENABLED =
+
+// Apple Developer Team ID for code signing.
+DEVELOPMENT_TEAM =
+
+// Code signing style: Automatic or Manual.
+CODE_SIGN_STYLE =
+
+// Code signing identity: Apple Development or - for local ad-hoc signing.
+CODE_SIGN_IDENTITY =
+
+// Sparkle appcast URL. Write as https:/$()/host/path.
+SPARKLE_FEED_URL =
+
+// Sparkle EdDSA public key for update verification.
+SPARKLE_PUBLIC_ED_KEY =

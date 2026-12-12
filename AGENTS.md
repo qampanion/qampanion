@@ -1,0 +1,200 @@
+# AGENTS.md
+
+Instructions for AI agents and contributors who work on Qampanion.
+
+## About the project
+
+Qampanion is a macOS app (macOS 26, Swift 6.4, Apple Silicon) that creates and runs tests for iOS and Android apps.
+
+The repository has four parts:
+
+- **App** (`Qampanion/`): the SwiftUI app.
+- **Core** (`QampanionCore/`): a local Swift package. All business logic lives here.
+- **CLI** (`QampanionCLI/`): the `QampanionCLI` binary. Homebrew installs it as `qampanion`. It is a thin layer over Core.
+- **MCP** (`QampanionMCP/`): the MCP server. Each tool runs the CLI binary next to it.
+
+The repository root is the folder that holds `Qampanion.xcworkspace`. All paths below start from it.
+
+## Working rules
+
+- Do not invent facts, APIs, files or results. If you are not sure, ask the user.
+- Do not guess what the user wants. If a request is unclear, ask a short question.
+- Keep answers short, plain and easy to read. Use simple words.
+- Make the smallest change that solves the task. Do not add features, abstractions or cleanups that nobody asked for.
+- Write clean, simple code that is easy to test. Follow the Swift API Design Guidelines and the common Swift style.
+- Do not duplicate code. Reuse what the project already has before you add something new.
+- A failing test is a signal about the code. Fix the code, not the test. Change a test only when the behavior changes on purpose.
+- Build the project after a code change. Run the tests that cover your change. Report what you ran and what you did not run.
+- Treat every committed file as public. Never commit or print secrets, tokens, keys, personal data or private paths. Keep secrets in ignored local files. Document needed values with safe placeholders.
+- Ask before you add a dependency, change a public API, or change the format of project files.
+- Do not commit, push or open a pull request unless the user asks.
+- If you use AI to write a pull request, say so in the description. Keep the change small and focused. The maintainers can reject any pull request.
+
+## Repository structure
+
+| Folder | What it holds | Put new code here |
+|---|---|---|
+| `Qampanion/Scenes/` | One folder per screen | A new screen |
+| `Qampanion/Components/` | Reusable views | A view used by 2 or more screens |
+| `Qampanion/Providers/` | Protocols and actors that give screens access to Core | Screen data access |
+| `Qampanion/Workers/` | Shared app work, such as sessions, layouts and updates | Logic that screens share |
+| `Qampanion/ViewModels/`, `Models/` | Presentation models and app-only types | View data and app types |
+| `Qampanion/Common/` | Shared app infrastructure and SwiftUI extensions | Shared app infrastructure |
+| `Qampanion/Resources/` | Assets and `Localizable.xcstrings` | Strings and images |
+| `QampanionCore/Sources/QampanionCore/` | `Qampanion<Name>Manager.swift` files are the public entry points | A new Core feature |
+| `QampanionCore/Sources/QampanionCore/Services/` | One folder per service (devices, process, snapshots, ...) | A service that talks to a tool or to the disk |
+| `QampanionCore/Sources/QampanionCore/Workers/` | Test execution | Step and action execution |
+| `QampanionCore/Sources/QampanionCore/Models/`, `Types/` | Data models and enums | Codable models, `Kind` enums |
+| `QampanionCore/Tests/QampanionCoreTests/` | Tests. The folders mirror `Sources/` | Tests, helpers in `Support/` |
+| `QampanionCLI/Commands/` | One file per command, flat | A new command |
+| `QampanionCLI/Arguments/` | `<Name>GroupArguments` and `ExpressibleByArgument` conformances | Shared options |
+| `QampanionCLI/Managers/` | CLI logic with dependencies | Logic that a command needs |
+| `QampanionMCP/Tools/` | One file per tool | A new tool |
+| `QampanionMCP/Managers/`, `Services/` | CLI runner, sessions, HTTP server | Server logic |
+| `Config/` | `.xcconfig` files and `*.example` files | Build settings |
+
+A full screen usually has `<Name>View`, `<Name>Presenter`, `<Name>Factory`, `<Name>Models` and `<Name>Error`.
+Add an `Error` file when the screen has its own errors. A small row view can use its parent screen's files.
+
+Do not create a new common folder. Use `Qampanion/Common/` for shared app infrastructure.
+Create a new folder only for 2 or more files.
+
+## Build and check
+
+Build with the Xcode MCP server if you have it. This is the recommended way.
+Build the `Qampanion` scheme.
+You can also build in Xcode or with `xcodebuild`.
+Pass `-skipMacroValidation -skipPackagePluginValidation`, because Core uses Mockable macros for test mocks.
+
+Run the Core tests:
+
+```bash
+cd QampanionCore && swift test
+```
+
+**Before every commit, run both tools from the repository root. Both must report no problems.**
+
+```bash
+swiftformat --lint .
+swiftlint lint --quiet --strict
+```
+
+Run `swiftformat .` to fix formatting. SwiftFormat and SwiftLint have fixed versions: SwiftFormat 0.64.8 and SwiftLint 0.65.1. SwiftLint checks only what SwiftFormat cannot fix. Read `.swiftformat` and `.swiftlint.yml` for the rules.
+
+## Code rules
+
+**Files and names**
+
+- Start each file with this header. SwiftLint checks it.
+
+  ```swift
+  //
+  //  <Name>.swift
+  //  Qampanion
+  //
+  //  Created by <Author> on dd.MM.yyyy.
+  //
+  ```
+
+- Name the file after its main type. A file can also hold the type's protocol and related error.
+- A type with logic and dependencies is called `<Name>Manager` and lives in `Managers/`. Do not use the suffixes `Helper`, `Util` or `Preparer`.
+- `Extensions/` holds only extensions. `Foo+Bar.swift` extends only `Foo`.
+- Groups of CLI options are called `<Name>GroupArguments`.
+- Use one term for one thing. Reuse names from Core (`Kind`, `allCases`) and do not copy an enum into a second place.
+
+**Style**
+
+- Line length is 120.
+- Avoid `static`. Use it only when the architecture needs it: a protocol requirement, a style or factory shortcut such as `.primary`, or a shared constant. A private constant is an instance property.
+- Do not add global functions. Put a new function on the type that it works with.
+- New code must not use force unwrap, `try!` or implicitly unwrapped optionals.
+- New code must not call `print`. The CLI writes through `QampanionCLI/Models/Console.swift`.
+- Only Core declares a public API.
+- Use `Mutex`, `actor` or `Sendable` for new shared state. Do not add `NSLock` or `@unchecked Sendable`.
+- Order of members in a SwiftUI view: `SwiftUI Properties` (`@State`), `Properties`, `Computed Properties`, `Content Properties` (`body`). Keep the order that SwiftFormat writes. Do not add your own `// MARK:` groups.
+
+**Comments**
+
+- Document every public protocol, enum, method and parameter of Core with `///`. Start the text with a verb in the third person, for example `Returns` or `Creates`. SwiftLint checks public declarations and selected comment starts. It does not check every parameter.
+- Do not comment what the code already says. Do not leave commented-out code.
+
+**Localization**
+
+- All user text goes into `Qampanion/Resources/Localizable.xcstrings`. Xcode adds the keys during the build. Edit single values. Do not rewrite the whole file.
+- Core strings are in `QampanionCore/Sources/QampanionCore/Resources/Localizable.xcstrings`.
+
+## Architecture
+
+- **App.** Each screen uses MVP. The View shows state. The Presenter loads and saves data through Providers and Core managers. Use an `actor` or a `Sendable` struct for the Presenter. The Factory builds the screen and passes dependencies. A screen holds no business logic.
+- **Core.** Every feature is a `Qampanion<Name>Manager` with a protocol (`...Managing`). Managers use services. Services wrap tools such as processes, files and the network.
+- **CLI.** A command parses its arguments and calls Core. A command has no business logic.
+- **MCP.** A tool checks its arguments, builds the CLI arguments and runs the CLI. A tool does not use Core managers.
+- Names of CLI commands and options, MCP tool names and schemas, and the JSON output are a public contract. Do not change them without the owners' agreement.
+
+## How to add
+
+Xcode uses synchronized folders for the app, CLI and MCP targets. New files in these folders join the target automatically.
+Swift Package Manager finds new Core files. Do not add file entries to `project.pbxproj`.
+
+**A CLI command**
+
+1. Create `QampanionCLI/Commands/<Verb><Object>Command.swift`. Use the same style as the neighbor commands.
+2. Put the logic in Core. The command only calls it.
+3. Use `console` for output. Data goes to stdout. Errors go to stderr (`throw CLIError("...")`).
+4. Register the command in `subcommands` in `QampanionCLI/QampanionCLI.swift`.
+
+**An MCP tool**
+
+1. Create `QampanionMCP/Tools/<Verb><Object>Tool.swift`. Copy the shape of a neighbor tool: `var tool` and `func handle(_:)`. Add `enum Arguments` if the tool takes arguments.
+2. The tool name is `snake_case`. It runs the CLI command with the same name in `kebab-case`. Add and register that CLI command if it does not exist.
+3. Add the tool to the list in `QampanionMCP/Services/MCPService.swift`.
+4. Use Core `allCases` for schema values when Core defines them.
+
+**A screen**
+
+1. Create a folder in `Qampanion/Scenes/...` with `View`, `Presenter`, `Factory` and `Models`. Add `Error` if the screen needs it.
+2. Put data access behind a Provider protocol. Do not call Core from the View.
+3. Add user text to `Qampanion/Resources/Localizable.xcstrings`.
+
+**A Core feature**
+
+1. Add or extend a `Qampanion<Name>Manager` and its protocol. Put tool or disk access in a service.
+2. Add `@Mockable` to a protocol if tests need a generated mock.
+3. Document the public API with `///`.
+4. Add tests if the code holds business logic (see below).
+
+## Tests
+
+- Tests cover only critical business logic of Core: managers, the test runner, snapshot comparison, the project file coder, the data store. Do not test views, thin wrappers, the CLI or the MCP server.
+- Use Swift Testing (`import Testing`). Do not use XCTest.
+- One suite per type: `@Suite("TypeName") struct TypeNameTests`. The test file sits in the folder that mirrors the source folder.
+- Create the object under test with `makeSUT()` or a test harness in each test. Share no mutable state.
+- Split setup, action and checks with `// given`, `// when`, `// then`. Error tests can put checks in `// when`.
+- Start the `@Test` display name with `Should ...`.
+- Mark Core protocols with `@Mockable` and use the generated mocks. Do not use the network, real processes, `UserDefaults.standard`, the Keychain or singletons. Use a temporary folder for files.
+- Test errors with `#expect { ... } throws:`. Add `await` for async calls.
+- Set `.timeLimit(.minutes(1))` on async tests that can wait for work.
+- Do not use `Issue.record`, `Task.sleep`, `try!`, `DispatchSemaphore` or `.serialized`.
+- Put shared builders in `QampanionCore/Tests/QampanionCoreTests/Support/`. The temporary folder helper is in `.../Helpers/TemporaryDirectory.swift`.
+
+## Commits and pull requests
+
+- Use Conventional Commits: `feat(core): ...`, `fix(cli): ...`, `test(core): ...`, `docs: ...`.
+- One pull request holds one logical change.
+- SwiftFormat, SwiftLint and the Core tests must pass.
+- A new contributor signs the [CLA](CLA.md). Read [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Changelog
+
+- Keep `CHANGELOG.md` up to date. Follow the rules at the top of that file.
+- Add the entry when the work on a feature or fix is done, before you open the pull request. Do not add it earlier.
+- Add the line under `[Unreleased]`, in the group that fits (Added, Changed, Fixed, Removed, Deprecated, Security).
+- Start the line with a verb in the third person: Adds, Changes, Fixes, Removes, Deprecates. For a security fix, start with Fixes.
+- Keep it a plain list. One short line for one change. Do not add technical details.
+- Skip changes that users do not see, such as tests, comments and formatting.
+
+## Do not touch
+
+- Secrets and private files: `Config/Local.xcconfig`, `GoogleService-Info.plist`, signing keys, certificates and tokens. Never commit them. Never print them.
+- Use the `*.example` files in `Config/` as templates.
+- Official builds send anonymous usage events. A build from source does not (`ANALYTICS_ENABLED = NO`). Do not change this default.
