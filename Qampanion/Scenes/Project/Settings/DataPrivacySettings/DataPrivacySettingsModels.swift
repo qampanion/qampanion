@@ -9,8 +9,6 @@ import Foundation
 
 enum DataPrivacySettingsModels {
     struct ScreenViewModel: Sendable {
-        let isAnalyticsAvailable: Bool
-        let isAnalyticsEnabled: Bool
         let cacheDirectoryPath: String
     }
 }

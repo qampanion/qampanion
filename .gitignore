@@ -6,7 +6,6 @@
 
 # Local config and secrets
 Config/Local.xcconfig
-Qampanion/Resources/GoogleService-Info.plist
 
 # Agent tools
 .sc

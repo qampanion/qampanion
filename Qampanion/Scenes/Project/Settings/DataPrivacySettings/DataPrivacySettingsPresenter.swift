@@ -11,23 +11,19 @@ import QampanionCore
 
 protocol DataPrivacySettingsPresenting: Sendable {
     func loadViewModel() async -> ViewState<DataPrivacySettingsModels.ScreenViewModel>
-    func setAnalyticsEnabled(_ isEnabled: Bool) async
     func openCacheFolder() async throws(DataPrivacySettingsError)
 }
 
 struct DataPrivacySettingsPresenter: DataPrivacySettingsPresenting {
     // MARK: Properties
 
-    private let analyticsService: AnalyticsServicing
     private let systemUtilitiesManager: QampanionSystemUtilitiesManaging
 
     // MARK: Lifecycle
 
     init(
-        analyticsService: AnalyticsServicing,
-        systemUtilitiesManager: QampanionSystemUtilitiesManaging,
+        systemUtilitiesManager: QampanionSystemUtilitiesManaging
     ) {
-        self.analyticsService = analyticsService
         self.systemUtilitiesManager = systemUtilitiesManager
     }
 
@@ -38,15 +34,9 @@ struct DataPrivacySettingsPresenter: DataPrivacySettingsPresenting {
 
         return .default(
             DataPrivacySettingsModels.ScreenViewModel(
-                isAnalyticsAvailable: analyticsService.isAvailable,
-                isAnalyticsEnabled: analyticsService.isEnabled,
-                cacheDirectoryPath: cacheURL.path,
+                cacheDirectoryPath: cacheURL.path
             )
         )
-    }
-
-    func setAnalyticsEnabled(_ isEnabled: Bool) async {
-        analyticsService.setEnabled(isEnabled)
     }
 
     func openCacheFolder() async throws(DataPrivacySettingsError) {

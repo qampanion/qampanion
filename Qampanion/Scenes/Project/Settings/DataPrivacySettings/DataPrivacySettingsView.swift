@@ -14,29 +14,12 @@ struct DataPrivacySettingsView: View {
     private var state: ViewState<DataPrivacySettingsModels.ScreenViewModel> = .loading
 
     @State
-    private var isAnalyticsEnabled: Bool = false
-
-    @State
     private var error: Error?
 
     // MARK: Properties
 
     let presenter: DataPrivacySettingsPresenting
     let onDismiss: () -> Void
-
-    // MARK: Computed Properties
-
-    private var analyticsEnabledBinding: Binding<Bool> {
-        Binding(
-            get: { isAnalyticsEnabled },
-            set: { newValue in
-                isAnalyticsEnabled = newValue
-                Task {
-                    await requestToSetAnalyticsEnabled(newValue)
-                }
-            },
-        )
-    }
 
     // MARK: Content Properties
 
@@ -75,21 +58,6 @@ private extension DataPrivacySettingsView {
     @ViewBuilder
     func contentView(_ viewModel: DataPrivacySettingsModels.ScreenViewModel) -> some View {
         Form {
-            Section {
-                Toggle("Scene.DataPrivacySettings.UsageData.ToggleTitle", isOn: analyticsEnabledBinding)
-                    .disabled(!viewModel.isAnalyticsAvailable)
-            } header: {
-                Text("Scene.DataPrivacySettings.UsageData.SectionTitle")
-            } footer: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Scene.DataPrivacySettings.UsageData.Footer")
-
-                    if !viewModel.isAnalyticsAvailable {
-                        Text("Scene.DataPrivacySettings.UsageData.UnavailableMessage")
-                    }
-                }
-            }
-
             Section("Scene.DataPrivacySettings.Storage.SectionTitle") {
                 LabeledContent("Scene.DataPrivacySettings.Storage.CachePathLabel") {
                     Text(viewModel.cacheDirectoryPath)
@@ -121,17 +89,7 @@ private extension DataPrivacySettingsView {
 
 private extension DataPrivacySettingsView {
     func requestToLoadViewModel() async {
-        let loadedState = await presenter.loadViewModel()
-
-        if case let .default(viewModel) = loadedState {
-            isAnalyticsEnabled = viewModel.isAnalyticsEnabled
-        }
-
-        state = loadedState
-    }
-
-    func requestToSetAnalyticsEnabled(_ isEnabled: Bool) async {
-        await presenter.setAnalyticsEnabled(isEnabled)
+        state = await presenter.loadViewModel()
     }
 
     func requestToOpenCacheFolder() async {

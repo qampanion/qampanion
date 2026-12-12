@@ -14,7 +14,6 @@
 		9AABFA002F47A23C002CE838 /* QampanionCLI in CopyFiles */ = {isa = PBXBuildFile; fileRef = 9A5045782F46502D00FE8CEA /* QampanionCLI */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		9ACC770F2F65C1D600DE8C35 /* QampanionMCP in CopyFiles */ = {isa = PBXBuildFile; fileRef = 9ACC77022F65C1AA00DE8C35 /* QampanionMCP */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		9ACC77122F65C42400DE8C35 /* MCP in Frameworks */ = {isa = PBXBuildFile; productRef = 9ACC77112F65C42400DE8C35 /* MCP */; settings = {ATTRIBUTES = (Required, ); }; };
-		9AF4CC952F6EF35000B13029 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */; };
 		9B1000012F90000000000001 /* Hummingbird in Frameworks */ = {isa = PBXBuildFile; productRef = 9B1000032F90000000000001 /* Hummingbird */; };
 		9B1000022F90000000000001 /* ArgumentParser in Frameworks */ = {isa = PBXBuildFile; productRef = 9B1000042F90000000000001 /* ArgumentParser */; };
 		9C0000012FA0000000000001 /* QampanionCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9C0000112FA0000000000001 /* QampanionCore */; };
@@ -116,7 +115,6 @@
 			files = (
 				9C0000012FA0000000000001 /* QampanionCore in Frameworks */,
 				9C0000022FA0000000000001 /* Logging in Frameworks */,
-				9AF4CC952F6EF35000B13029 /* FirebaseAnalytics in Frameworks */,
 				9A8C07392E031BD6005E9BAE /* Sparkle in Frameworks */,
 			);
 		};
@@ -223,7 +221,6 @@
 			name = Qampanion;
 			packageProductDependencies = (
 				9A8C07382E031BD6005E9BAE /* Sparkle */,
-				9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */,
 				9C0000112FA0000000000001 /* QampanionCore */,
 				9C0000122FA0000000000001 /* Logging */,
 			);
@@ -267,7 +264,6 @@
 				9A5045812F46534100FE8CEA /* XCRemoteSwiftPackageReference "swift-argument-parser" */,
 				9ACC77102F65C42400DE8C35 /* XCRemoteSwiftPackageReference "swift-sdk" */,
 				9A428D072F65C62800D51C04 /* XCRemoteSwiftPackageReference "swift-service-lifecycle" */,
-				9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				9B1000052F90000000000001 /* XCRemoteSwiftPackageReference "hummingbird" */,
 				9B30000A2F90000000000001 /* XCRemoteSwiftPackageReference "swift-log" */,
 				9C0000102FA0000000000001 /* XCLocalSwiftPackageReference "QampanionCore" */,
@@ -696,14 +692,6 @@
 				minimumVersion = 0.12.0;
 			};
 		};
-		9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 12.11.0;
-			};
-		};
 		9B1000052F90000000000001 /* XCRemoteSwiftPackageReference "hummingbird" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/hummingbird-project/hummingbird.git";
@@ -747,11 +735,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9ACC77102F65C42400DE8C35 /* XCRemoteSwiftPackageReference "swift-sdk" */;
 			productName = MCP;
-		};
-		9AF4CC942F6EF35000B13029 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 9AF4CC932F6EF35000B13029 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
 		};
 		9B1000032F90000000000001 /* Hummingbird */ = {
 			isa = XCSwiftPackageProductDependency;

@@ -33,6 +33,4 @@ enum UserDefaultsKey: String {
     case viewCachedExcludedZoneExpandStates = "view_cached_excluded_zone_expand_states"
 
     case viewCachedResponseComparisonExpandStates = "view_cached_response_comparison_expand_states"
-
-    case isAnalyticsEnabled = "is_analytics_enabled"
 }

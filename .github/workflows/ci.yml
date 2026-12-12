@@ -96,8 +96,8 @@ jobs:
           xcodebuild -version
           swift --version
 
-      # Config/Local.xcconfig and GoogleService-Info.plist are not in the repository.
-      # The build works without them. Signing is off and nothing is archived.
+      # Config/Local.xcconfig is not in the repository.
+      # The build works without it. Signing is off and nothing is archived.
       - name: Build the Qampanion scheme
         run: |
           xcodebuild build \

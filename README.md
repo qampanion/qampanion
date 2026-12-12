@@ -129,7 +129,7 @@ Install the skill with `qampanion install-skill`. The skill source is [qampanion
 
 You need Xcode 27 or later (Swift 6.4). Open `Qampanion.xcworkspace`, choose the `Qampanion` scheme, and run.
 
-Official builds send anonymous usage events by default. Builds from source do not.
+Qampanion has no telemetry. It sends no usage data.
 
 ## Contributing and support
 

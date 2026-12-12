@@ -195,6 +195,6 @@ Swift Package Manager finds new Core files. Do not add file entries to `project.
 
 ## Do not touch
 
-- Secrets and private files: `Config/Local.xcconfig`, `GoogleService-Info.plist`, signing keys, certificates and tokens. Never commit them. Never print them.
+- Secrets and private files: `Config/Local.xcconfig`, signing keys, certificates and tokens. Never commit them. Never print them.
 - Use the `*.example` files in `Config/` as templates.
-- Official builds send anonymous usage events. A build from source does not (`ANALYTICS_ENABLED = NO`). Do not change this default.
+- Qampanion has no telemetry. Do not add a network call that sends usage data.
