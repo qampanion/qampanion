@@ -34,10 +34,10 @@ enum Environments {
     enum ContentDownloadURLs {
         static let skill =
             "https://github.com/qampanion/qampanion-skill/releases/download/\(ContentVersions.skill)/qampanion-skill-\(ContentVersions.skill).tar.gz"
-        static let skillSHA256 = "b5a575c63e97f9099eb2ec09c4eb274802e4ba4919fca0fccbc86212b72d9147"
+        static let skillSHA256 = "607a0b2ca863e9cb6adc39c6f9caaa1367725a093c20fd8ff583784e346e3eed"
         static let demo =
             "https://github.com/qampanion/qampanion-demo/releases/download/\(ContentVersions.demo)/qampanion-demo-\(ContentVersions.demo).tar.gz"
-        static let demoSHA256 = "d4e25618a3500981138e9f13ba8028234bf4989dd64375def0142c79011278b9"
+        static let demoSHA256 = "d239c3d1c53c066b693fb7dffd423cb3b54fc59f3826460b6a8e1acf566a5b98"
     }
 
     enum ToolDownloadURLs {
