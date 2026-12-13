@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Builds a Qampanion release: archive, sign, notarize, DMG and Sparkle appcast.
-# The appcast has one item: this release. It replaces the live appcast.
+# The appcast has one item: this release. The GitHub Release publishes it.
 # It does not publish anything. GitHub Actions (.github/workflows/release.yml) publishes the DMG.
 #
 # Run it from any folder:
@@ -40,7 +40,7 @@ ENV_NAMES="RELEASE_TAG APPLE_TEAM_ID EXPECTED_CERT_SHA1 SIGNING_IDENTITY
 DEVELOPER_ID_P12_BASE64 DEVELOPER_ID_P12_PASSWORD
 APPLE_ID APPLE_APP_PASSWORD NOTARY_KEYCHAIN_PROFILE ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64 ASC_KEY_P8_PATH
 SPARKLE_FEED_URL SPARKLE_PUBLIC_ED_KEY SPARKLE_ED_PRIVATE_KEY SEED_APPCAST
-RELEASE_NOTES_FILE RELEASE_NOTES_URL_PREFIX
+RELEASE_NOTES_FILE
 RELEASE_GITHUB_REPOSITORY RELEASE_OUTPUT_DIR RELEASE_DRY_BUILD CREATE_DMG"
 
 # Child processes must not get these values. The script passes them only where it needs them.
@@ -118,8 +118,7 @@ load_settings() {
     if [[ -z "${RELEASE_TAG:-}" && "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
         RELEASE_TAG="$GITHUB_REF_NAME"
     fi
-    RELEASE_GITHUB_REPOSITORY="${RELEASE_GITHUB_REPOSITORY:-${GITHUB_REPOSITORY:-qampanion/Qampanion}}"
-    RELEASE_NOTES_URL_PREFIX="${RELEASE_NOTES_URL_PREFIX:-https://qampanion.com/releases/}"
+    RELEASE_GITHUB_REPOSITORY="${RELEASE_GITHUB_REPOSITORY:-${GITHUB_REPOSITORY:-qampanion/qampanion}}"
     RELEASE_OUTPUT_DIR="${RELEASE_OUTPUT_DIR:-$REPO_ROOT/.build/release}"
     SIGNING_IDENTITY="${SIGNING_IDENTITY:-Developer ID Application}"
     CREATE_DMG="${CREATE_DMG:-create-dmg}"
@@ -140,7 +139,6 @@ normalize_sha1() {
 check_settings() {
     [[ "$RELEASE_GITHUB_REPOSITORY" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] \
         || fail "RELEASE_GITHUB_REPOSITORY must look like owner/name"
-    [[ "$RELEASE_NOTES_URL_PREFIX" == https://*/ ]] || fail "RELEASE_NOTES_URL_PREFIX must start with https:// and end with /"
     if [[ -n "${SPARKLE_FEED_URL:-}" ]]; then
         [[ "$SPARKLE_FEED_URL" == https://* ]] || fail "SPARKLE_FEED_URL must start with https://"
     fi
@@ -615,6 +613,8 @@ generate_appcast() {
     local dir="$WORK_DIR/sparkle" download_prefix
     [[ -x "$bin/generate_appcast" && -x "$bin/sign_update" ]] || fail "Sparkle tools not found in $bin"
     download_prefix="https://github.com/$RELEASE_GITHUB_REPOSITORY/releases/download/v$version/"
+    # The notes are an asset of the same GitHub Release as the DMG.
+    RELEASE_NOTES_URL_PREFIX="$download_prefix"
     rm -rf "$dir"
     mkdir -p "$dir"
     cp "$dmg" "$dir/"

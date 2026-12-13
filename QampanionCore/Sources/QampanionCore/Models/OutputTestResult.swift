@@ -114,6 +114,7 @@ public struct OutputTestResult: Codable, Sendable {
 
 // MARK: - Public Methods
 
+/// Adds helpers to read an output test result.
 public extension OutputTestResult {
     /// Returns the path of the diff image of the first step that has one.
     var firstDiffPath: String? {

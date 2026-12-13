@@ -96,7 +96,6 @@ struct QampanionApp: App {
         let qampanionFlowGraphManager = QampanionCoreFactory.default.makeFlowGraphManager()
         let qampanionReportsManager = QampanionCoreFactory.default.makeReportsManager()
         let qampanionSystemUtilitiesManager = QampanionCoreFactory.default.makeSystemUtilitiesManager()
-        let qampanionResourcesManaging = QampanionCoreFactory.default.makeResourcesManager()
         let qampanionDemoProjectManager = QampanionCoreFactory.default.makeDemoProjectManager()
         let qampanionSkillManager = QampanionCoreFactory.default.makeSkillManager()
         let qampanionAITokenProvider = QampanionCoreFactory.default.makeAITokenProvider()
@@ -140,7 +139,6 @@ struct QampanionApp: App {
             (QampanionFlowGraphManaging.self, qampanionFlowGraphManager),
             (QampanionReportsManaging.self, qampanionReportsManager),
             (QampanionSystemUtilitiesManaging.self, qampanionSystemUtilitiesManager),
-            (QampanionResourcesManaging.self, qampanionResourcesManaging),
             (QampanionDemoProjectManaging.self, qampanionDemoProjectManager),
             (QampanionSkillManaging.self, qampanionSkillManager),
             (AITokenProviding.self, qampanionAITokenProvider),

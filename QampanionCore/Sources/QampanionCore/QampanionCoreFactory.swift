@@ -30,8 +30,6 @@ public protocol QampanionCoreFactoring: Sendable {
     func makeBundlesManager() -> QampanionBundlesManaging
     /// Creates a manager for the demo project.
     func makeDemoProjectManager() -> QampanionDemoProjectManaging
-    /// Creates a manager for app resources.
-    func makeResourcesManager() -> QampanionResourcesManaging
     /// Creates a manager for the AI skill.
     func makeSkillManager() -> QampanionSkillManaging
     /// Creates a manager for AI requests.
@@ -283,13 +281,6 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
                 fileStorageService: fileStorageService,
                 processService: SubprocessService(),
             ),
-        )
-    }
-
-    public func makeResourcesManager() -> QampanionResourcesManaging {
-        QampanionResourcesManager(
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(),
         )
     }
 

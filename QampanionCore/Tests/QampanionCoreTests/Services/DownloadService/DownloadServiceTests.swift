@@ -21,7 +21,13 @@ struct DownloadServiceTests {
         let destination = URL(filePath: "/tmp/tool.zip")
         let body = Data((0..<150_000).map { UInt8($0 % 251) })
         StubURLProtocol.register(.init(statusCode: 200, body: body), for: url)
-        given(fileStorageService).saveData(.any, to: .any).willReturn()
+        let movedBody = Mutex<Data?>(nil)
+        given(fileStorageService).remove(at: .any).willReturn()
+        given(fileStorageService).createDirectory(at: .any).willReturn()
+        given(fileStorageService).move(from: .any, to: .any).willProduce { source, _ in
+            movedBody.withLock { $0 = try? Data(contentsOf: source) }
+            try? FileManager.default.removeItem(at: source)
+        }
         let progress = Mutex<[Double]>([])
 
         // when
@@ -30,7 +36,8 @@ struct DownloadServiceTests {
         }
 
         // then
-        verify(fileStorageService).saveData(.value(body), to: .value(destination)).called(.once)
+        verify(fileStorageService).move(from: .any, to: .value(destination)).called(.once)
+        #expect(movedBody.withLock { $0 } == body)
         #expect(progress.withLock { $0.last } == 1.0)
     }
 
@@ -56,7 +63,7 @@ struct DownloadServiceTests {
         }
 
         // then
-        verify(fileStorageService).saveData(.any, to: .any).called(.never)
+        verify(fileStorageService).move(from: .any, to: .any).called(.never)
     }
 }
 

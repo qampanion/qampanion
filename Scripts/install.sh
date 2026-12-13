@@ -3,7 +3,7 @@
 # Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both
 set -eu
 
-APPCAST_URL="https://qampanion.com/releases/appcast.xml"
+APPCAST_URL="https://github.com/qampanion/qampanion/releases/latest/download/appcast.xml"
 DMG_URL_PREFIX="https://github.com/qampanion/qampanion/releases/"
 LATEST_DMG_URL="${DMG_URL_PREFIX}latest/download/Qampanion.dmg"
 TEAM_ID="AWB8DKZQ82"

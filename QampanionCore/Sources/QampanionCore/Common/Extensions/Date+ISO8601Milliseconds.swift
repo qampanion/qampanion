@@ -50,6 +50,7 @@ extension Date {
 
 // MARK: - Coding Strategies
 
+/// Adds the ISO 8601 milliseconds strategy to the JSON encoder.
 public extension JSONEncoder.DateEncodingStrategy {
     /// Encodes a date as an ISO 8601 string with milliseconds.
     static let iso8601Milliseconds = JSONEncoder.DateEncodingStrategy.custom { date, encoder in
@@ -68,6 +69,7 @@ public extension JSONEncoder.DateEncodingStrategy {
     }
 }
 
+/// Adds the ISO 8601 milliseconds strategy to the JSON decoder.
 public extension JSONDecoder.DateDecodingStrategy {
     /// Decodes a date from an ISO 8601 string with milliseconds.
     static let iso8601Milliseconds = JSONDecoder.DateDecodingStrategy.custom { decoder in

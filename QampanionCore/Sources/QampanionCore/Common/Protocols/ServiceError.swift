@@ -15,6 +15,7 @@ public protocol ServiceError: LocalizedError, Sendable {
     var underlyingError: Error? { get }
 }
 
+/// Adds default values to a service error.
 public extension ServiceError {
     /// Returns the error message as the localized description.
     var errorDescription: String? {

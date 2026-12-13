@@ -2,9 +2,9 @@
 
 `Scripts/release.sh` builds, signs and notarizes the app. It makes the DMG, its SHA-256, `appcast.xml` and the release notes. It publishes nothing.
 `.github/workflows/release.yml` runs the script for a `v*` tag and publishes the DMG in a GitHub Release.
-You upload the appcast and the notes to the website.
+The appcast and the notes are assets of the GitHub Release. Installed apps read them from there.
 
-`appcast.xml` has one item: the new release. It replaces the live file. The script reads the seed appcast only to check that the new build number is greater. The seed is `appcast.xml` of the latest GitHub Release. The first release uses `Scripts/seed-appcast.xml`. The script does not read the website.
+`appcast.xml` has one item: the new release. The app reads `https://github.com/qampanion/qampanion/releases/latest/download/appcast.xml`. The appcast links to the notes in the same release. The script reads the seed appcast only to check that the new build number is greater. The seed is `appcast.xml` of the latest GitHub Release. The first release uses `Scripts/seed-appcast.xml`.
 
 ## One-time setup
 
@@ -37,7 +37,7 @@ Run these commands on your Mac in the repository root. They send each value stra
    ```bash
    ./generate_keys -p                     # prints the public key
    gh variable set SPARKLE_PUBLIC_ED_KEY --env release --body "<public key>"
-   gh variable set SPARKLE_FEED_URL --env release --body "https://qampanion.com/releases/appcast.xml"
+   gh variable set SPARKLE_FEED_URL --env release --body "https://github.com/qampanion/qampanion/releases/latest/download/appcast.xml"
    ./generate_keys -x sparkle-private.txt
    gh secret set SPARKLE_ED_PRIVATE_KEY --env release < sparkle-private.txt
    rm sparkle-private.txt
@@ -54,7 +54,7 @@ Run these commands on your Mac in the repository root. They send each value stra
 
 ## Cut a release
 
-1. Set the new `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in **all** targets. The build number must be greater than every build in the seed appcast.
+1. **Bump the version before you publish.** Set the new `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in **all** targets. The build number must be greater than every build in the seed appcast.
 2. In `CHANGELOG.md`, rename `[Unreleased]` to `## [<version>] - <date>` and add a new empty `[Unreleased]`. The release notes come from this section.
 3. Merge to `main`. Then tag the merge commit and push the tag:
 
@@ -63,19 +63,18 @@ Run these commands on your Mac in the repository root. They send each value stra
    ```
 
 4. In **Actions → Release**, approve the `release` environment. The job checks the tag, builds, signs, notarizes and publishes the GitHub Release.
-5. Download `appcast.xml` and `Qampanion-<version>.html` from the GitHub Release (or from the artifact `release-v<version>`). Upload `Qampanion-<version>.html` to `https://qampanion.com/releases/`. Then replace the live `appcast.xml` with the new one.
-6. Check the live appcast. Check that an installed older version finds the update.
-7. Update the cask in `qampanion/homebrew-tap` by hand (version and SHA-256 from the release output).
+5. Check the live appcast at the feed URL. Check that an installed older version finds the update.
+6. Update the cask in `qampanion/homebrew-tap` by hand (version and SHA-256 from the release output).
 
 The workflow stops if a GitHub Release for the tag already exists. It never replaces a DMG.
 
-The GitHub Release has two copies of the DMG: `Qampanion-<version>.dmg` (the appcast uses it) and `Qampanion.dmg`. The website download button and `Scripts/install.sh` use `https://github.com/qampanion/qampanion/releases/latest/download/Qampanion.dmg`. Only `appcast.xml` and the notes go to the website.
+The GitHub Release has two copies of the DMG: `Qampanion-<version>.dmg` (the appcast uses it) and `Qampanion.dmg`. The website download button and `Scripts/install.sh` use `https://github.com/qampanion/qampanion/releases/latest/download/Qampanion.dmg`.
 
 ## Dry run
 
 Open **Actions → Release → Run workflow**. In **Use workflow from**, select the tag (not a branch).
 The run builds, signs and notarizes, and uploads the files as an artifact. It does not create a release.
-Do not upload the appcast of a dry run to the website: its DMG link points to a release that does not exist.
+The appcast of a dry run is not published: its DMG link points to a release that does not exist.
 
 ## Release on your Mac
 
@@ -88,8 +87,8 @@ Do not upload the appcast of a dry run to the website: its DMG link points to a 
 
 ## Rollback
 
-- Bad appcast: upload the previous `appcast.xml` to the website again. Installed apps then stop seeing the update.
-- Bad DMG: do not replace the asset. Its EdDSA signature is in the appcast. Upload the previous `appcast.xml` again, fix the problem, and release a new version with a higher build number.
+- Bad release: delete the GitHub Release (`gh release delete v<version>`, keep the tag). `releases/latest` then points to the previous release and its appcast. Installed apps stop seeing the bad update.
+- Bad DMG: do not replace the asset. Its EdDSA signature is in the appcast. Delete the release as above, fix the problem, and release a new version with a higher build number.
 - Do not move or reuse a published tag.
 
 ## Changing the Apple Developer account

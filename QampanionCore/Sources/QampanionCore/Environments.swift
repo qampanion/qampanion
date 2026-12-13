@@ -12,7 +12,7 @@ enum Environments {
     enum SystemUtilitiesVersions {
         static let java: String = "21"
         static let sdkmanager: String = "latest"
-        static let cmdlineTools: String = "19.0"
+        static let cmdlineTools: String = "20.0"
         static let buildTools: String = "34.0.0"
     }
 
