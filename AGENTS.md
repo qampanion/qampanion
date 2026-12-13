@@ -193,6 +193,13 @@ Swift Package Manager finds new Core files. Do not add file entries to `project.
 - Keep it a plain list. One short line for one change. Do not add technical details.
 - Skip changes that users do not see, such as tests, comments and formatting.
 
+## Releases
+
+- Before you publish a release, bump the version. Set a new `MARKETING_VERSION` and a higher `CURRENT_PROJECT_VERSION` in all targets.
+- Rename `[Unreleased]` in `CHANGELOG.md` to the new version. The release notes come from it.
+- Follow `RELEASING.md`. Do not tag, push or publish a release unless the user asks.
+- The app reads the update feed from GitHub Releases. Do not upload the appcast or the notes to the website.
+
 ## Do not touch
 
 - Secrets and private files: `Config/Local.xcconfig`, signing keys, certificates and tokens. Never commit them. Never print them.

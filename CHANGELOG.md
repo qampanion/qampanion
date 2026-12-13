@@ -18,6 +18,7 @@ How to write entries:
 
 ### Changed
 - Speeds up the download of the testing tools and the Java runtime. It uses much less memory.
+- Checks for app updates and reads release notes from GitHub Releases.
 
 ## [0.0.77] - 2026-12-12
 
