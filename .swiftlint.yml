@@ -19,6 +19,9 @@ excluded:
   - "**/xcuserdata"
   - "**/Package.swift"
 
+missing_docs:
+  excludes_extensions: false
+
 force_try:
   severity: warning
 

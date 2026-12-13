@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Adds the shared Qampanion decoder.
 public extension JSONDecoder {
     /// Shared decoder: ISO 8601 dates with milliseconds. Pairs with `JSONEncoder.qampanion`. Do not mutate.
     static let qampanion: JSONDecoder = {

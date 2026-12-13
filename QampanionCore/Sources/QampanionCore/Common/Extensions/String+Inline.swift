@@ -5,6 +5,7 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
+/// Adds single-line formatting to a string.
 public extension String {
     /// Returns a single-line version of the string with newlines replaced by spaces and consecutive spaces collapsed.
     ///

@@ -23,6 +23,7 @@ public enum SystemUtilityType: String, Sendable, CaseIterable {
 
 // MARK: - SystemUtilityType + Platform
 
+/// Adds the platform of a system utility.
 public extension SystemUtilityType {
     /// Returns the platform that the tool belongs to.
     var platform: SystemUtilityPlatform {
@@ -42,6 +43,7 @@ public extension SystemUtilityType {
 
 // MARK: - SystemUtilityType + License
 
+/// Adds the license information of a system utility.
 public extension SystemUtilityType {
     /// Returns the URL of the tool license, or nil if there is none.
     var licenseURL: URL? {

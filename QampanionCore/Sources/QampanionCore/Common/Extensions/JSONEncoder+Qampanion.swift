@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Adds the shared Qampanion encoder.
 public extension JSONEncoder {
     /// Shared encoder: pretty-printed, sorted keys, unescaped slashes, ISO 8601 dates with milliseconds. Do not mutate.
     static let qampanion: JSONEncoder = {

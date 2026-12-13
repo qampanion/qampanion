@@ -637,16 +637,6 @@
         }
       }
     },
-    "Download.Error.SaveFailed" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Failed to save the downloaded file"
-          }
-        }
-      }
-    },
     "FileStorage.Error.DataCorrupted" : {
       "localizations" : {
         "en" : {

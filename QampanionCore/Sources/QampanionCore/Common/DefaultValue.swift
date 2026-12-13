@@ -100,6 +100,7 @@ extension DefaultCodable: Hashable where Provider.Value: Hashable {}
 
 // MARK: - KeyedDecodingContainer
 
+/// Adds decoding with a default value to a keyed container.
 public extension KeyedDecodingContainer {
     /// Decodes a ``DefaultCodable`` value, substituting `Provider.defaultValue`
     /// when the key is absent or decoding fails.

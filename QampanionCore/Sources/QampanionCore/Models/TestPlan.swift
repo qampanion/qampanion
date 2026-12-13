@@ -62,6 +62,7 @@ public struct TestPlan: Identifiable, Codable, Hashable, Sendable {
 
 // MARK: - TestPlan + Codable
 
+/// Adds Codable support to a test plan.
 public extension TestPlan {
     private enum CodingKeys: String, CodingKey {
         case id, createdDate, updatedDate, name, description, testCaseIDs

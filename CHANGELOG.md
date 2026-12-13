@@ -14,6 +14,11 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.78] - 2026-12-13
+
+### Changed
+- Speeds up the download of the testing tools and the Java runtime. It uses much less memory.
+
 ## [0.0.77] - 2026-12-12
 
 ### Added

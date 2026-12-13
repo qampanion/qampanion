@@ -52,6 +52,7 @@ public struct StorageWrapper<Value> where Value: Codable {
 
 extension StorageWrapper: Sendable where Value: Sendable {}
 
+/// Adds a fallback value for optional storage items.
 public extension StorageWrapper where Value: ExpressibleByNilLiteral {
     /// Creates a wrapper with the storage item and nil as the fallback value.
     init(_ key: StorageItem<Value>, value: Value = nil) {
