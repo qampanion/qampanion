@@ -14,6 +14,16 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.79] - 2026-12-17
+
+### Added
+- Adds the Tap element action in the app, the CLI and MCP. It taps a UI element by its Maestro-compatible ID or text.
+- Adds the element ID to the output of the UI hierarchy command.
+
+### Changed
+- Changes the label of the step switch in the step details to "Required step".
+- Updates the Qampanion skill for AI agents to describe the Tap element action.
+
 ## [0.0.78] - 2026-12-13
 
 ### Changed
