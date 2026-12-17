@@ -88,7 +88,8 @@ struct UpdateActionTool: MCPTool {
                         "type": .string("string"),
                         "description": .string(
                             "Element text or regex for tapElement action. "
-                                + "Uses a case-insensitive full regex match or exact text. Line breaks count as one space."
+                                + "Uses a case-insensitive full regex match or exact text. "
+                                + "Line breaks count as one space."
                         ),
                     ]),
                     Arguments.fromX.rawValue: .object([
