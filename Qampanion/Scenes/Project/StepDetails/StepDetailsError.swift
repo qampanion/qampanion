@@ -5,6 +5,7 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
+import QampanionCore
 import SwiftUI
 
 enum StepDetailsError: PresentingError {
@@ -14,6 +15,7 @@ enum StepDetailsError: PresentingError {
     case excludedZoneNotFound
     case stepNotFound
     case actionNotFound
+    case invalidElementSelector(ElementSelectorError)
 
     // MARK: Computed Properties
 
@@ -31,6 +33,8 @@ enum StepDetailsError: PresentingError {
             "Scene.StepDetails.Errors.StepNotFound"
         case .actionNotFound:
             "Scene.StepDetails.Errors.ActionNotFound"
+        case let .invalidElementSelector(error):
+            "Common.Message_\(error.localizedDescription)"
         }
     }
 }

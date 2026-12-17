@@ -314,12 +314,9 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
                     try await androidDevicesService.loadUIHierarchy(from: device)
                 }
 
-            let scale = Double(device.parameters.scaleFactor)
-            let scaledElements = elements.map { $0.scaled(by: scale) }
+            logger.info("Got \(elements.count) UI elements from device: \(device.name)")
 
-            logger.info("Got \(scaledElements.count) UI elements from device: \(device.name)")
-
-            return scaledElements
+            return elements
         } catch {
             logger.error("Failed to get UI hierarchy from \(device.name): \(error.localizedDescription)")
             throw QampanionDevicesManagerError.internalError(error)

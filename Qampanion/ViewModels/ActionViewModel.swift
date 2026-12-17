@@ -19,6 +19,7 @@ struct ActionViewModel: Identifiable, Hashable, Sendable {
     var icon: SFSymbol {
         switch data {
         case .tap: .actionTypeTap
+        case .tapElement: .actionTypeTapElement
         case .swipe: .actionTypeSwipe
         case .type: .actionTypeEnterText
         case .wait: .actionTypeExpectation

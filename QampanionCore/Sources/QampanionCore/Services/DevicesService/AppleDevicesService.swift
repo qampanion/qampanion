@@ -236,9 +236,9 @@ struct AppleDevicesService: DevicesServicing {
 
         switch action.type {
         case let .tap(point):
-            let x = point.x / scaleFactor
-            let y = point.y / scaleFactor
-            arguments = ["touch", "-x", x.description, "-y", y.description, "--down", "--up", "--udid", device.id]
+            arguments = tapArguments(at: point, on: device)
+        case let .tapElement(selector):
+            arguments = try await tapArguments(at: tapPoint(for: selector, on: device), on: device)
         case let .swipe(startPoint, endPoint):
             let startX = startPoint.x / scaleFactor
             let startY = startPoint.y / scaleFactor
@@ -278,7 +278,8 @@ struct AppleDevicesService: DevicesServicing {
         }
 
         let nodes = try decoder.decode([AxeUINode].self, from: data)
-        return nodes.flatMap { $0.flatten() }
+        let scale = Double(device.parameters.scaleFactor)
+        return nodes.flatMap { $0.flatten() }.map { $0.scaled(by: scale) }
     }
 }
 
@@ -299,6 +300,7 @@ private extension AppleDevicesService {
             case frame
             case type
             case axLabel = "AXLabel"
+            case axUniqueID = "AXUniqueId"
             case roleDescription = "role_description"
             case children
         }
@@ -308,6 +310,7 @@ private extension AppleDevicesService {
         let frame: Frame
         let type: String?
         let axLabel: String?
+        let axUniqueID: String?
         let roleDescription: String?
         let children: [AxeUINode]?
 
@@ -322,6 +325,7 @@ private extension AppleDevicesService {
                 type: type ?? "",
                 name: axLabel ?? "",
                 elementDescription: roleDescription ?? "",
+                identifier: axUniqueID ?? "",
             )
             let childElements = (children ?? []).flatMap { $0.flatten() }
             return [element] + childElements
@@ -381,6 +385,13 @@ private extension AppleDevicesService {
 // MARK: - Private Methods
 
 private extension AppleDevicesService {
+    func tapArguments(at point: Point, on device: Device) -> [String] {
+        let scaleFactor = device.parameters.scaleFactor
+        let x = point.x / scaleFactor
+        let y = point.y / scaleFactor
+        return ["touch", "-x", x.description, "-y", y.description, "--down", "--up", "--udid", device.id]
+    }
+
     func physicalDeviceNotReadyReason(from error: ProcessServiceError) -> String {
         guard
             case let .processExecutionFailed(_, output) = error,

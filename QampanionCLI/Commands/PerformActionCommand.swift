@@ -44,7 +44,7 @@ struct PerformActionCommand: AsyncParsableCommand {
             try await devicesManager.ensureBooted(device)
         }
 
-        let actionType = actionArguments.makeActionType()
+        let actionType = try actionArguments.makeActionType()
 
         let action = Action(type: actionType, description: actionArguments.type.rawValue)
         let environments = project.parameters.environments

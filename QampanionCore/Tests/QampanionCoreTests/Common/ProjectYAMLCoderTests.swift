@@ -142,6 +142,105 @@ struct ProjectYAMLCoderTests {
         #expect(project.testCases[testCaseID.uuidString]?.name == "Login")
     }
 
+    @Test("Should round-trip a tapElement action when it has id, text or both", arguments: [
+        ("login", nil),
+        (nil, "Login"),
+        ("login", "Login"),
+    ] as [(String?, String?)])
+    func decodeReturnsEncodedTapElementAction(id: String?, text: String?) throws {
+        // given
+        let sut = makeSUT()
+        let selector = try ElementSelector(id: id, text: text)
+        let action = Action(type: .tapElement(selector), description: "Tap element")
+        let step = TestFixtures.step(actions: [action])
+        let project = makeProject(testCases: [makeTestCase(name: "Case", steps: [.default(step)])])
+
+        // when
+        let data = try sut.encode(project)
+        let decoded = try sut.decode(Project.self, from: data)
+
+        // then
+        let decodedStep = try #require(decoded.testCases.values.first?.steps.first)
+        #expect(decodedStep == .default(step))
+    }
+
+    @Test("Should round-trip a tapElement action when it has regex selectors")
+    func decodeReturnsEncodedTapElementActionWithRegex() throws {
+        // given
+        let sut = makeSUT()
+        let selector = try ElementSelector(id: "log.*", text: "Log.*")
+        let action = Action(type: .tapElement(selector), description: "Tap element")
+        let step = TestFixtures.step(actions: [action])
+        let project = makeProject(testCases: [makeTestCase(name: "Case", steps: [.default(step)])])
+
+        // when
+        let data = try sut.encode(project)
+        let decoded = try sut.decode(Project.self, from: data)
+
+        // then
+        let decodedStep = try #require(decoded.testCases.values.first?.steps.first)
+        #expect(decodedStep == .default(step))
+        #expect(String(decoding: data, as: UTF8.self).contains("elementID"))
+    }
+
+    @Test("Should decode a tapElement action when the regex is invalid")
+    func decodeReturnsActionWhenTapElementRegexIsInvalid() throws {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Tap","type":"tapElement","elementText":"("}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        #expect(action.type == .tapElement(try ElementSelector(text: "(")))
+    }
+
+    @Test("Should fail to decode a tapElement action when the selector has nested quantifiers")
+    func decodeThrowsWhenTapElementSelectorIsUnsafe() {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Tap","type":"tapElement","elementID":"(a+)+"}"#
+
+        // when
+        #expect {
+            try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+        } throws: { error in
+            guard case let DecodingError.dataCorrupted(context) = error else { return false }
+            return context.codingPath.last?.stringValue == "elementID"
+        }
+    }
+
+    @Test("Should fail to decode a tapElement action when it has neither id nor text", arguments: [
+        [:],
+        ["elementID": ""],
+        ["elementText": ""],
+    ] as [[String: String]])
+    func decodeThrowsWhenTapElementHasNoSelector(selectorFields: [String: String]) throws {
+        // given
+        let fields = selectorFields.merging([
+            "id": UUID().uuidString,
+            "description": "Tap",
+            "type": "tapElement",
+        ]) { selector, _ in selector }
+        let data = try JSONEncoder().encode(fields)
+
+        // when
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Action.self, from: data)
+        }
+    }
+
+    @Test("Should decode a tapElement action with a nil id when elementID is empty and elementText is set")
+    func decodeReturnsNilIDWhenElementIDIsEmpty() throws {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Tap","type":"tapElement","elementID":"","elementText":"Login"}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        #expect(action.type == .tapElement(try ElementSelector(text: "Login")))
+    }
+
     @Test("Should throw invalidFile with the position when the YAML is malformed")
     func decodeThrowsInvalidFileWithPositionWhenYAMLIsMalformed() {
         // given

@@ -106,7 +106,7 @@ private extension StepDetailsView {
                         )
                     }
 
-                    LabeledContent("Scene.StepDetails.OptionalStepLabel") {
+                    LabeledContent("Scene.StepDetails.RequiredStepLabel") {
                         Toggle("", isOn: viewModel.isRequired)
                     }
                 }

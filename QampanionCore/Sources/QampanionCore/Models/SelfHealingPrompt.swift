@@ -57,6 +57,9 @@ struct SelfHealingPrompt: Sendable {
         - Change the previous step only when it is given as a step with actions.
         - Use each field of an action only for its type: tap uses x and y; swipe uses x, y, toX, toY; type uses text; \
         wait uses seconds (more than 0). Set all other fields to null.
+        - Input steps can have a tapElement action (elementID, elementText). It taps \
+        an element that the tool finds at run time. Do not return currentStepActions or previousStepActions for a step \
+        that contains a tapElement action.
         - Every action needs a short description.
 
         Rules for coordinates:

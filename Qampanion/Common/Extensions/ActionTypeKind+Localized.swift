@@ -13,6 +13,8 @@ extension ActionType.Kind {
         switch self {
         case .tap:
             LocalizedStringResource("Common.ActionType.Tap")
+        case .tapElement:
+            LocalizedStringResource("Common.ActionType.TapElement")
         case .swipe:
             LocalizedStringResource("Common.ActionType.Swipe")
         case .type:

@@ -12,16 +12,20 @@ extension ActionType {
         kind: Kind,
         coordinateX: Int,
         coordinateY: Int,
+        elementID: String?,
+        elementText: String?,
         fromX: Int,
         fromY: Int,
         toX: Int,
         toY: Int,
         text: String,
         seconds: Int,
-    ) {
+    ) throws {
         switch kind {
         case .tap:
             self = .tap(Point(x: coordinateX, y: coordinateY))
+        case .tapElement:
+            self = .tapElement(try ElementSelector(id: elementID, text: elementText))
         case .swipe:
             self = .swipe(Point(x: fromX, y: fromY), Point(x: toX, y: toY))
         case .type:

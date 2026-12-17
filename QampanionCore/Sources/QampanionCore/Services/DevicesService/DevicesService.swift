@@ -22,6 +22,7 @@ protocol DevicesServicing: Sendable {
     func takeSnapshot(from device: Device) async throws -> SnapshotData
     func streamSnapshots(from device: Device, framesPerSecond: Int) -> AsyncThrowingStream<SnapshotData, Error>
     func perform(_ action: Action, device: Device, environments: [ProjectEnvironment]) async throws
+    /// Returns the UI hierarchy with sizes and positions in screen pixels.
     func loadUIHierarchy(from device: Device) async throws -> [UIElement]
 }
 
@@ -39,6 +40,7 @@ enum DevicesServiceError: ServiceError, Sendable {
     case deleteFailed
     case physicalDeviceNotReady(String)
     case unsupportedOnPhysicalDevice
+    case elementNotFound(String)
 
     // MARK: Computed Properties
 
@@ -70,10 +72,49 @@ enum DevicesServiceError: ServiceError, Sendable {
             localized("Devices.Error.PhysicalDeviceNotReady_\(reason)")
         case .unsupportedOnPhysicalDevice:
             localized("Devices.Error.UnsupportedOnPhysicalDevice")
+        case let .elementNotFound(description):
+            localized("Devices.Error.ElementNotFound_\(description)")
         }
     }
 
     var underlyingError: Error? {
         nil
+    }
+}
+
+// MARK: - DevicesServicing + UI Hierarchy
+
+extension DevicesServicing {
+    /// Returns the point to tap for the element that matches the selector.
+    ///
+    /// The function loads the UI hierarchy up to `attempts` times and waits `interval` between the attempts.
+    /// A cancellation of the task stops the waiting.
+    ///
+    /// - Parameters:
+    ///   - selector: The selector of the element.
+    ///   - device: The device to load the UI hierarchy from.
+    ///   - attempts: The number of times to load the UI hierarchy.
+    ///   - interval: The time to wait between two attempts.
+    /// - Returns: The center of the element in screen pixels.
+    /// - Throws: `DevicesServiceError.elementNotFound` when no element matches, or the loading error.
+    func tapPoint(
+        for selector: ElementSelector,
+        on device: Device,
+        attempts: Int = 3,
+        interval: Duration = .seconds(5),
+    ) async throws -> Point {
+        for attempt in 1...max(attempts, 1) {
+            let elements = try await loadUIHierarchy(from: device)
+
+            if let point = selector.tapPoint(in: elements) {
+                return point
+            }
+
+            if attempt < attempts {
+                try await Task.sleep(for: interval)
+            }
+        }
+
+        throw DevicesServiceError.elementNotFound(selector.summary)
     }
 }

@@ -33,7 +33,7 @@ public struct Action: Identifiable, Hashable, Sendable {
 
 extension Action: Codable {
     private enum CodingKeys: String, CodingKey {
-        case id, description, type, point, from, to, text, seconds
+        case id, description, type, point, from, to, text, seconds, elementID, elementText
     }
 
     public init(from decoder: Decoder) throws {
@@ -54,6 +54,26 @@ extension Action: Codable {
         switch kind {
         case .tap:
             type = .tap(try container.decode(Point.self, forKey: .point))
+        case .tapElement:
+            let elementID = try container.decodeIfPresent(String.self, forKey: .elementID)
+            let elementText = try container.decodeIfPresent(String.self, forKey: .elementText)
+
+            do throws(ElementSelectorError) {
+                type = .tapElement(try ElementSelector(id: elementID, text: elementText))
+            } catch {
+                let key: CodingKeys = switch error {
+                case .missingCriteria:
+                    .elementID
+                case let .nestedQuantifiers(pattern):
+                    pattern == elementID ? .elementID : .elementText
+                }
+
+                throw DecodingError.dataCorruptedError(
+                    forKey: key,
+                    in: container,
+                    debugDescription: "Invalid element selector: \(error.localizedDescription)",
+                )
+            }
         case .swipe:
             type = .swipe(
                 try container.decode(Point.self, forKey: .from),
@@ -75,6 +95,9 @@ extension Action: Codable {
         switch type {
         case let .tap(point):
             try container.encode(point, forKey: .point)
+        case let .tapElement(selector):
+            try container.encodeIfPresent(selector.id, forKey: .elementID)
+            try container.encodeIfPresent(selector.text, forKey: .elementText)
         case let .swipe(from, to):
             try container.encode(from, forKey: .from)
             try container.encode(to, forKey: .to)

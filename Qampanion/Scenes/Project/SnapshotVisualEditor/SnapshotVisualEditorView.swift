@@ -141,7 +141,7 @@ private extension SnapshotVisualEditorView {
                 tapIndicatorView()
             case .swipe:
                 swipeIndicatorView()
-            case .type, .wait:
+            case .tapElement, .type, .wait:
                 EmptyView()
             }
         case .excludedZone:
@@ -263,7 +263,7 @@ private extension SnapshotVisualEditorView {
                     from: endPoint,
                     in: screenSize,
                 )
-            case .type, .wait:
+            case .tapElement, .type, .wait:
                 break
             }
         case let .excludedZone(excludedZone):
@@ -295,7 +295,7 @@ private extension SnapshotVisualEditorView {
                     in: screenSize,
                 )
                 await onDataChange(.action(action))
-            case .type, .wait:
+            case .tapElement, .type, .wait:
                 break
             }
         case var .excludedZone(zone):

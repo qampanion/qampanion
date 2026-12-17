@@ -258,7 +258,9 @@ struct AndroidDevicesService: DevicesServicing {
 
         switch action.type {
         case let .tap(point):
-            arguments = ["-s", serial, "shell", "input", "tap", "\(point.x)", "\(point.y)"]
+            arguments = tapArguments(at: point, serial: serial)
+        case let .tapElement(selector):
+            arguments = try await tapArguments(at: tapPoint(for: selector, on: device), serial: serial)
         case let .swipe(from, to):
             arguments = ["-s", serial, "shell", "input", "swipe", "\(from.x)", "\(from.y)", "\(to.x)", "\(to.y)"]
         case let .type(string):
@@ -294,14 +296,17 @@ struct AndroidDevicesService: DevicesServicing {
         let xmlData = try Data(contentsOf: localURL)
         try? FileManager.default.removeItem(at: localURL)
 
-        let scaleFactor = Double(device.parameters.scaleFactor)
-        return parseUIHierarchy(from: xmlData, scaleFactor: scaleFactor)
+        return parseUIHierarchy(from: xmlData)
     }
 }
 
-// MARK: - Private Properties
+// MARK: - Private Methods
 
 private extension AndroidDevicesService {
+    func tapArguments(at point: Point, serial: String) -> [String] {
+        ["-s", serial, "shell", "input", "tap", "\(point.x)", "\(point.y)"]
+    }
+
     func loadSerial(for device: Device) async throws -> String {
         switch device.kind {
         case .virtual:
@@ -423,8 +428,8 @@ private extension AndroidDevicesService {
             .compactMap { $0.components(separatedBy: "\t").first?.trimmingCharacters(in: .whitespaces) }
     }
 
-    func parseUIHierarchy(from data: Data, scaleFactor: Double) -> [UIElement] {
-        let delegate = UIHierarchyXMLParser(scaleFactor: scaleFactor)
+    func parseUIHierarchy(from data: Data) -> [UIElement] {
+        let delegate = UIHierarchyXMLParser()
         let parser = XMLParser(data: data)
         parser.delegate = delegate
         parser.parse()
@@ -452,14 +457,6 @@ private final class UIHierarchyXMLParser: NSObject, XMLParserDelegate {
 
     var elements: [UIElement] = []
 
-    private let scaleFactor: Double
-
-    // MARK: Lifecycle
-
-    init(scaleFactor: Double) {
-        self.scaleFactor = scaleFactor
-    }
-
     // MARK: Functions
 
     func parser(
@@ -484,13 +481,14 @@ private final class UIHierarchyXMLParser: NSObject, XMLParserDelegate {
 
         elements.append(
             UIElement(
-                x: x / scaleFactor,
-                y: y / scaleFactor,
-                width: width / scaleFactor,
-                height: height / scaleFactor,
+                x: x,
+                y: y,
+                width: width,
+                height: height,
                 type: typeName,
                 name: name,
                 elementDescription: elementDescription,
+                identifier: attributes["resource-id"] ?? "",
             )
         )
     }

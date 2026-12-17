@@ -20,6 +20,8 @@ struct UpdateActionTool: MCPTool {
         case type
         case coordinateX = "x"
         case coordinateY = "y"
+        case elementID = "element_id"
+        case elementText = "element_text"
         case fromX = "from_x"
         case fromY = "from_y"
         case toX = "to_x"
@@ -63,7 +65,7 @@ struct UpdateActionTool: MCPTool {
                     ]),
                     Arguments.type.rawValue: .object([
                         "type": .string("string"),
-                        "description": .string("New type of the action: tap, swipe, type, wait"),
+                        "description": .string("New type of the action: tap, tapElement, swipe, type, wait"),
                         "enum": .array(ActionType.Kind.allCases.map { .string($0.rawValue) }),
                     ]),
                     Arguments.coordinateX.rawValue: .object([
@@ -73,6 +75,21 @@ struct UpdateActionTool: MCPTool {
                     Arguments.coordinateY.rawValue: .object([
                         "type": .string("integer"),
                         "description": .string("Y coordinate for tap action"),
+                    ]),
+                    Arguments.elementID.rawValue: .object([
+                        "type": .string("string"),
+                        "description": .string(
+                            "Element identifier or regex for tapElement action. "
+                                + "Uses a case-insensitive full regex match or exact text. "
+                                + "Matches the full identifier or the part after the last '/'."
+                        ),
+                    ]),
+                    Arguments.elementText.rawValue: .object([
+                        "type": .string("string"),
+                        "description": .string(
+                            "Element text or regex for tapElement action. "
+                                + "Uses a case-insensitive full regex match or exact text. Line breaks count as one space."
+                        ),
                     ]),
                     Arguments.fromX.rawValue: .object([
                         "type": .string("integer"),
@@ -133,7 +150,7 @@ struct UpdateActionTool: MCPTool {
         guard hasUpdate else {
             return CallTool.Result(
                 text: "Missing at least one field to update: description, type, x, y, "
-                    + "from_x, from_y, to_x, to_y, text, seconds",
+                    + "element_id, element_text, from_x, from_y, to_x, to_y, text, seconds",
                 isError: true,
             )
         }
@@ -153,6 +170,8 @@ private extension UpdateActionTool {
         let stringArguments: [(Arguments, String)] = [
             (.description, "--description"),
             (.type, "--type"),
+            (.elementID, "--element-id"),
+            (.elementText, "--element-text"),
             (.text, "--text"),
         ]
 

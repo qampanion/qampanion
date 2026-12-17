@@ -73,7 +73,7 @@ private extension LinkedStepDetailsView {
                     .labelsHidden()
                 }
 
-                LabeledContent("Scene.LinkedStepDetails.OptionalStepLabel") {
+                LabeledContent("Scene.LinkedStepDetails.RequiredStepLabel") {
                     Toggle("", isOn: viewModel.isRequired)
                 }
             }

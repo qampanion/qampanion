@@ -10,6 +10,7 @@ import Foundation
 /// Describes the type of an action.
 public enum ActionType: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
     case tap(Point)
+    case tapElement(ElementSelector)
     case swipe(Point, Point)
     case type(String)
     case wait(_ seconds: Int)
@@ -19,6 +20,7 @@ public enum ActionType: Hashable, Sendable, CustomStringConvertible, CustomDebug
     /// Describes the kind of an action.
     public enum Kind: String, CaseIterable, Codable, Hashable, Sendable, Identifiable {
         case tap
+        case tapElement
         case swipe
         case type
         case wait
@@ -38,6 +40,8 @@ public enum ActionType: Hashable, Sendable, CustomStringConvertible, CustomDebug
         switch self {
         case .tap:
             .tap
+        case .tapElement:
+            .tapElement
         case .swipe:
             .swipe
         case .type:
@@ -60,6 +64,8 @@ public enum ActionType: Hashable, Sendable, CustomStringConvertible, CustomDebug
         switch self {
         case let .tap(point):
             localized("Common.ActionType.Tap_\(point.x.description)_\(point.y.description)")
+        case let .tapElement(selector):
+            localized("Common.ActionType.TapElement_\(selector.summary)")
         case let .swipe(from, to):
             localized(
                 "Common.ActionType.Swipe_from_\(from.x.description)_\(from.y.description)_to_\(to.x.description)_\(to.y.description)"
@@ -75,6 +81,8 @@ public enum ActionType: Hashable, Sendable, CustomStringConvertible, CustomDebug
         switch self {
         case let .tap(point):
             "Tap at \(point)"
+        case let .tapElement(selector):
+            "Tap element \(selector.summary)"
         case let .swipe(from, to):
             "Swipe from \(from) to \(to)"
         case let .type(text):
