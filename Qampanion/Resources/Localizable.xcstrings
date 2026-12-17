@@ -24,6 +24,36 @@
         }
       }
     },
+    "Common.ActionData.TapElementCriteria_id_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "id ‘%@’"
+          }
+        }
+      }
+    },
+    "Common.ActionData.TapElementCriteria_text_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "text ‘%@’"
+          }
+        }
+      }
+    },
+    "Common.ActionData.TapElementDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap element (%@)"
+          }
+        }
+      }
+    },
     "Common.ActionData.TypeDescription_%@" : {
       "localizations" : {
         "en" : {
@@ -60,6 +90,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap"
+          }
+        }
+      }
+    },
+    "Common.ActionType.TapElement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap element"
           }
         }
       }
@@ -380,6 +420,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Description"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.ElementIDFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Element ID or regex"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.ElementRequiredHint" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set an element ID or regex, or element text or regex. At least one is required. Without one, the action cannot run."
+          }
+        }
+      }
+    },
+    "Component.ActionCell.ElementTextFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Element text or regex"
           }
         }
       }
@@ -2078,22 +2148,22 @@
         }
       }
     },
-    "Scene.LinkedStepDetails.OptionalStepLabel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Required"
-          }
-        }
-      }
-    },
     "Scene.LinkedStepDetails.ParametersSectionTitle" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.LinkedStepDetails.RequiredStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required step"
           }
         }
       }
@@ -2237,7 +2307,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Required"
+            "value" : "Required step"
           }
         }
       }
@@ -3517,7 +3587,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Required"
+            "value" : "Required step"
           }
         }
       }
@@ -3672,22 +3742,22 @@
         }
       }
     },
-    "Scene.StepDetails.OptionalStepLabel" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Required"
-          }
-        }
-      }
-    },
     "Scene.StepDetails.ParametersSectionTitle" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Parameters"
+          }
+        }
+      }
+    },
+    "Scene.StepDetails.RequiredStepLabel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Required step"
           }
         }
       }
@@ -3961,7 +4031,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Required"
+            "value" : "Required step"
           }
         }
       }
@@ -3977,7 +4047,7 @@
       }
     },
     "Scene.TestCaseDetails.StepDescriptionLabel_%@_%@_%@" : {
-      "comment" : "A step description. The first argument is the number of actions. The second argument is the number of excluded zones. The third argument is the value of the localized string key “Common.RequiredStepLabel” or the value of the localized string key “Common.OptionalStepLabel”.",
+      "comment" : "A step description. The first argument is the number of actions. The second argument is the number of excluded zones. The third argument is the value of the localized string key “Scene.TestCaseDetails.RequiredStepLabel” or the value of the localized string key “Scene.TestCaseDetails.OptionalStepLabel”.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "en" : {

@@ -14,6 +14,13 @@ struct ActionCellView: View {
     enum UpdateActionType {
         case description(String)
         case action(ActionData)
+        /// The user left an element selector field. The presenter checks the selector now.
+        case actionEditingEnded(ActionData)
+    }
+
+    private enum SelectorField {
+        case id
+        case text
     }
 
     // MARK: SwiftUI Properties
@@ -39,6 +46,12 @@ struct ActionCellView: View {
     private var typeFieldValue: String = ""
     @State
     private var waitFieldValue: String = ""
+    @State
+    private var elementIDFieldValue: String = ""
+    @State
+    private var elementTextFieldValue: String = ""
+    @FocusState
+    private var focusedSelectorField: SelectorField?
 
     // MARK: Properties
 
@@ -61,6 +74,10 @@ struct ActionCellView: View {
 
     private var isVisualConfigurationAvailable: Bool {
         type == .tap || type == .swipe
+    }
+
+    private var tapElementData: ActionData {
+        .tapElement(id: elementIDFieldValue, text: elementTextFieldValue)
     }
 
     // MARK: Content Properties
@@ -126,6 +143,10 @@ struct ActionCellView: View {
                 type = .tap
                 tapFieldValueX = Int(point.x)
                 tapFieldValueY = Int(point.y)
+            case let .tapElement(id, text):
+                type = .tapElement
+                elementIDFieldValue = id
+                elementTextFieldValue = text
             case let .swipe(startPoint, endPoint):
                 type = .swipe
                 swipeStartX = Int(startPoint.x)
@@ -146,6 +167,10 @@ struct ActionCellView: View {
                 type = .tap
                 tapFieldValueX = Int(point.x)
                 tapFieldValueY = Int(point.y)
+            case let .tapElement(id, text):
+                type = .tapElement
+                elementIDFieldValue = id
+                elementTextFieldValue = text
             case let .swipe(startPoint, endPoint):
                 type = .swipe
                 swipeStartX = Int(startPoint.x)
@@ -164,6 +189,8 @@ struct ActionCellView: View {
             switch newValue {
             case .tap:
                 viewModel.data = .tap(CGPoint(x: tapFieldValueX, y: tapFieldValueY))
+            case .tapElement:
+                viewModel.data = tapElementData
             case .swipe:
                 viewModel.data = .swipe(
                     CGPoint(x: swipeStartX, y: swipeStartY),
@@ -194,6 +221,15 @@ struct ActionCellView: View {
         .onChangeDebounced(of: typeFieldValue) { newValue in
             viewModel.data = .type(newValue)
             await onChange(.action(viewModel.data))
+        }
+        .onChangeDebounced(of: [elementIDFieldValue, elementTextFieldValue]) { _ in
+            viewModel.data = tapElementData
+            await onChange(.action(viewModel.data))
+        }
+        .onChangeAsync(of: focusedSelectorField) { oldValue, _ in
+            if oldValue != nil, type == .tapElement {
+                await onChange(.actionEditingEnded(tapElementData))
+            }
         }
         .onChangeAsync(of: waitFieldValue) { newValue in
             if let seconds = Int(newValue), seconds >= 0 {
@@ -238,6 +274,30 @@ private extension ActionCellView {
                     HStack(spacing: 6) {
                         TextField("Component.ActionCell.TapXFieldPlaceholder", value: $tapFieldValueX, format: .number)
                         TextField("Component.ActionCell.TapYFieldPlaceholder", value: $tapFieldValueY, format: .number)
+                    }
+                }
+            case .tapElement:
+                GridRow {
+                    Text("Component.ActionCell.ElementIDFieldPlaceholder")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    TextField("Component.ActionCell.ElementIDFieldPlaceholder", text: $elementIDFieldValue)
+                        .focused($focusedSelectorField, equals: .id)
+                }
+
+                GridRow {
+                    Text("Component.ActionCell.ElementTextFieldPlaceholder")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    TextField("Component.ActionCell.ElementTextFieldPlaceholder", text: $elementTextFieldValue)
+                        .focused($focusedSelectorField, equals: .text)
+                }
+
+                if [elementIDFieldValue, elementTextFieldValue].allSatisfy(\.isEmpty) {
+                    GridRow {
+                        Text("Component.ActionCell.ElementRequiredHint")
+                            .font(.caption)
+                            .foregroundStyle(.textSecondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .gridCellColumns(2)
                     }
                 }
             case .swipe:

@@ -22,6 +22,8 @@ enum SelfHealingRequestPayload {
             let toY: Int?
             let text: String?
             let seconds: Int?
+            let elementID: String?
+            let elementText: String?
             let description: String
 
             // MARK: Lifecycle
@@ -38,6 +40,18 @@ enum SelfHealingRequestPayload {
                     toY = nil
                     text = nil
                     seconds = nil
+                    elementID = nil
+                    elementText = nil
+                case let .tapElement(selector):
+                    type = "tapElement"
+                    x = nil
+                    y = nil
+                    toX = nil
+                    toY = nil
+                    text = nil
+                    seconds = nil
+                    elementID = selector.id
+                    elementText = selector.text
                 case let .swipe(from, to):
                     type = "swipe"
                     x = from.x
@@ -46,6 +60,8 @@ enum SelfHealingRequestPayload {
                     toY = to.y
                     text = nil
                     seconds = nil
+                    elementID = nil
+                    elementText = nil
                 case let .type(value):
                     type = "type"
                     x = nil
@@ -54,6 +70,8 @@ enum SelfHealingRequestPayload {
                     toY = nil
                     text = value
                     seconds = nil
+                    elementID = nil
+                    elementText = nil
                 case let .wait(value):
                     type = "wait"
                     x = nil
@@ -62,6 +80,8 @@ enum SelfHealingRequestPayload {
                     toY = nil
                     text = nil
                     seconds = value
+                    elementID = nil
+                    elementText = nil
                 }
             }
         }

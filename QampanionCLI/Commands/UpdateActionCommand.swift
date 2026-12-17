@@ -43,6 +43,12 @@ struct UpdateActionCommand: AsyncParsableCommand {
     @Option(name: .customLong("y"), help: "Y coordinate for tap action")
     var coordinateY: Int?
 
+    @Option(name: .long, help: "Element identifier or regex for tapElement action")
+    var elementID: String?
+
+    @Option(name: .long, help: "Element text or regex for tapElement action")
+    var elementText: String?
+
     @Option(name: .long, help: "Start X coordinate for swipe action")
     var fromX: Int?
 
@@ -68,11 +74,12 @@ struct UpdateActionCommand: AsyncParsableCommand {
 
     mutating func validate() throws {
         if description == nil, type == nil,
-           coordinateX == nil, coordinateY == nil, fromX == nil, fromY == nil,
-           toX == nil, toY == nil, text == nil, seconds == nil {
+           coordinateX == nil, coordinateY == nil, elementID == nil, elementText == nil,
+           fromX == nil, fromY == nil, toX == nil, toY == nil, text == nil, seconds == nil {
             throw ValidationError(
                 "Nothing to update. Pass at least one of: --description, --type, "
-                    + "--x, --y, --from-x, --from-y, --to-x, --to-y, --text, --seconds."
+                    + "--x, --y, --element-id, --element-text, --from-x, --from-y, --to-x, --to-y, "
+                    + "--text, --seconds."
             )
         }
     }
@@ -98,7 +105,7 @@ struct UpdateActionCommand: AsyncParsableCommand {
         if type != nil {
             try applyTypeUpdate(to: &action)
         } else {
-            applyFieldUpdates(to: &action)
+            try applyFieldUpdates(to: &action)
         }
 
         step.actions[actionIndex] = action
@@ -115,10 +122,12 @@ private extension UpdateActionCommand {
     func applyTypeUpdate(to action: inout Action) throws {
         guard let type else { return }
 
-        action.type = ActionType(
+        action.type = try ActionType(
             kind: type,
             coordinateX: coordinateX ?? 0,
             coordinateY: coordinateY ?? 0,
+            elementID: elementID,
+            elementText: elementText,
             fromX: fromX ?? 0,
             fromY: fromY ?? 0,
             toX: toX ?? 0,
@@ -128,10 +137,17 @@ private extension UpdateActionCommand {
         )
     }
 
-    func applyFieldUpdates(to action: inout Action) {
+    func applyFieldUpdates(to action: inout Action) throws {
         switch action.type {
         case .tap(let point):
             action.type = .tap(Point(x: coordinateX ?? point.x, y: coordinateY ?? point.y))
+        case .tapElement(let selector):
+            action.type = .tapElement(
+                try ElementSelector(
+                    id: elementID ?? selector.id,
+                    text: elementText ?? selector.text,
+                )
+            )
         case .swipe(let from, let toPoint):
             let newFrom = Point(x: fromX ?? from.x, y: fromY ?? from.y)
             let newTo = Point(x: toX ?? toPoint.x, y: toY ?? toPoint.y)

@@ -6,10 +6,16 @@
 //
 
 import ArgumentParser
+import Foundation
 import QampanionCore
 
 extension ActionType.Kind: @retroactive ExpressibleByArgument {
     public init?(argument: String) {
-        self.init(rawValue: argument.lowercased())
+        guard let kind = Self.allCases.first(where: { $0.rawValue.caseInsensitiveCompare(argument) == .orderedSame })
+        else {
+            return nil
+        }
+
+        self = kind
     }
 }

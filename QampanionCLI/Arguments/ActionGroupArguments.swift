@@ -20,6 +20,12 @@ struct ActionGroupArguments: ParsableArguments {
     @Option(name: .customLong("y"), help: "Y coordinate for tap action")
     var coordinateY: Int = 0
 
+    @Option(name: .long, help: "Element identifier or regex for tapElement action")
+    var elementID: String = ""
+
+    @Option(name: .long, help: "Element text or regex for tapElement action")
+    var elementText: String = ""
+
     @Option(name: .long, help: "Start X coordinate for swipe action")
     var fromX: Int = 0
 
@@ -40,11 +46,13 @@ struct ActionGroupArguments: ParsableArguments {
 
     // MARK: Functions
 
-    func makeActionType() -> ActionType {
-        ActionType(
+    func makeActionType() throws -> ActionType {
+        try ActionType(
             kind: type,
             coordinateX: coordinateX,
             coordinateY: coordinateY,
+            elementID: elementID,
+            elementText: elementText,
             fromX: fromX,
             fromY: fromY,
             toX: toX,

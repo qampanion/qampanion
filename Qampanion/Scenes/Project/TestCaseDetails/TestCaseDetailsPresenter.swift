@@ -301,7 +301,7 @@ private extension TestCaseDetailsPresenter {
             ActionViewModel(
                 id: action.id,
                 description: action.combinedDescription,
-                data: mapActionToActionData(action),
+                data: ActionData(action),
             )
         }
 
@@ -483,15 +483,6 @@ private extension TestCaseDetailsPresenter {
         }
 
         return types
-    }
-
-    func mapActionToActionData(_ action: Action) -> ActionData {
-        switch action.type {
-        case let .tap(point): .tap(point.cgPoint)
-        case let .swipe(startPoint, endPoint): .swipe(startPoint.cgPoint, endPoint.cgPoint)
-        case let .type(text): .type(text)
-        case let .wait(seconds): .wait(seconds)
-        }
     }
 
     func getTestCaseDefaultValuesViewModel(from testCase: TestCase) -> TestCaseDefaultValuesViewModel {

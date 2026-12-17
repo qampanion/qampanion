@@ -147,6 +147,7 @@ extension SFSymbol {
     static let actionTypeSwipe = Self(systemName: "hand.draw.fill")
     static let actionTypeEnterText = Self(systemName: "text.cursor")
     static let actionTypeExpectation = Self(systemName: "clock.fill")
+    static let actionTypeTapElement = Self(systemName: "scope")
 
     // MARK: - Response Comparison Type Icons
 

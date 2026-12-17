@@ -46,7 +46,7 @@ struct GetUIHierarchyCommand: AsyncParsableCommand {
 
         try console.output(outputElements, arguments: jsonArguments, encoder: encoder) {
             let data = outputElements.map {
-                "\($0.type) | \($0.name ?? "") | \($0.elementDescription ?? "") | x:\($0.x) y:\($0.y) w:\($0.width) h:\($0.height)"
+                "\($0.type) | \($0.name ?? "") | \($0.elementDescription ?? "") | x:\($0.x) y:\($0.y) w:\($0.width) h:\($0.height) | \($0.identifier ?? "")"
             }
             return data.joined(separator: "\n")
         }
@@ -66,6 +66,7 @@ private extension GetUIHierarchyCommand {
         let type: String
         let name: String?
         let elementDescription: String?
+        let identifier: String?
 
         // MARK: Lifecycle
 
@@ -78,6 +79,7 @@ private extension GetUIHierarchyCommand {
             height = Int(element.height.rounded())
             type = element.type
             name = element.name.isEmpty ? nil : element.name
+            identifier = element.identifier.isEmpty ? nil : element.identifier
 
             let isRedundant =
                 element.elementDescription.isEmpty

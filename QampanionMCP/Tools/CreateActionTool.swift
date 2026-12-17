@@ -19,6 +19,8 @@ struct CreateActionTool: MCPTool {
         case type
         case coordinateX = "x"
         case coordinateY = "y"
+        case elementID = "element_id"
+        case elementText = "element_text"
         case fromX = "from_x"
         case fromY = "from_y"
         case toX = "to_x"
@@ -58,7 +60,10 @@ struct CreateActionTool: MCPTool {
                     ]),
                     Arguments.type.rawValue: .object([
                         "type": .string("string"),
-                        "description": .string("Type of the action"),
+                        "description": .string(
+                            "Type of the action. tapElement taps the center of the element found by "
+                                + "element_id and/or element_text. Pass at least one of them."
+                        ),
                         "enum": .array(ActionType.Kind.allCases.map { .string($0.rawValue) }),
                     ]),
                     Arguments.coordinateX.rawValue: .object([
@@ -68,6 +73,22 @@ struct CreateActionTool: MCPTool {
                     Arguments.coordinateY.rawValue: .object([
                         "type": .string("integer"),
                         "description": .string("Y coordinate for tap action (default: 0)"),
+                    ]),
+                    Arguments.elementID.rawValue: .object([
+                        "type": .string("string"),
+                        "description": .string(
+                            "Element identifier or regex for tapElement action. "
+                                + "Uses a case-insensitive full regex match or exact text. "
+                                + "Matches the full identifier or the part after the last '/'."
+                        ),
+                    ]),
+                    Arguments.elementText.rawValue: .object([
+                        "type": .string("string"),
+                        "description": .string(
+                            "Element text or regex for tapElement action. "
+                                + "Uses a case-insensitive full regex match or exact text. "
+                                + "Line breaks count as one space."
+                        ),
                     ]),
                     Arguments.fromX.rawValue: .object([
                         "type": .string("integer"),
@@ -141,8 +162,15 @@ struct CreateActionTool: MCPTool {
             args += [flag, String(value)]
         }
 
-        if let text = arguments?.string(Arguments.text.rawValue) {
-            args += ["--text", text]
+        let stringArguments: [(Arguments, String)] = [
+            (.elementID, "--element-id"),
+            (.elementText, "--element-text"),
+            (.text, "--text"),
+        ]
+
+        for (argument, flag) in stringArguments {
+            guard let value = arguments?.string(argument.rawValue) else { continue }
+            args += [flag, value]
         }
 
         args.append("--json")

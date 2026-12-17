@@ -50,7 +50,7 @@ struct CreateActionCommand: AsyncParsableCommand {
         let (stepIndex, defaultStep) = try testCase.defaultStep(withID: stepID)
         var step = defaultStep
 
-        let actionType = actionArguments.makeActionType()
+        let actionType = try actionArguments.makeActionType()
 
         let action = Action(type: actionType, description: description)
 

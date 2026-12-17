@@ -20,7 +20,9 @@ struct GetUIHierarchyTool: MCPTool {
         Tool(
             name: "get_ui_hierarchy",
             description: "Get visible UI elements from the active screen. Each element has position, size, type, "
-                + "and optional name and elementDescription. JSON uses whole numbers. Empty names and redundant "
+                + "and optional name, elementDescription and identifier "
+                + "(use it as element_id in tapElement actions). JSON uses whole numbers. "
+                + "Empty names, empty identifiers and redundant "
                 + "descriptions are omitted. Elements smaller than 1 pixel are omitted. "
                 + "Consecutive identical elements are omitted.",
             inputSchema: .object([

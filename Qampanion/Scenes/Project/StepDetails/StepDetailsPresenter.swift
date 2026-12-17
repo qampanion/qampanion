@@ -100,7 +100,7 @@ actor StepDetailsPresenter: StepDetailsPresenting {
                 ActionViewModel(
                     id: $0.id,
                     description: $0.description,
-                    data: mapActionToActionData($0),
+                    data: ActionData($0),
                 )
             }
         } catch {
@@ -143,7 +143,7 @@ actor StepDetailsPresenter: StepDetailsPresenting {
         return ActionViewModel(
             id: action.id,
             description: action.description,
-            data: mapActionToActionData(action),
+            data: ActionData(action),
         )
     }
 
@@ -153,8 +153,18 @@ actor StepDetailsPresenter: StepDetailsPresenting {
         switch type {
         case let .description(text):
             action.description = text
-        case let .action(actionData):
-            action.type = mapActionDataToAction(actionData)
+        case let .action(actionData), let .actionEditingEnded(actionData):
+            do throws(ElementSelectorError) {
+                action.type = try ActionType(actionData)
+            } catch .missingCriteria {
+                // The cell shows a hint while all fields of a tapElement action are empty.
+                return
+            } catch {
+                // While the user types, an unsafe regex is not an error. Report it when the field loses focus.
+                guard case .actionEditingEnded = type else { return }
+
+                throw StepDetailsError.invalidElementSelector(error)
+            }
             analyticsService.track(
                 eventName: .actionUpdated,
                 additionals: ["action_type": actionData.kind.rawValue],
@@ -275,24 +285,6 @@ private extension StepDetailsPresenter {
         } catch {
             logger.error("Failed to load snapshot of step `\(stepID)`: \(error.localizedDescription)")
             return nil
-        }
-    }
-
-    func mapActionToActionData(_ action: Action) -> ActionData {
-        switch action.type {
-        case let .tap(point): .tap(point.cgPoint)
-        case let .swipe(startPoint, endPoint): .swipe(startPoint.cgPoint, endPoint.cgPoint)
-        case let .type(text): .type(text)
-        case let .wait(seconds): .wait(seconds)
-        }
-    }
-
-    func mapActionDataToAction(_ actionData: ActionData) -> ActionType {
-        switch actionData {
-        case let .tap(point): .tap(Point(from: point))
-        case let .swipe(startPoint, endPoint): .swipe(Point(from: startPoint), Point(from: endPoint))
-        case let .type(text): .type(text)
-        case let .wait(seconds): .wait(seconds)
         }
     }
 }

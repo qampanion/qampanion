@@ -1148,9 +1148,7 @@ private extension TestCaseExecutionWorker {
     }
 
     func takeViewTree(on device: Device) async throws -> [UIElement] {
-        try await devicesService(for: device).loadUIHierarchy(from: device).map {
-            $0.scaled(by: Double(device.parameters.scaleFactor))
-        }
+        try await devicesService(for: device).loadUIHierarchy(from: device)
     }
 
     // The handler runs before the first action of a step with a matched snapshot, so the screen is still unchanged
@@ -1337,13 +1335,15 @@ private extension TestCaseExecutionWorker {
             )
             changes.append("snapshot of step `\(step.description)`")
         }
-        if let actions = decision.currentStepActions {
+        // A step with a tapElement action keeps its actions: the tool finds the element at run time.
+        if let actions = decision.currentStepActions, !step.containsTapElement {
             updatedStep.actions = actions
             changes.append("actions of step `\(step.description)`: \(step.actions.count) -> \(actions.count)")
         }
         try await dataStore.updateStep(.default(updatedStep), in: testCaseID)
 
-        if let actions = decision.previousStepActions, case var .default(previousStep)? = input.previousStep {
+        if let actions = decision.previousStepActions, case var .default(previousStep)? = input.previousStep,
+           !previousStep.containsTapElement {
             changes.append(
                 "actions of previous step `\(previousStep.description)`: \(previousStep.actions.count) -> \(actions.count)"
             )

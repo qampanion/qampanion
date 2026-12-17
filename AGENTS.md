@@ -107,6 +107,7 @@ Run `swiftformat .` to fix formatting. SwiftFormat and SwiftLint have fixed vers
 - Line length is 120.
 - Avoid `static`. Use it only when the architecture needs it: a protocol requirement, a style or factory shortcut such as `.primary`, or a shared constant. A private constant is an instance property.
 - Do not add global functions. Put a new function on the type that it works with.
+- Put private methods in a `private extension` at the end of the file, under `// MARK: - Private Methods`. Write the methods without `private`. Do not put `private func` in the main type or in a public extension. Reuse the existing private extension of the file.
 - New code must not use force unwrap, `try!` or implicitly unwrapped optionals.
 - New code must not call `print`. The CLI writes through `QampanionCLI/Models/Console.swift`.
 - Only Core declares a public API.

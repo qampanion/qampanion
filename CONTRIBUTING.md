@@ -8,6 +8,7 @@ Read [AGENTS.md](AGENTS.md) for the build steps.
 
 Open one pull request for one logical change.
 Use a Conventional Commits title.
+Name the branch `<type>/<short-description>`. Use a Conventional Commits type and lowercase words with hyphens, for example `feat/tap-element` or `fix/empty-project`.
 From the repository root, run `swiftformat --lint .` and `swiftlint lint --quiet --strict`. Both must pass.
 Then run `cd QampanionCore && swift test`. The tests must pass.
 Add a line to `CHANGELOG.md` when a user can see the change.
