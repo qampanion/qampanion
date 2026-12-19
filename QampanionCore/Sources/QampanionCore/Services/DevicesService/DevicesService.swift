@@ -41,6 +41,7 @@ enum DevicesServiceError: ServiceError, Sendable {
     case physicalDeviceNotReady(String)
     case unsupportedOnPhysicalDevice
     case elementNotFound(String)
+    case elementStillVisible(String)
 
     // MARK: Computed Properties
 
@@ -74,6 +75,8 @@ enum DevicesServiceError: ServiceError, Sendable {
             localized("Devices.Error.UnsupportedOnPhysicalDevice")
         case let .elementNotFound(description):
             localized("Devices.Error.ElementNotFound_\(description)")
+        case let .elementStillVisible(description):
+            localized("Devices.Error.ElementStillVisible_\(description)")
         }
     }
 
@@ -103,11 +106,68 @@ extension DevicesServicing {
         attempts: Int = 3,
         interval: Duration = .seconds(5),
     ) async throws -> Point {
+        let point = try await poll(on: device, attempts: attempts, interval: interval) {
+            selector.tapPoint(in: $0)
+        }
+
+        guard let point else {
+            throw DevicesServiceError.elementNotFound(selector.summary)
+        }
+
+        return point
+    }
+
+    /// Checks that an element that matches the selector is visible.
+    ///
+    /// The function polls the UI hierarchy in the same way as `tapPoint(for:on:attempts:interval:)`.
+    ///
+    /// - Throws: `DevicesServiceError.elementNotFound` when no element matches after all attempts,
+    ///   or the loading error.
+    func assertVisible(
+        _ selector: ElementSelector,
+        on device: Device,
+        attempts: Int = 3,
+        interval: Duration = .seconds(5),
+    ) async throws {
+        _ = try await tapPoint(for: selector, on: device, attempts: attempts, interval: interval)
+    }
+
+    /// Checks that no element that matches the selector is visible.
+    ///
+    /// The function passes at the first read of the UI hierarchy where no element matches.
+    ///
+    /// - Throws: `DevicesServiceError.elementStillVisible` when an element matches in all attempts,
+    ///   or the loading error.
+    func assertNotVisible(
+        _ selector: ElementSelector,
+        on device: Device,
+        attempts: Int = 3,
+        interval: Duration = .seconds(5),
+    ) async throws {
+        let isAbsent = try await poll(on: device, attempts: attempts, interval: interval) {
+            selector.tapPoint(in: $0) == nil ? true : nil
+        }
+
+        guard isAbsent != nil else {
+            throw DevicesServiceError.elementStillVisible(selector.summary)
+        }
+    }
+}
+
+// MARK: - Private Methods
+
+private extension DevicesServicing {
+    func poll<Result>(
+        on device: Device,
+        attempts: Int,
+        interval: Duration,
+        find: ([UIElement]) -> Result?,
+    ) async throws -> Result? {
         for attempt in 1...max(attempts, 1) {
             let elements = try await loadUIHierarchy(from: device)
 
-            if let point = selector.tapPoint(in: elements) {
-                return point
+            if let result = find(elements) {
+                return result
             }
 
             if attempt < attempts {
@@ -115,6 +175,6 @@ extension DevicesServicing {
             }
         }
 
-        throw DevicesServiceError.elementNotFound(selector.summary)
+        return nil
     }
 }

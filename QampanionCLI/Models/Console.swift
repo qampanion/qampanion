@@ -11,6 +11,7 @@ import QampanionCore
 struct Console: Sendable {
     func info(_ message: String) {
         print(message)
+        fflush(nil)
     }
 
     func output<Value: Encodable>(
@@ -29,6 +30,7 @@ struct Console: Sendable {
     func timestamped(_ message: String) {
         let timestamp = DateFormatter.localizedString(from: Date(), dateStyle: .none, timeStyle: .medium)
         print("\(timestamp) | \(message)")
+        fflush(nil)
     }
 
     func error(_ message: String) {

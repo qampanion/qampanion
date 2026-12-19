@@ -32,7 +32,7 @@ public struct Action: Identifiable, Hashable, Sendable {
 // MARK: - Action + Codable
 
 extension Action: Codable {
-    private enum CodingKeys: String, CodingKey {
+    fileprivate enum CodingKeys: String, CodingKey {
         case id, description, type, point, from, to, text, seconds, elementID, elementText
     }
 
@@ -55,25 +55,14 @@ extension Action: Codable {
         case .tap:
             type = .tap(try container.decode(Point.self, forKey: .point))
         case .tapElement:
-            let elementID = try container.decodeIfPresent(String.self, forKey: .elementID)
-            let elementText = try container.decodeIfPresent(String.self, forKey: .elementText)
-
-            do throws(ElementSelectorError) {
-                type = .tapElement(try ElementSelector(id: elementID, text: elementText))
-            } catch {
-                let key: CodingKeys = switch error {
-                case .missingCriteria:
-                    .elementID
-                case let .nestedQuantifiers(pattern):
-                    pattern == elementID ? .elementID : .elementText
-                }
-
-                throw DecodingError.dataCorruptedError(
-                    forKey: key,
-                    in: container,
-                    debugDescription: "Invalid element selector: \(error.localizedDescription)",
-                )
-            }
+            type = .tapElement(try Self.decodeSelector(from: container))
+        case .longPress:
+            type = .longPress(
+                try container.decode(Point.self, forKey: .point),
+                try Self.decodeDuration(from: container),
+            )
+        case .longPressElement:
+            type = .longPressElement(try Self.decodeSelector(from: container), try Self.decodeDuration(from: container))
         case .swipe:
             type = .swipe(
                 try container.decode(Point.self, forKey: .from),
@@ -82,7 +71,11 @@ extension Action: Codable {
         case .type:
             type = .type(try container.decode(String.self, forKey: .text))
         case .wait:
-            type = .wait(try container.decode(Int.self, forKey: .seconds))
+            type = .wait(try Self.decodeDuration(from: container))
+        case .assertVisible:
+            type = .assertVisible(try Self.decodeSelector(from: container))
+        case .assertNotVisible:
+            type = .assertNotVisible(try Self.decodeSelector(from: container))
         }
     }
 
@@ -98,13 +91,63 @@ extension Action: Codable {
         case let .tapElement(selector):
             try container.encodeIfPresent(selector.id, forKey: .elementID)
             try container.encodeIfPresent(selector.text, forKey: .elementText)
+        case let .longPress(point, duration):
+            try container.encode(point, forKey: .point)
+            try container.encode(duration.seconds, forKey: .seconds)
+        case let .longPressElement(selector, duration):
+            try container.encodeIfPresent(selector.id, forKey: .elementID)
+            try container.encodeIfPresent(selector.text, forKey: .elementText)
+            try container.encode(duration.seconds, forKey: .seconds)
         case let .swipe(from, to):
             try container.encode(from, forKey: .from)
             try container.encode(to, forKey: .to)
         case let .type(text):
             try container.encode(text, forKey: .text)
-        case let .wait(seconds):
-            try container.encode(seconds, forKey: .seconds)
+        case let .wait(duration):
+            try container.encode(duration.seconds, forKey: .seconds)
+        case let .assertVisible(selector), let .assertNotVisible(selector):
+            try container.encodeIfPresent(selector.id, forKey: .elementID)
+            try container.encodeIfPresent(selector.text, forKey: .elementText)
+        }
+    }
+}
+
+// MARK: - Private Methods
+
+private extension Action {
+    static func decodeSelector(from container: KeyedDecodingContainer<CodingKeys>) throws -> ElementSelector {
+        let elementID = try container.decodeIfPresent(String.self, forKey: .elementID)
+        let elementText = try container.decodeIfPresent(String.self, forKey: .elementText)
+
+        do throws(ElementSelectorError) {
+            return try ElementSelector(id: elementID, text: elementText)
+        } catch {
+            let key: CodingKeys = switch error {
+            case .missingCriteria:
+                .elementID
+            case let .nestedQuantifiers(pattern):
+                pattern == elementID ? .elementID : .elementText
+            }
+
+            throw DecodingError.dataCorruptedError(
+                forKey: key,
+                in: container,
+                debugDescription: "Invalid element selector: \(error.localizedDescription)",
+            )
+        }
+    }
+
+    static func decodeDuration(from container: KeyedDecodingContainer<CodingKeys>) throws -> ActionDuration {
+        let seconds = try container.decode(Double.self, forKey: .seconds)
+
+        do throws(ActionDurationError) {
+            return try ActionDuration(seconds: seconds)
+        } catch {
+            throw DecodingError.dataCorruptedError(
+                forKey: .seconds,
+                in: container,
+                debugDescription: "Invalid duration: \(error.localizedDescription)",
+            )
         }
     }
 }

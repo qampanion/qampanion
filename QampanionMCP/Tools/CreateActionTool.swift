@@ -61,23 +61,27 @@ struct CreateActionTool: MCPTool {
                     Arguments.type.rawValue: .object([
                         "type": .string("string"),
                         "description": .string(
-                            "Type of the action. tapElement taps the center of the element found by "
-                                + "element_id and/or element_text. Pass at least one of them."
+                            "Type of the action. tapElement, longPressElement, assertVisible and assertNotVisible "
+                                + "use the element found by element_id and/or element_text. "
+                                + "Pass at least one of them. tapElement taps its center. "
+                                + "longPressElement holds its center for seconds. "
+                                + "assertVisible fails when the element is not found. "
+                                + "assertNotVisible fails when the element is still found."
                         ),
                         "enum": .array(ActionType.Kind.allCases.map { .string($0.rawValue) }),
                     ]),
                     Arguments.coordinateX.rawValue: .object([
                         "type": .string("integer"),
-                        "description": .string("X coordinate for tap action (default: 0)"),
+                        "description": .string("X coordinate for tap and longPress actions (default: 0)"),
                     ]),
                     Arguments.coordinateY.rawValue: .object([
                         "type": .string("integer"),
-                        "description": .string("Y coordinate for tap action (default: 0)"),
+                        "description": .string("Y coordinate for tap and longPress actions (default: 0)"),
                     ]),
                     Arguments.elementID.rawValue: .object([
                         "type": .string("string"),
                         "description": .string(
-                            "Element identifier or regex for tapElement action. "
+                            "Element identifier or regex for the element actions. "
                                 + "Uses a case-insensitive full regex match or exact text. "
                                 + "Matches the full identifier or the part after the last '/'."
                         ),
@@ -85,7 +89,7 @@ struct CreateActionTool: MCPTool {
                     Arguments.elementText.rawValue: .object([
                         "type": .string("string"),
                         "description": .string(
-                            "Element text or regex for tapElement action. "
+                            "Element text or regex for the element actions. "
                                 + "Uses a case-insensitive full regex match or exact text. "
                                 + "Line breaks count as one space."
                         ),
@@ -111,8 +115,11 @@ struct CreateActionTool: MCPTool {
                         "description": .string("Text to type for type action (default: empty string)"),
                     ]),
                     Arguments.seconds.rawValue: .object([
-                        "type": .string("integer"),
-                        "description": .string("Duration in seconds for wait action (default: 0)"),
+                        "type": .string("number"),
+                        "description": .string(
+                            "Duration in seconds, a number. wait, longPress and longPressElement "
+                                + "need 0 or more (for example 0.5). Default: 0"
+                        ),
                     ]),
                 ]),
             ]),
@@ -154,12 +161,15 @@ struct CreateActionTool: MCPTool {
             (.fromY, "--from-y"),
             (.toX, "--to-x"),
             (.toY, "--to-y"),
-            (.seconds, "--seconds"),
         ]
 
         for (argument, flag) in integerArguments {
             guard let value = arguments?.integer(argument.rawValue) else { continue }
             args += [flag, String(value)]
+        }
+
+        if let seconds = arguments?.numberText(Arguments.seconds.rawValue) {
+            args += ["--seconds", seconds]
         }
 
         let stringArguments: [(Arguments, String)] = [

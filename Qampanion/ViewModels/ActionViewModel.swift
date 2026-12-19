@@ -20,9 +20,13 @@ struct ActionViewModel: Identifiable, Hashable, Sendable {
         switch data {
         case .tap: .actionTypeTap
         case .tapElement: .actionTypeTapElement
+        case .longPress: .actionTypeLongPress
+        case .longPressElement: .actionTypeLongPressElement
         case .swipe: .actionTypeSwipe
         case .type: .actionTypeEnterText
         case .wait: .actionTypeExpectation
+        case .assertVisible: .actionTypeAssertVisible
+        case .assertNotVisible: .actionTypeAssertNotVisible
         }
     }
 }

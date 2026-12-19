@@ -52,7 +52,7 @@ actor TestCaseDetailsPresenter: TestCaseDetailsPresenting {
         do {
             let testCase = try await testCaseProvider.loadTestCase(by: testCaseID)
             let parameters = TestCaseParametersViewModel(
-                snapshotsCompareTimeInterval: Int(testCase.parameters.snapshotsCompareTimeInterval)
+                snapshotsCompareTimeInterval: testCase.parameters.snapshotsCompareTimeInterval
             )
 
             let viewModel = TestCaseViewModel(

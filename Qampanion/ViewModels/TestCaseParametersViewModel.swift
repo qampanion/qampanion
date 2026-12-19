@@ -8,5 +8,5 @@
 import Foundation
 
 struct TestCaseParametersViewModel: Hashable {
-    var snapshotsCompareTimeInterval: Int
+    var snapshotsCompareTimeInterval: TimeInterval
 }

@@ -239,6 +239,14 @@ struct AppleDevicesService: DevicesServicing {
             arguments = tapArguments(at: point, on: device)
         case let .tapElement(selector):
             arguments = try await tapArguments(at: tapPoint(for: selector, on: device), on: device)
+        case let .longPress(point, duration):
+            arguments = tapArguments(at: point, holdingFor: duration, on: device)
+        case let .longPressElement(selector, duration):
+            arguments = try await tapArguments(
+                at: tapPoint(for: selector, on: device),
+                holdingFor: duration,
+                on: device,
+            )
         case let .swipe(startPoint, endPoint):
             let startX = startPoint.x / scaleFactor
             let startY = startPoint.y / scaleFactor
@@ -251,22 +259,18 @@ struct AppleDevicesService: DevicesServicing {
         case let .type(string):
             let resolvedString = string.substituting(environments: environments)
             arguments = ["type", resolvedString, "--udid", device.id]
-        case let .wait(seconds):
-            try await Task.sleep(for: .seconds(seconds))
+        case let .wait(duration):
+            try await Task.sleep(for: .seconds(duration.seconds))
+            return
+        case let .assertVisible(selector):
+            try await assertVisible(selector, on: device)
+            return
+        case let .assertNotVisible(selector):
+            try await assertNotVisible(selector, on: device)
             return
         }
 
-        do {
-            try await processService.perform(.axe, with: arguments)
-        } catch {
-            // Retry once after a delay: on a cold simulator the first AXe input command
-            // can fail with a remote automation session timeout (Xcode 27+ / Device Hub),
-            // while the failed attempt still leaves the simulator-side daemon running,
-            // so a second attempt usually succeeds.
-            logger.error("AXe action \(arguments) failed: \(error.localizedDescription). Retrying in 1 second")
-            try await Task.sleep(for: .seconds(1))
-            try await processService.perform(.axe, with: arguments)
-        }
+        try await processService.perform(.axe, with: arguments)
     }
 
     func loadUIHierarchy(from device: Device) async throws -> [UIElement] {
@@ -390,6 +394,10 @@ private extension AppleDevicesService {
         let x = point.x / scaleFactor
         let y = point.y / scaleFactor
         return ["touch", "-x", x.description, "-y", y.description, "--down", "--up", "--udid", device.id]
+    }
+
+    func tapArguments(at point: Point, holdingFor duration: ActionDuration, on device: Device) -> [String] {
+        tapArguments(at: point, on: device) + ["--delay", duration.seconds.description]
     }
 
     func physicalDeviceNotReadyReason(from error: ProcessServiceError) -> String {

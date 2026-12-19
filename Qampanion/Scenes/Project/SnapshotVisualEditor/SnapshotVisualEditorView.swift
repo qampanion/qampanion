@@ -139,9 +139,13 @@ private extension SnapshotVisualEditorView {
             switch action.data {
             case .tap:
                 tapIndicatorView()
+            case .tapElement:
+                EmptyView()
+            case .longPress:
+                tapIndicatorView()
             case .swipe:
                 swipeIndicatorView()
-            case .tapElement, .type, .wait:
+            case .longPressElement, .type, .wait, .assertVisible, .assertNotVisible:
                 EmptyView()
             }
         case .excludedZone:
@@ -249,11 +253,13 @@ private extension SnapshotVisualEditorView {
         switch configurableItem {
         case let .action(action):
             switch action.data {
-            case let .tap(point):
+            case let .tap(point), let .longPress(point, _):
                 tapActionIndicatorPosition = presenter.getConvertedLocalActionPosition(
                     from: point,
                     in: screenSize,
                 )
+            case .tapElement, .longPressElement:
+                break
             case let .swipe(startPoint, endPoint):
                 swipeStartPosition = presenter.getConvertedLocalActionPosition(
                     from: startPoint,
@@ -263,7 +269,7 @@ private extension SnapshotVisualEditorView {
                     from: endPoint,
                     in: screenSize,
                 )
-            case .tapElement, .type, .wait:
+            case .type, .wait, .assertVisible, .assertNotVisible:
                 break
             }
         case let .excludedZone(excludedZone):
@@ -282,12 +288,15 @@ private extension SnapshotVisualEditorView {
         switch configurableItem {
         case var .action(action):
             switch action.data {
-            case .tap:
+            case .tap, .longPress:
                 action.data = presenter.getConvertedTargetActionData(
                     from: tapActionIndicatorPosition,
+                    replacing: action.data,
                     in: screenSize,
                 )
                 await onDataChange(.action(action))
+            case .tapElement, .longPressElement:
+                break
             case .swipe:
                 action.data = presenter.getConvertedTargetSwipeActionData(
                     from: swipeStartPosition,
@@ -295,7 +304,7 @@ private extension SnapshotVisualEditorView {
                     in: screenSize,
                 )
                 await onDataChange(.action(action))
-            case .tapElement, .type, .wait:
+            case .type, .wait, .assertVisible, .assertNotVisible:
                 break
             }
         case var .excludedZone(zone):

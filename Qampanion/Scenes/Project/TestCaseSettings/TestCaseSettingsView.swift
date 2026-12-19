@@ -107,7 +107,7 @@ private extension TestCaseSettingsView {
                     TextField(
                         "Scene.TestCaseSettings.ParametersSnapshotTimeIntervalTextFieldPlaceholder",
                         value: viewModel.parameters.snapshotsCompareTimeInterval,
-                        format: .number,
+                        format: SecondsFormatStyle(),
                     )
                 }
             }
@@ -193,6 +193,8 @@ private extension TestCaseSettingsView {
         }
 
         do {
+            try await presenter.validateParameters(testCaseViewModel.parameters)
+
             let isDefaultValuesChanged = try await presenter.isDefaultValuesChanged(
                 currentDefaultValues: testCaseViewModel.defaultValues
             )

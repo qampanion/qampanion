@@ -212,6 +212,9 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
             try await Task.sleep(for: .seconds(2))
         }
 
+        try await warmUp(devicesService, device: device, testCase: testCase)
+        try await checkCancellation(testResult, stepID: nil, actionID: nil)
+
         logger.info("Starting testCase `\(testCase.name)` on device `\(device.name)`")
         testResult.lastUpdateType = .systemEvent(
             .startingTestCase(testCaseName: testCase.name, deviceName: device.name)
@@ -1096,6 +1099,26 @@ private extension TestCaseExecutionWorker {
         }
     }
 
+    func warmUp(_ devicesService: DevicesServicing, device: Device, testCase: TestCase) async throws {
+        logger.info(
+            "Warming up device `\(device.name)` before testCase `\(testCase.name)`: reading the UI hierarchy"
+        )
+
+        do {
+            let elements = try await devicesService.loadUIHierarchy(from: device)
+            logger.info("Warm-up of device `\(device.name)` finished: read \(elements.count) UI elements")
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            logger.error(
+                """
+                Warm-up of device `\(device.name)` failed: \(error.localizedDescription). \
+                The testCase continues without a retry
+                """
+            )
+        }
+    }
+
     func checkCancellation(_ testResult: TestResult, stepID: Step.ID?, actionID: Action.ID?)
         async throws(TestCaseExecutionError) {
         guard await dataStore.performingTestCaseID == nil else {
@@ -1335,15 +1358,13 @@ private extension TestCaseExecutionWorker {
             )
             changes.append("snapshot of step `\(step.description)`")
         }
-        // A step with a tapElement action keeps its actions: the tool finds the element at run time.
-        if let actions = decision.currentStepActions, !step.containsTapElement {
+        if let actions = decision.currentStepActions {
             updatedStep.actions = actions
             changes.append("actions of step `\(step.description)`: \(step.actions.count) -> \(actions.count)")
         }
         try await dataStore.updateStep(.default(updatedStep), in: testCaseID)
 
-        if let actions = decision.previousStepActions, case var .default(previousStep)? = input.previousStep,
-           !previousStep.containsTapElement {
+        if let actions = decision.previousStepActions, case var .default(previousStep)? = input.previousStep {
             changes.append(
                 "actions of previous step `\(previousStep.description)`: \(previousStep.actions.count) -> \(actions.count)"
             )

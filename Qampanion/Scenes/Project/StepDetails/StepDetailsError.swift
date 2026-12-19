@@ -16,6 +16,7 @@ enum StepDetailsError: PresentingError {
     case stepNotFound
     case actionNotFound
     case invalidElementSelector(ElementSelectorError)
+    case invalidActionDuration(ActionDurationError)
 
     // MARK: Computed Properties
 
@@ -34,6 +35,8 @@ enum StepDetailsError: PresentingError {
         case .actionNotFound:
             "Scene.StepDetails.Errors.ActionNotFound"
         case let .invalidElementSelector(error):
+            "Common.Message_\(error.localizedDescription)"
+        case let .invalidActionDuration(error):
             "Common.Message_\(error.localizedDescription)"
         }
     }

@@ -15,12 +15,20 @@ extension ActionType.Kind {
             LocalizedStringResource("Common.ActionType.Tap")
         case .tapElement:
             LocalizedStringResource("Common.ActionType.TapElement")
+        case .longPress:
+            LocalizedStringResource("Common.ActionType.LongPress")
+        case .longPressElement:
+            LocalizedStringResource("Common.ActionType.LongPressElement")
         case .swipe:
             LocalizedStringResource("Common.ActionType.Swipe")
         case .type:
             LocalizedStringResource("Common.ActionType.Type")
         case .wait:
             LocalizedStringResource("Common.ActionType.Wait")
+        case .assertVisible:
+            LocalizedStringResource("Common.ActionType.AssertVisible")
+        case .assertNotVisible:
+            LocalizedStringResource("Common.ActionType.AssertNotVisible")
         }
     }
 }

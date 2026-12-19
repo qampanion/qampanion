@@ -16,7 +16,7 @@ struct ProjectYAMLCoderTests {
     func decodeReturnsEncodedProjectWhenProjectIsFull() throws {
         // given
         let sut = makeSUT()
-        let project = makeFullProject()
+        let project = try makeFullProject()
 
         // when
         let data = try sut.encode(project)
@@ -241,6 +241,122 @@ struct ProjectYAMLCoderTests {
         #expect(action.type == .tapElement(try ElementSelector(text: "Login")))
     }
 
+    @Test("Should round-trip the long press and assert actions", arguments: [
+        "longPress", "longPressElement", "assertVisible", "assertNotVisible",
+    ])
+    func decodeReturnsEncodedMaestroActions(kind: String) throws {
+        // given
+        let sut = makeSUT()
+        let selector = try ElementSelector(id: "login", text: "Login")
+        let duration = try ActionDuration(seconds: 0.5)
+        let type: ActionType = switch kind {
+        case "longPress": .longPress(Point(x: 10, y: 20), duration)
+        case "longPressElement": .longPressElement(selector, duration)
+        case "assertVisible": .assertVisible(selector)
+        default: .assertNotVisible(selector)
+        }
+        let step = TestFixtures.step(actions: [Action(type: type, description: kind)])
+        let project = makeProject(testCases: [makeTestCase(name: "Case", steps: [.default(step)])])
+
+        // when
+        let data = try sut.encode(project)
+        let decoded = try sut.decode(Project.self, from: data)
+
+        // then
+        let decodedStep = try #require(decoded.testCases.values.first?.steps.first)
+        #expect(decodedStep == .default(step))
+        #expect(String(decoding: data, as: UTF8.self).contains("type: \(kind)"))
+    }
+
+    @Test("Should decode a long press with a duration of 0")
+    func decodeReturnsLongPressWithZeroSeconds() throws {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Hold","type":"longPress","#
+            + #""point":{"x":1,"y":2},"seconds":0}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        #expect(action.type == .longPress(Point(x: 1, y: 2), try ActionDuration(seconds: 0)))
+    }
+
+    @Test("Should fail to decode a long press when the duration is negative or missing", arguments: [
+        #""seconds":-1"#,
+        #""other":1"#,
+    ])
+    func decodeThrowsWhenLongActionDurationIsInvalid(durationField: String) {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Hold","type":"longPressElement","#
+            + #""elementID":"a",\#(durationField)}"#
+
+        // when
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+        }
+    }
+
+    @Test("Should decode a wait with whole and fractional seconds", arguments: [2, 0.5])
+    func decodeReturnsWaitSeconds(seconds: Double) throws {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Wait","type":"wait","seconds":\#(seconds)}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        #expect(action.type == .wait(try ActionDuration(seconds: seconds)))
+    }
+
+    @Test("Should fail to decode a wait when the seconds are negative, not a number or missing", arguments: [
+        #""seconds":-1"#,
+        #""seconds":"NaN""#,
+        #""other":1"#,
+    ])
+    func decodeThrowsWhenWaitSecondsAreInvalid(secondsField: String) {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Wait","type":"wait",\#(secondsField)}"#
+
+        // when
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+        }
+    }
+
+    @Test("Should read old and new wait seconds from the file and write whole seconds without a fraction")
+    func yamlKeepsWholeWaitSeconds() throws {
+        // given
+        let sut = makeSUT()
+        let actions = [
+            Action(type: .wait(try ActionDuration(seconds: 2)), description: "Whole"),
+            Action(type: .wait(try ActionDuration(seconds: 0.5)), description: "Fraction"),
+        ]
+        let step = TestFixtures.step(actions: actions)
+        let project = makeProject(testCases: [makeTestCase(name: "Case", steps: [.default(step)])])
+
+        // when
+        let text = String(decoding: try sut.encode(project), as: UTF8.self)
+        let decoded = try sut.decode(Project.self, from: Data(text.utf8))
+
+        // then
+        #expect(text.contains("seconds: 2\n"))
+        #expect(text.contains("seconds: 0.5\n"))
+        #expect(decoded.testCases.values.first?.steps == [.default(step)])
+    }
+
+    @Test("Should fail to decode an assert action when it has no selector", arguments: [
+        "assertVisible", "assertNotVisible",
+    ])
+    func decodeThrowsWhenAssertHasNoSelector(kind: String) {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Check","type":"\#(kind)"}"#
+
+        // when
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+        }
+    }
+
     @Test("Should throw invalidFile with the position when the YAML is malformed")
     func decodeThrowsInvalidFileWithPositionWhenYAMLIsMalformed() {
         // given
@@ -409,7 +525,7 @@ private extension ProjectYAMLCoderTests {
         )
     }
 
-    func makeFullProject() -> Project {
+    func makeFullProject() throws -> Project {
         let date = Date(timeIntervalSince1970: 1_700_000_000)
         let defaultStep = Step(
             description: "Log in",
@@ -417,7 +533,7 @@ private extension ProjectYAMLCoderTests {
                 Action(type: .tap(Point(x: 1, y: 2)), description: "Tap login"),
                 Action(type: .swipe(Point(x: 1, y: 2), Point(x: 3, y: 4)), description: "Swipe up"),
                 Action(type: .type("user: name\nsecond line"), description: "Type name"),
-                Action(type: .wait(3), description: "Wait"),
+                Action(type: .wait(try ActionDuration(seconds: 3)), description: "Wait"),
             ],
             excludedZones: [makeExcludedZone(type: .local)],
             snapshot: SnapshotMetadata(size: CGSize(width: 390, height: 844), operatingSystem: .ios, createdDate: date),

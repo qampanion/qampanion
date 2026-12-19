@@ -261,26 +261,32 @@ struct AndroidDevicesService: DevicesServicing {
             arguments = tapArguments(at: point, serial: serial)
         case let .tapElement(selector):
             arguments = try await tapArguments(at: tapPoint(for: selector, on: device), serial: serial)
+        case let .longPress(point, duration):
+            arguments = longPressArguments(at: point, holdingFor: duration, serial: serial)
+        case let .longPressElement(selector, duration):
+            arguments = try await longPressArguments(
+                at: tapPoint(for: selector, on: device),
+                holdingFor: duration,
+                serial: serial,
+            )
         case let .swipe(from, to):
             arguments = ["-s", serial, "shell", "input", "swipe", "\(from.x)", "\(from.y)", "\(to.x)", "\(to.y)"]
         case let .type(string):
             let resolvedString = string.substituting(environments: environments)
             let escapedString = resolvedString.replacingOccurrences(of: " ", with: "%s")
             arguments = ["-s", serial, "shell", "input", "text", escapedString]
-        case let .wait(seconds):
-            try await Task.sleep(for: .seconds(seconds))
+        case let .wait(duration):
+            try await Task.sleep(for: .seconds(duration.seconds))
+            return
+        case let .assertVisible(selector):
+            try await assertVisible(selector, on: device)
+            return
+        case let .assertNotVisible(selector):
+            try await assertNotVisible(selector, on: device)
             return
         }
 
-        do {
-            try await processService.perform(.adb, with: arguments)
-        } catch {
-            // Retry once after a delay: adb input can transiently fail on a freshly
-            // booted or briefly reconnected emulator; the second attempt usually succeeds.
-            logger.error("ADB action \(arguments) failed: \(error.localizedDescription). Retrying in 1 second")
-            try await Task.sleep(for: .seconds(1))
-            try await processService.perform(.adb, with: arguments)
-        }
+        try await processService.perform(.adb, with: arguments)
     }
 
     func loadUIHierarchy(from device: Device) async throws -> [UIElement] {
@@ -305,6 +311,15 @@ struct AndroidDevicesService: DevicesServicing {
 private extension AndroidDevicesService {
     func tapArguments(at point: Point, serial: String) -> [String] {
         ["-s", serial, "shell", "input", "tap", "\(point.x)", "\(point.y)"]
+    }
+
+    /// Returns the arguments for a swipe from and to the same point. The swipe duration sets the hold time.
+    func longPressArguments(at point: Point, holdingFor duration: ActionDuration, serial: String) -> [String] {
+        let milliseconds = Int((duration.seconds * 1000).rounded())
+        return [
+            "-s", serial, "shell", "input", "swipe",
+            "\(point.x)", "\(point.y)", "\(point.x)", "\(point.y)", "\(milliseconds)",
+        ]
     }
 
     func loadSerial(for device: Device) async throws -> String {

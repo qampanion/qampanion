@@ -4,6 +4,46 @@
     "" : {
 
     },
+    "Common.ActionData.AssertNotVisibleDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assert not visible (%@)"
+          }
+        }
+      }
+    },
+    "Common.ActionData.AssertVisibleDescription_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assert visible (%@)"
+          }
+        }
+      }
+    },
+    "Common.ActionData.LongPressDescription_%@_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long press at “%1$@, %2$@” for %3$@ s"
+          }
+        }
+      }
+    },
+    "Common.ActionData.LongPressElementDescription_%@_%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long press element (%1$@) for %2$@ s"
+          }
+        }
+      }
+    },
     "Common.ActionData.SwipeDescription_%@_%@_%@_%@" : {
       "localizations" : {
         "en" : {
@@ -70,6 +110,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wait “%@” seconds"
+          }
+        }
+      }
+    },
+    "Common.ActionType.AssertNotVisible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assert not visible"
+          }
+        }
+      }
+    },
+    "Common.ActionType.AssertVisible" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Assert visible"
+          }
+        }
+      }
+    },
+    "Common.ActionType.LongPress" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long press"
+          }
+        }
+      }
+    },
+    "Common.ActionType.LongPressElement" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Long press element"
           }
         }
       }
@@ -450,6 +530,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Element text or regex"
+          }
+        }
+      }
+    },
+    "Component.ActionCell.HoldSecondsFieldPlaceholder" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold time, seconds"
           }
         }
       }

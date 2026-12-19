@@ -39,15 +39,6 @@ public struct Step: StepGroup {
     }
 }
 
-// MARK: - Step + Self-Healing
-
-extension Step {
-    /// Returns `true` when an action taps an element. Self-healing keeps the actions of such a step.
-    var containsTapElement: Bool {
-        actions.contains { $0.type.kind == .tapElement }
-    }
-}
-
 // MARK: - Step + Duplicating
 
 extension Step: Duplicating {

@@ -143,11 +143,15 @@ extension SFSymbol {
 
     // MARK: - Action Type Icons
 
-    static let actionTypeTap = Self(systemName: "hand.tap.fill")
+    static let actionTypeTap = Self(systemName: "hand.rays.fill")
+    static let actionTypeTapElement = Self(systemName: "hand.rays.fill")
+    static let actionTypeLongPress = Self(systemName: "hand.tap.fill")
+    static let actionTypeLongPressElement = Self(systemName: "hand.tap.fill")
     static let actionTypeSwipe = Self(systemName: "hand.draw.fill")
     static let actionTypeEnterText = Self(systemName: "text.cursor")
     static let actionTypeExpectation = Self(systemName: "clock.fill")
-    static let actionTypeTapElement = Self(systemName: "scope")
+    static let actionTypeAssertVisible = Self(systemName: "eye.fill")
+    static let actionTypeAssertNotVisible = Self(systemName: "eye.slash.fill")
 
     // MARK: - Response Comparison Type Icons
 

@@ -65,21 +65,21 @@ struct UpdateActionTool: MCPTool {
                     ]),
                     Arguments.type.rawValue: .object([
                         "type": .string("string"),
-                        "description": .string("New type of the action: tap, tapElement, swipe, type, wait"),
+                        "description": .string("New type of the action"),
                         "enum": .array(ActionType.Kind.allCases.map { .string($0.rawValue) }),
                     ]),
                     Arguments.coordinateX.rawValue: .object([
                         "type": .string("integer"),
-                        "description": .string("X coordinate for tap action"),
+                        "description": .string("X coordinate for tap and longPress actions"),
                     ]),
                     Arguments.coordinateY.rawValue: .object([
                         "type": .string("integer"),
-                        "description": .string("Y coordinate for tap action"),
+                        "description": .string("Y coordinate for tap and longPress actions"),
                     ]),
                     Arguments.elementID.rawValue: .object([
                         "type": .string("string"),
                         "description": .string(
-                            "Element identifier or regex for tapElement action. "
+                            "Element identifier or regex for the element actions. "
                                 + "Uses a case-insensitive full regex match or exact text. "
                                 + "Matches the full identifier or the part after the last '/'."
                         ),
@@ -87,7 +87,7 @@ struct UpdateActionTool: MCPTool {
                     Arguments.elementText.rawValue: .object([
                         "type": .string("string"),
                         "description": .string(
-                            "Element text or regex for tapElement action. "
+                            "Element text or regex for the element actions. "
                                 + "Uses a case-insensitive full regex match or exact text. "
                                 + "Line breaks count as one space."
                         ),
@@ -113,8 +113,11 @@ struct UpdateActionTool: MCPTool {
                         "description": .string("Text to type for type action"),
                     ]),
                     Arguments.seconds.rawValue: .object([
-                        "type": .string("integer"),
-                        "description": .string("Duration in seconds for wait action"),
+                        "type": .string("number"),
+                        "description": .string(
+                            "Duration in seconds, a number. wait, longPress and longPressElement "
+                                + "need 0 or more (for example 0.5)"
+                        ),
                     ]),
                 ]),
             ]),
@@ -189,12 +192,16 @@ private extension UpdateActionTool {
             (.fromY, "--from-y"),
             (.toX, "--to-x"),
             (.toY, "--to-y"),
-            (.seconds, "--seconds"),
         ]
 
         for (argument, flag) in integerArguments {
             guard let value = arguments?.integer(argument.rawValue) else { continue }
             args += [flag, String(value)]
+            hasUpdate = true
+        }
+
+        if let seconds = arguments?.numberText(Arguments.seconds.rawValue) {
+            args += ["--seconds", seconds]
             hasUpdate = true
         }
 

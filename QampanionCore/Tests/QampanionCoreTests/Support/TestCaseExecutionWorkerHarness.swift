@@ -100,6 +100,12 @@ struct TestCaseExecutionWorkerHarness {
         given(androidDevicesService).perform(.any, device: .any, environments: .any).willReturn()
     }
 
+    func resetAppleUIHierarchyStub() {
+        appleDevicesService.reset([.given])
+        given(appleDevicesService).loadStatus(for: .any).willReturn(.booted)
+        given(appleDevicesService).boot(.any).willReturn()
+    }
+
     func stubBundleLifecycle() {
         given(appleBundlesService).uninstall(.any, on: .any).willReturn()
         given(appleBundlesService).install(.any, on: .any).willReturn()
