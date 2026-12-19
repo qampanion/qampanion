@@ -174,7 +174,7 @@ struct SelfHealingServiceTests {
         }
     }
 
-    @Test("Should reject a negative or not a number long press duration", arguments: ["-1", "\"NaN\""])
+    @Test("Should reject a negative, NaN or above 10 long press duration", arguments: ["-1", "\"NaN\"", "10.5"])
     func rejectsInvalidLongPressSeconds(value: String) async {
         // given
         let fields = #""elementText": "Login", "seconds": "# + value

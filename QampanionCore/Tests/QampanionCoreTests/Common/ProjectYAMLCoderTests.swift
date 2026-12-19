@@ -296,6 +296,50 @@ struct ProjectYAMLCoderTests {
         }
     }
 
+    @Test("Should decode a long press with a duration of 10 seconds", arguments: ["longPress", "longPressElement"])
+    func decodeReturnsLongPressWithMaximumSeconds(kind: String) throws {
+        // given
+        let target = kind == "longPress" ? #""point":{"x":1,"y":2}"# : #""elementID":"a""#
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Hold","type":"\#(kind)",\#(target),"seconds":10}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        let duration = try ActionDuration(seconds: 10, maximum: ActionDuration.maximumLongPressSeconds)
+        let expected: ActionType = kind == "longPress"
+            ? .longPress(Point(x: 1, y: 2), duration)
+            : .longPressElement(try ElementSelector(id: "a", text: nil), duration)
+        #expect(action.type == expected)
+    }
+
+    @Test(
+        "Should fail to decode a long press when the duration is above 10 seconds",
+        arguments: ["longPress", "longPressElement"],
+    )
+    func decodeThrowsWhenLongPressSecondsAreAboveMaximum(kind: String) {
+        // given
+        let target = kind == "longPress" ? #""point":{"x":1,"y":2}"# : #""elementID":"a""#
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Hold","type":"\#(kind)",\#(target),"seconds":10.5}"#
+
+        // when
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+        }
+    }
+
+    @Test("Should decode a wait with seconds above the long press maximum", arguments: [15, 2_147_483])
+    func decodeReturnsWaitSecondsAboveLongPressMaximum(seconds: Int) throws {
+        // given
+        let json = #"{"id":"\#(UUID().uuidString)","description":"Wait","type":"wait","seconds":\#(seconds)}"#
+
+        // when
+        let action = try JSONDecoder().decode(Action.self, from: Data(json.utf8))
+
+        // then
+        #expect(action.type == .wait(try ActionDuration(seconds: Double(seconds))))
+    }
+
     @Test("Should decode a wait with whole and fractional seconds", arguments: [2, 0.5])
     func decodeReturnsWaitSeconds(seconds: Double) throws {
         // given

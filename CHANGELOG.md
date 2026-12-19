@@ -27,7 +27,8 @@ How to write entries:
 - Updates the Qampanion skill for AI agents to describe the long press and visibility check actions.
 - Changes the seconds option of the CLI and MCP to accept decimal numbers for the long press actions.
 - Changes the Wait action to accept fractional seconds, like 0.5.
-- Changes the Wait and Long press actions to accept at most 2147483 seconds (about 24.8 days).
+- Changes the Wait action to accept at most 2147483 seconds (about 24.8 days).
+- Changes the Long press and Long press element actions to accept at most 10 seconds.
 - Changes the CLI to print each line at once when the output goes to a file or a pipe.
 - Changes the test run to read the UI hierarchy before the first step, and no longer repeats a failed action.
 

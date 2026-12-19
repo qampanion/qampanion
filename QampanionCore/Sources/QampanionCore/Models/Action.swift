@@ -59,10 +59,13 @@ extension Action: Codable {
         case .longPress:
             type = .longPress(
                 try container.decode(Point.self, forKey: .point),
-                try Self.decodeDuration(from: container),
+                try Self.decodeDuration(from: container, maximum: ActionDuration.maximumLongPressSeconds),
             )
         case .longPressElement:
-            type = .longPressElement(try Self.decodeSelector(from: container), try Self.decodeDuration(from: container))
+            type = .longPressElement(
+                try Self.decodeSelector(from: container),
+                try Self.decodeDuration(from: container, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case .swipe:
             type = .swipe(
                 try container.decode(Point.self, forKey: .from),
@@ -137,11 +140,14 @@ private extension Action {
         }
     }
 
-    static func decodeDuration(from container: KeyedDecodingContainer<CodingKeys>) throws -> ActionDuration {
+    static func decodeDuration(
+        from container: KeyedDecodingContainer<CodingKeys>,
+        maximum: Double = ActionDuration.maximumSeconds,
+    ) throws -> ActionDuration {
         let seconds = try container.decode(Double.self, forKey: .seconds)
 
         do throws(ActionDurationError) {
-            return try ActionDuration(seconds: seconds)
+            return try ActionDuration(seconds: seconds, maximum: maximum)
         } catch {
             throw DecodingError.dataCorruptedError(
                 forKey: .seconds,

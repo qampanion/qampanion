@@ -50,7 +50,7 @@ struct ActionDurationTests {
         let seconds = excess == Double.greatestFiniteMagnitude ? excess : ActionDuration.maximumSeconds + excess
 
         // when
-        #expect(throws: ActionDurationError.invalidSeconds(seconds)) {
+        #expect(throws: ActionDurationError.invalidSeconds(seconds, maximum: ActionDuration.maximumSeconds)) {
             try ActionDuration(seconds: seconds)
         }
     }
@@ -61,8 +61,37 @@ struct ActionDurationTests {
         let seconds = ActionDuration.maximumSeconds.nextUp
 
         // when
-        #expect(throws: ActionDurationError.invalidSeconds(seconds)) {
+        #expect(throws: ActionDurationError.invalidSeconds(seconds, maximum: ActionDuration.maximumSeconds)) {
             try ActionDuration(seconds: seconds)
         }
+    }
+
+    @Test("Should accept a long press duration from 0 to 10 seconds", arguments: [0, 0.5, 10])
+    func initAcceptsLongPressSeconds(seconds: Double) throws {
+        // when
+        let duration = try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds)
+
+        // then
+        #expect(duration.seconds == seconds)
+        #expect(ActionDuration.maximumLongPressSeconds == 10)
+    }
+
+    @Test("Should reject a long press duration above 10 seconds or below 0", arguments: [10.5, 11, 2_147_483, -1, -0.1])
+    func initRejectsInvalidLongPressSeconds(seconds: Double) {
+        // when
+        #expect(
+            throws: ActionDurationError.invalidSeconds(seconds, maximum: ActionDuration.maximumLongPressSeconds)
+        ) {
+            try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds)
+        }
+    }
+
+    @Test("Should accept a wait duration above 10 seconds", arguments: [15, ActionDuration.maximumSeconds])
+    func initAcceptsWaitSecondsAboveLongPressMaximum(seconds: Double) throws {
+        // when
+        let duration = try ActionDuration(seconds: seconds)
+
+        // then
+        #expect(duration.seconds == seconds)
     }
 }

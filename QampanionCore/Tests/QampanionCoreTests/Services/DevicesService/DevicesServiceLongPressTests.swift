@@ -16,7 +16,7 @@ struct DevicesServiceLongPressTests {
     @Test(
         "Should pass the hold time and the scaled point to AXe",
         .timeLimit(.minutes(1)),
-        arguments: [(0.0, "0.0"), (1.5, "1.5"), (2, "2.0")],
+        arguments: [(0.0, "0.0"), (1.5, "1.5"), (2, "2.0"), (10, "10.0")],
     )
     func appleLongPressArguments(seconds: Double, expectedDelay: String) async throws {
         // given
@@ -64,7 +64,7 @@ struct DevicesServiceLongPressTests {
         "Should pass the hold time in rounded milliseconds to ADB",
         .timeLimit(.minutes(1)),
         arguments: [
-            (0.0, "0"), (0.0004, "0"), (0.0006, "1"), (1.5, "1500"), (ActionDuration.maximumSeconds, "2147483000"),
+            (0.0, "0"), (0.0004, "0"), (0.0006, "1"), (1.5, "1500"), (ActionDuration.maximumLongPressSeconds, "10000"),
         ],
     )
     func androidLongPressArguments(seconds: Double, expectedMilliseconds: String) async throws {

@@ -27,11 +27,14 @@ extension ActionType {
         case .tapElement:
             self = .tapElement(try ElementSelector(id: elementID, text: elementText))
         case .longPress:
-            self = .longPress(Point(x: coordinateX, y: coordinateY), try ActionDuration(seconds: seconds))
+            self = .longPress(
+                Point(x: coordinateX, y: coordinateY),
+                try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case .longPressElement:
             self = .longPressElement(
                 try ElementSelector(id: elementID, text: elementText),
-                try ActionDuration(seconds: seconds),
+                try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
             )
         case .swipe:
             self = .swipe(Point(x: fromX, y: fromY), Point(x: toX, y: toY))

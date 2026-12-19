@@ -248,9 +248,15 @@ private extension SelfHealingService {
             guard let x = answer.x, let y = answer.y else {
                 throw .missingActionFields
             }
-            type = .longPress(try makePoint(x: x, y: y, screenSize: screenSize), try makeDuration(from: answer))
+            type = .longPress(
+                try makePoint(x: x, y: y, screenSize: screenSize),
+                try makeDuration(from: answer, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case .longPressElement:
-            type = .longPressElement(try makeSelector(from: answer), try makeDuration(from: answer))
+            type = .longPressElement(
+                try makeSelector(from: answer),
+                try makeDuration(from: answer, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case .swipe:
             guard let x = answer.x, let y = answer.y, let toX = answer.toX, let toY = answer.toY else {
                 throw .missingActionFields
@@ -283,13 +289,16 @@ private extension SelfHealingService {
         }
     }
 
-    func makeDuration(from answer: SelfHealingAnswer.ActionAnswer) throws(SelfHealingServiceError) -> ActionDuration {
+    func makeDuration(
+        from answer: SelfHealingAnswer.ActionAnswer,
+        maximum: Double = ActionDuration.maximumSeconds,
+    ) throws(SelfHealingServiceError) -> ActionDuration {
         guard let seconds = answer.seconds else {
             throw .missingActionFields
         }
 
         do {
-            return try ActionDuration(seconds: seconds)
+            return try ActionDuration(seconds: seconds, maximum: maximum)
         } catch {
             throw .invalidActionFields
         }

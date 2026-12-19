@@ -154,12 +154,18 @@ private extension UpdateActionCommand {
         case .longPress(let point, let duration):
             action.type = .longPress(
                 Point(x: coordinateX ?? point.x, y: coordinateY ?? point.y),
-                try ActionDuration(seconds: seconds ?? duration.seconds),
+                try ActionDuration(
+                    seconds: seconds ?? duration.seconds,
+                    maximum: ActionDuration.maximumLongPressSeconds,
+                ),
             )
         case .longPressElement(let selector, let duration):
             action.type = .longPressElement(
                 try ElementSelector(id: elementID ?? selector.id, text: elementText ?? selector.text),
-                try ActionDuration(seconds: seconds ?? duration.seconds),
+                try ActionDuration(
+                    seconds: seconds ?? duration.seconds,
+                    maximum: ActionDuration.maximumLongPressSeconds,
+                ),
             )
         case .swipe(let from, let toPoint):
             let newFrom = Point(x: fromX ?? from.x, y: fromY ?? from.y)

@@ -15,9 +15,15 @@ extension ActionType {
         case let .tapElement(id, text):
             self = try .tapElement(ElementSelector(id: id, text: text))
         case let .longPress(point, seconds):
-            self = try .longPress(Point(from: point), ActionDuration(seconds: seconds))
+            self = try .longPress(
+                Point(from: point),
+                ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case let .longPressElement(id, text, seconds):
-            self = try .longPressElement(ElementSelector(id: id, text: text), ActionDuration(seconds: seconds))
+            self = try .longPressElement(
+                ElementSelector(id: id, text: text),
+                ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case let .swipe(startPoint, endPoint):
             self = .swipe(Point(from: startPoint), Point(from: endPoint))
         case let .type(text):

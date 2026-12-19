@@ -115,8 +115,8 @@ struct UpdateActionTool: MCPTool {
                     Arguments.seconds.rawValue: .object([
                         "type": .string("number"),
                         "description": .string(
-                            "Duration in seconds, a number. wait, longPress and longPressElement "
-                                + "need 0 or more (for example 0.5)"
+                            "Duration in seconds, a number (for example 0.5). wait needs 0 to 2147483. "
+                                + "longPress and longPressElement need 0 to 10"
                         ),
                     ]),
                 ]),
