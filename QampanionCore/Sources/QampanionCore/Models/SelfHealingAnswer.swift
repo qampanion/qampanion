@@ -24,9 +24,14 @@ struct SelfHealingAnswer: Decodable, Sendable {
 
         enum Kind: String, Decodable, Sendable {
             case tap
+            case tapElement
+            case longPress
+            case longPressElement
             case swipe
             case type
             case wait
+            case assertVisible
+            case assertNotVisible
         }
 
         // MARK: Properties
@@ -37,7 +42,9 @@ struct SelfHealingAnswer: Decodable, Sendable {
         let toX: Double?
         let toY: Double?
         let text: String?
-        let seconds: Int?
+        let seconds: Double?
+        let elementID: String?
+        let elementText: String?
         let description: String
     }
 

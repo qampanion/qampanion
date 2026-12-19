@@ -14,6 +14,28 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.80] - 2026-12-19
+
+### Added
+- Adds the Long press action in the app, the CLI and MCP. It holds a point for a set time. You can pick the point on the snapshot.
+- Adds the Long press element action. It holds a UI element found by its ID or text.
+- Adds the Assert visible action. It fails the test when a UI element is not found.
+- Adds the Assert not visible action. It fails the test when a UI element is still found.
+
+### Changed
+- Changes Self-Healing to fix long presses and element actions. It never changes the element checks.
+- Updates the Qampanion skill for AI agents to describe the long press and visibility check actions.
+- Changes the seconds option of the CLI and MCP to accept decimal numbers for the long press actions.
+- Changes the Wait action to accept fractional seconds, like 0.5.
+- Changes the Wait action to accept at most 2147483 seconds (about 24.8 days).
+- Changes the Long press and Long press element actions to accept at most 10 seconds.
+- Changes the CLI to print each line at once when the output goes to a file or a pipe.
+
+### Fixed
+- Fixes the snapshot interval of a test case: a value like 0.5 seconds is no longer cut to 0.
+- Fixes the coordinate fields: a number like 2371 no longer shows as 2,371.
+- Fixes a crash when a test case has a very large snapshot interval. The interval is now limited to 2147483 seconds.
+
 ## [0.0.79] - 2026-12-17
 
 ### Added

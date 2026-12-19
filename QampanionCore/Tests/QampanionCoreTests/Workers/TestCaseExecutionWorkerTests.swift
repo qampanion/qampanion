@@ -8,6 +8,7 @@
 import Foundation
 import Mockable
 @testable import QampanionCore
+import Synchronization
 import Testing
 
 @Suite("TestCaseExecutionWorker")

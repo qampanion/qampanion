@@ -154,16 +154,18 @@ actor StepDetailsPresenter: StepDetailsPresenting {
         case let .description(text):
             action.description = text
         case let .action(actionData), let .actionEditingEnded(actionData):
-            do throws(ElementSelectorError) {
+            do {
                 action.type = try ActionType(actionData)
-            } catch .missingCriteria {
-                // The cell shows a hint while all fields of a tapElement action are empty.
+            } catch ElementSelectorError.missingCriteria {
+                // The cell shows a hint while all fields of an element action are empty.
                 return
-            } catch {
+            } catch let error as ElementSelectorError {
                 // While the user types, an unsafe regex is not an error. Report it when the field loses focus.
                 guard case .actionEditingEnded = type else { return }
 
                 throw StepDetailsError.invalidElementSelector(error)
+            } catch let error as ActionDurationError {
+                throw StepDetailsError.invalidActionDuration(error)
             }
             analyticsService.track(
                 eventName: .actionUpdated,

@@ -10,6 +10,7 @@ import SwiftUI
 
 protocol TestCaseSettingsPresenting: Actor, Sendable {
     func loadTestCaseDetails() async throws(TestCaseSettingsError) -> TestCaseViewModel
+    func validateParameters(_ parameters: TestCaseParametersViewModel) throws(TestCaseSettingsError)
     func saveTestCase(viewModel: TestCaseViewModel) async throws
     func applyDefaultValuesToAllSteps(defaultValues: TestCaseDefaultValuesViewModel) async throws
     func addExcludedZone(to currentZones: [ExcludedZoneViewModel]) async throws -> [ExcludedZoneViewModel]
@@ -49,7 +50,7 @@ actor TestCaseSettingsPresenter: TestCaseSettingsPresenting {
                 name: testCase.name,
                 description: testCase.description ?? "",
                 parameters: TestCaseParametersViewModel(
-                    snapshotsCompareTimeInterval: Int(testCase.parameters.snapshotsCompareTimeInterval)
+                    snapshotsCompareTimeInterval: testCase.parameters.snapshotsCompareTimeInterval
                 ),
                 defaultValues: getTestCaseDefaultValuesViewModel(from: testCase),
             )
@@ -60,14 +61,22 @@ actor TestCaseSettingsPresenter: TestCaseSettingsPresenting {
         }
     }
 
+    func validateParameters(_ parameters: TestCaseParametersViewModel) throws(TestCaseSettingsError) {
+        do throws(ActionDurationError) {
+            _ = try ActionDuration(seconds: parameters.snapshotsCompareTimeInterval)
+        } catch {
+            throw .invalidSnapshotInterval(error)
+        }
+    }
+
     func saveTestCase(viewModel: TestCaseViewModel) async throws {
+        try validateParameters(viewModel.parameters)
+
         var testCase = try await testCaseProvider.loadTestCase(by: testCaseID)
 
         testCase.name = viewModel.name
         testCase.description = viewModel.description
-        testCase.parameters.snapshotsCompareTimeInterval = TimeInterval(
-            viewModel.parameters.snapshotsCompareTimeInterval
-        )
+        testCase.parameters.snapshotsCompareTimeInterval = viewModel.parameters.snapshotsCompareTimeInterval
         testCase.defaultValues.snapshotThreshold = viewModel.defaultValues.snapshotThreshold
         testCase.defaultValues.excludedZones = viewModel.defaultValues.excludedZones.map {
             ExcludedZone(

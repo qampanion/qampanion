@@ -14,16 +14,16 @@ struct ActionGroupArguments: ParsableArguments {
     @Option(name: .long, help: "Type of the action")
     var type: ActionType.Kind
 
-    @Option(name: .customLong("x"), help: "X coordinate for tap action")
+    @Option(name: .customLong("x"), help: "X coordinate for tap and longPress actions")
     var coordinateX: Int = 0
 
-    @Option(name: .customLong("y"), help: "Y coordinate for tap action")
+    @Option(name: .customLong("y"), help: "Y coordinate for tap and longPress actions")
     var coordinateY: Int = 0
 
-    @Option(name: .long, help: "Element identifier or regex for tapElement action")
+    @Option(name: .long, help: "Element identifier or regex for element actions")
     var elementID: String = ""
 
-    @Option(name: .long, help: "Element text or regex for tapElement action")
+    @Option(name: .long, help: "Element text or regex for element actions")
     var elementText: String = ""
 
     @Option(name: .long, help: "Start X coordinate for swipe action")
@@ -41,8 +41,11 @@ struct ActionGroupArguments: ParsableArguments {
     @Option(name: .long, help: "Text to type for type action")
     var text: String = ""
 
-    @Option(name: .long, help: "Duration in seconds for wait action")
-    var seconds: Int = 0
+    @Option(
+        name: .long,
+        help: "Seconds, fractions allowed: wait 0 to 2147483, longPress and longPressElement 0 to 10",
+    )
+    var seconds: Double = 0
 
     // MARK: Functions
 

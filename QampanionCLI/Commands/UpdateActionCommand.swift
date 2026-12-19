@@ -37,16 +37,16 @@ struct UpdateActionCommand: AsyncParsableCommand {
     @Option(name: .long, help: "New type of the action")
     var type: ActionType.Kind?
 
-    @Option(name: .customLong("x"), help: "X coordinate for tap action")
+    @Option(name: .customLong("x"), help: "X coordinate for tap and longPress actions")
     var coordinateX: Int?
 
-    @Option(name: .customLong("y"), help: "Y coordinate for tap action")
+    @Option(name: .customLong("y"), help: "Y coordinate for tap and longPress actions")
     var coordinateY: Int?
 
-    @Option(name: .long, help: "Element identifier or regex for tapElement action")
+    @Option(name: .long, help: "Element identifier or regex for element actions")
     var elementID: String?
 
-    @Option(name: .long, help: "Element text or regex for tapElement action")
+    @Option(name: .long, help: "Element text or regex for element actions")
     var elementText: String?
 
     @Option(name: .long, help: "Start X coordinate for swipe action")
@@ -64,8 +64,11 @@ struct UpdateActionCommand: AsyncParsableCommand {
     @Option(name: .long, help: "Text to type for type action")
     var text: String?
 
-    @Option(name: .long, help: "Duration in seconds for wait action")
-    var seconds: Int?
+    @Option(
+        name: .long,
+        help: "Seconds, fractions allowed: wait 0 to 2147483, longPress and longPressElement 0 to 10",
+    )
+    var seconds: Double?
 
     @OptionGroup
     var jsonArguments: JSONOutputGroupArguments
@@ -148,14 +151,38 @@ private extension UpdateActionCommand {
                     text: elementText ?? selector.text,
                 )
             )
+        case .longPress(let point, let duration):
+            action.type = .longPress(
+                Point(x: coordinateX ?? point.x, y: coordinateY ?? point.y),
+                try ActionDuration(
+                    seconds: seconds ?? duration.seconds,
+                    maximum: ActionDuration.maximumLongPressSeconds,
+                ),
+            )
+        case .longPressElement(let selector, let duration):
+            action.type = .longPressElement(
+                try ElementSelector(id: elementID ?? selector.id, text: elementText ?? selector.text),
+                try ActionDuration(
+                    seconds: seconds ?? duration.seconds,
+                    maximum: ActionDuration.maximumLongPressSeconds,
+                ),
+            )
         case .swipe(let from, let toPoint):
             let newFrom = Point(x: fromX ?? from.x, y: fromY ?? from.y)
             let newTo = Point(x: toX ?? toPoint.x, y: toY ?? toPoint.y)
             action.type = .swipe(newFrom, newTo)
         case .type(let textValue):
             action.type = .type(text ?? textValue)
-        case .wait(let secondsValue):
-            action.type = .wait(seconds ?? secondsValue)
+        case .wait(let duration):
+            action.type = .wait(try ActionDuration(seconds: seconds ?? duration.seconds))
+        case .assertVisible(let selector):
+            action.type = .assertVisible(
+                try ElementSelector(id: elementID ?? selector.id, text: elementText ?? selector.text)
+            )
+        case .assertNotVisible(let selector):
+            action.type = .assertNotVisible(
+                try ElementSelector(id: elementID ?? selector.id, text: elementText ?? selector.text)
+            )
         }
     }
 }

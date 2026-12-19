@@ -19,19 +19,33 @@ extension ActionType {
         toX: Int,
         toY: Int,
         text: String,
-        seconds: Int,
+        seconds: Double,
     ) throws {
         switch kind {
         case .tap:
             self = .tap(Point(x: coordinateX, y: coordinateY))
         case .tapElement:
             self = .tapElement(try ElementSelector(id: elementID, text: elementText))
+        case .longPress:
+            self = .longPress(
+                Point(x: coordinateX, y: coordinateY),
+                try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
+            )
+        case .longPressElement:
+            self = .longPressElement(
+                try ElementSelector(id: elementID, text: elementText),
+                try ActionDuration(seconds: seconds, maximum: ActionDuration.maximumLongPressSeconds),
+            )
         case .swipe:
             self = .swipe(Point(x: fromX, y: fromY), Point(x: toX, y: toY))
         case .type:
             self = .type(text)
         case .wait:
-            self = .wait(seconds)
+            self = .wait(try ActionDuration(seconds: seconds))
+        case .assertVisible:
+            self = .assertVisible(try ElementSelector(id: elementID, text: elementText))
+        case .assertNotVisible:
+            self = .assertNotVisible(try ElementSelector(id: elementID, text: elementText))
         }
     }
 }

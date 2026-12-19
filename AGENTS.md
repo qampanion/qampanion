@@ -108,11 +108,13 @@ Run `swiftformat .` to fix formatting. SwiftFormat and SwiftLint have fixed vers
 - Avoid `static`. Use it only when the architecture needs it: a protocol requirement, a style or factory shortcut such as `.primary`, or a shared constant. A private constant is an instance property.
 - Do not add global functions. Put a new function on the type that it works with.
 - Put private methods in a `private extension` at the end of the file, under `// MARK: - Private Methods`. Write the methods without `private`. Do not put `private func` in the main type or in a public extension. Reuse the existing private extension of the file.
+- Keep action kinds in this order everywhere (enum cases, `switch`, lists, docs): `tap`, `tapElement`, `longPress`, `longPressElement`, `swipe`, `type`, `wait`, `assertVisible`, `assertNotVisible`. Put a new kind next to the similar ones.
 - New code must not use force unwrap, `try!` or implicitly unwrapped optionals.
 - New code must not call `print`. The CLI writes through `QampanionCLI/Models/Console.swift`.
 - Only Core declares a public API.
 - Use `Mutex`, `actor` or `Sendable` for new shared state. Do not add `NSLock` or `@unchecked Sendable`.
 - Order of members in a SwiftUI view: `SwiftUI Properties` (`@State`), `Properties`, `Computed Properties`, `Content Properties` (`body`). Keep the order that SwiftFormat writes. Do not add your own `// MARK:` groups.
+- A method of a SwiftUI view that returns a part of the view (`some View`) ends with `View`, for example `tapPointRowView()`. Do not name it `...Row`, `...Content` or `...Section`.
 
 **Comments**
 

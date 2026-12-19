@@ -12,7 +12,11 @@ protocol SnapshotVisualEditorPresenting: Sendable {
     func loadSnapshot() async throws(SnapshotVisualEditorError) -> Image?
 
     func getConvertedLocalActionPosition(from actionPosition: CGPoint, in screenSize: CGSize) -> CGPoint
-    func getConvertedTargetActionData(from actionPosition: CGPoint, in screenSize: CGSize) -> ActionData
+    func getConvertedTargetActionData(
+        from actionPosition: CGPoint,
+        replacing data: ActionData,
+        in screenSize: CGSize,
+    ) -> ActionData
     func getConvertedTargetSwipeActionData(from startPosition: CGPoint, endPosition: CGPoint, in screenSize: CGSize)
         -> ActionData
 
@@ -105,12 +109,20 @@ struct SnapshotVisualEditorPresenter: SnapshotVisualEditorPresenting {
         )
     }
 
-    func getConvertedTargetActionData(from actionPosition: CGPoint, in screenSize: CGSize) -> ActionData {
+    func getConvertedTargetActionData(
+        from actionPosition: CGPoint,
+        replacing data: ActionData,
+        in screenSize: CGSize,
+    ) -> ActionData {
         let originalPoint = convertToOriginalCoordinates(
             snapshotSize: snapshotSize,
             displaySize: screenSize,
             point: actionPosition,
         )
+
+        if case let .longPress(_, seconds) = data {
+            return .longPress(originalPoint, seconds: seconds)
+        }
 
         return .tap(originalPoint)
     }

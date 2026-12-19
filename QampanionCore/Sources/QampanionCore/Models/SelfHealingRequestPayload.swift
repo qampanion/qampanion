@@ -21,7 +21,7 @@ enum SelfHealingRequestPayload {
             let toX: Int?
             let toY: Int?
             let text: String?
-            let seconds: Int?
+            let seconds: Double?
             let elementID: String?
             let elementText: String?
             let description: String
@@ -52,6 +52,26 @@ enum SelfHealingRequestPayload {
                     seconds = nil
                     elementID = selector.id
                     elementText = selector.text
+                case let .longPress(point, duration):
+                    type = "longPress"
+                    x = point.x
+                    y = point.y
+                    toX = nil
+                    toY = nil
+                    text = nil
+                    seconds = duration.seconds
+                    elementID = nil
+                    elementText = nil
+                case let .longPressElement(selector, duration):
+                    type = "longPressElement"
+                    x = nil
+                    y = nil
+                    toX = nil
+                    toY = nil
+                    text = nil
+                    seconds = duration.seconds
+                    elementID = selector.id
+                    elementText = selector.text
                 case let .swipe(from, to):
                     type = "swipe"
                     x = from.x
@@ -72,16 +92,36 @@ enum SelfHealingRequestPayload {
                     seconds = nil
                     elementID = nil
                     elementText = nil
-                case let .wait(value):
+                case let .wait(duration):
                     type = "wait"
                     x = nil
                     y = nil
                     toX = nil
                     toY = nil
                     text = nil
-                    seconds = value
+                    seconds = duration.seconds
                     elementID = nil
                     elementText = nil
+                case let .assertVisible(selector):
+                    type = "assertVisible"
+                    x = nil
+                    y = nil
+                    toX = nil
+                    toY = nil
+                    text = nil
+                    seconds = nil
+                    elementID = selector.id
+                    elementText = selector.text
+                case let .assertNotVisible(selector):
+                    type = "assertNotVisible"
+                    x = nil
+                    y = nil
+                    toX = nil
+                    toY = nil
+                    text = nil
+                    seconds = nil
+                    elementID = selector.id
+                    elementText = selector.text
                 }
             }
         }
@@ -246,6 +286,7 @@ enum SelfHealingRequestPayload {
         let type: String
         let name: String
         let description: String
+        let identifier: String
         let x: Int
         let y: Int
         let width: Int
@@ -257,6 +298,7 @@ enum SelfHealingRequestPayload {
             type = element.type
             name = element.name
             description = element.elementDescription
+            identifier = element.identifier
             x = Int(element.x)
             y = Int(element.y)
             width = Int(element.width)

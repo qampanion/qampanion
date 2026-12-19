@@ -13,6 +13,7 @@ enum TestFixtures {
     static func device(
         operatingSystem: OperatingSystem = .ios,
         status: DeviceStatus = .booted,
+        kind: DeviceKind = .virtual,
         scaleFactor: Int = 1,
     ) -> Device {
         Device(
@@ -20,7 +21,7 @@ enum TestFixtures {
             name: "iPhone 16",
             operatingSystem: operatingSystem,
             status: status,
-            kind: .virtual,
+            kind: kind,
             parameters: Device.Parameters(scaleFactor: scaleFactor),
         )
     }

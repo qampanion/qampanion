@@ -45,11 +45,13 @@ struct ActionCellView: View {
     @State
     private var typeFieldValue: String = ""
     @State
-    private var waitFieldValue: String = ""
+    private var waitSeconds: Double = 0
     @State
     private var elementIDFieldValue: String = ""
     @State
     private var elementTextFieldValue: String = ""
+    @State
+    private var holdSeconds: Double = 0
     @FocusState
     private var focusedSelectorField: SelectorField?
 
@@ -73,11 +75,32 @@ struct ActionCellView: View {
     // MARK: Computed Properties
 
     private var isVisualConfigurationAvailable: Bool {
-        type == .tap || type == .swipe
+        type == .tap || type == .longPress || type == .swipe
     }
 
-    private var tapElementData: ActionData {
-        .tapElement(id: elementIDFieldValue, text: elementTextFieldValue)
+    private var isElementType: Bool {
+        [.tapElement, .longPressElement, .assertVisible, .assertNotVisible].contains(type)
+    }
+
+    private var pointData: ActionData {
+        let point = CGPoint(x: tapFieldValueX, y: tapFieldValueY)
+        return type == .longPress ? .longPress(point, seconds: holdSeconds) : .tap(point)
+    }
+
+    private var elementData: ActionData {
+        let tapElementData = ActionData.tapElement(id: elementIDFieldValue, text: elementTextFieldValue)
+        return switch type {
+        case .tap, .tapElement, .longPress:
+            tapElementData
+        case .longPressElement:
+            .longPressElement(id: elementIDFieldValue, text: elementTextFieldValue, seconds: holdSeconds)
+        case .swipe, .type, .wait:
+            tapElementData
+        case .assertVisible:
+            .assertVisible(id: elementIDFieldValue, text: elementTextFieldValue)
+        case .assertNotVisible:
+            .assertNotVisible(id: elementIDFieldValue, text: elementTextFieldValue)
+        }
     }
 
     // MARK: Content Properties
@@ -138,59 +161,21 @@ struct ActionCellView: View {
         .onAppear {
             isExpanded = storedExpandStates[viewModel.id] ?? false
 
-            switch viewModel.data {
-            case let .tap(point):
-                type = .tap
-                tapFieldValueX = Int(point.x)
-                tapFieldValueY = Int(point.y)
-            case let .tapElement(id, text):
-                type = .tapElement
-                elementIDFieldValue = id
-                elementTextFieldValue = text
-            case let .swipe(startPoint, endPoint):
-                type = .swipe
-                swipeStartX = Int(startPoint.x)
-                swipeStartY = Int(startPoint.y)
-                swipeEndX = Int(endPoint.x)
-                swipeEndY = Int(endPoint.y)
-            case let .type(text):
-                type = .type
-                typeFieldValue = text
-            case let .wait(seconds):
-                type = .wait
-                waitFieldValue = String(seconds)
-            }
+            apply(viewModel.data)
         }
         .onChange(of: viewModel.data) { _, newValue in
-            switch newValue {
-            case let .tap(point):
-                type = .tap
-                tapFieldValueX = Int(point.x)
-                tapFieldValueY = Int(point.y)
-            case let .tapElement(id, text):
-                type = .tapElement
-                elementIDFieldValue = id
-                elementTextFieldValue = text
-            case let .swipe(startPoint, endPoint):
-                type = .swipe
-                swipeStartX = Int(startPoint.x)
-                swipeStartY = Int(startPoint.y)
-                swipeEndX = Int(endPoint.x)
-                swipeEndY = Int(endPoint.y)
-            case let .type(text):
-                type = .type
-                typeFieldValue = text
-            case let .wait(seconds):
-                type = .wait
-                waitFieldValue = String(seconds)
-            }
+            apply(newValue)
         }
         .onChangeAsync(of: type) { _, newValue in
             switch newValue {
             case .tap:
                 viewModel.data = .tap(CGPoint(x: tapFieldValueX, y: tapFieldValueY))
             case .tapElement:
-                viewModel.data = tapElementData
+                viewModel.data = elementData
+            case .longPress:
+                viewModel.data = pointData
+            case .longPressElement:
+                viewModel.data = elementData
             case .swipe:
                 viewModel.data = .swipe(
                     CGPoint(x: swipeStartX, y: swipeStartY),
@@ -199,8 +184,9 @@ struct ActionCellView: View {
             case .type:
                 viewModel.data = .type(typeFieldValue)
             case .wait:
-                let seconds = Int(waitFieldValue) ?? 0
-                viewModel.data = .wait(seconds)
+                viewModel.data = .wait(waitSeconds)
+            case .assertVisible, .assertNotVisible:
+                viewModel.data = elementData
             }
             await onChange(.action(viewModel.data))
         }
@@ -208,7 +194,7 @@ struct ActionCellView: View {
             await onChange(.description(newValue))
         }
         .onChangeDebounced(of: [tapFieldValueX, tapFieldValueY]) { _ in
-            viewModel.data = .tap(CGPoint(x: tapFieldValueX, y: tapFieldValueY))
+            viewModel.data = pointData
             await onChange(.action(viewModel.data))
         }
         .onChangeDebounced(of: [swipeStartX, swipeStartY, swipeEndX, swipeEndY]) { _ in
@@ -223,19 +209,28 @@ struct ActionCellView: View {
             await onChange(.action(viewModel.data))
         }
         .onChangeDebounced(of: [elementIDFieldValue, elementTextFieldValue]) { _ in
-            viewModel.data = tapElementData
+            viewModel.data = elementData
             await onChange(.action(viewModel.data))
         }
         .onChangeAsync(of: focusedSelectorField) { oldValue, _ in
-            if oldValue != nil, type == .tapElement {
-                await onChange(.actionEditingEnded(tapElementData))
+            if oldValue != nil, isElementType {
+                await onChange(.actionEditingEnded(elementData))
             }
         }
-        .onChangeAsync(of: waitFieldValue) { newValue in
-            if let seconds = Int(newValue), seconds >= 0 {
-                viewModel.data = .wait(seconds)
-                await onChange(.action(viewModel.data))
+        .onChangeAsync(of: holdSeconds) { _ in
+            switch type {
+            case .longPress:
+                viewModel.data = pointData
+            case .longPressElement:
+                viewModel.data = elementData
+            default:
+                return
             }
+            await onChange(.action(viewModel.data))
+        }
+        .onChangeAsync(of: waitSeconds) { newValue in
+            viewModel.data = .wait(newValue)
+            await onChange(.action(viewModel.data))
         }
     }
 }
@@ -243,6 +238,49 @@ struct ActionCellView: View {
 // MARK: - Views
 
 private extension ActionCellView {
+    func apply(_ data: ActionData) {
+        switch data {
+        case let .tap(point):
+            type = .tap
+            tapFieldValueX = Int(point.x)
+            tapFieldValueY = Int(point.y)
+        case let .tapElement(id, text):
+            type = .tapElement
+            elementIDFieldValue = id
+            elementTextFieldValue = text
+        case let .longPress(point, seconds):
+            type = .longPress
+            tapFieldValueX = Int(point.x)
+            tapFieldValueY = Int(point.y)
+            holdSeconds = seconds
+        case let .longPressElement(id, text, seconds):
+            type = .longPressElement
+            elementIDFieldValue = id
+            elementTextFieldValue = text
+            holdSeconds = seconds
+        case let .swipe(startPoint, endPoint):
+            type = .swipe
+            swipeStartX = Int(startPoint.x)
+            swipeStartY = Int(startPoint.y)
+            swipeEndX = Int(endPoint.x)
+            swipeEndY = Int(endPoint.y)
+        case let .type(text):
+            type = .type
+            typeFieldValue = text
+        case let .wait(seconds):
+            type = .wait
+            waitSeconds = seconds
+        case let .assertVisible(id, text):
+            type = .assertVisible
+            elementIDFieldValue = id
+            elementTextFieldValue = text
+        case let .assertNotVisible(id, text):
+            type = .assertNotVisible
+            elementIDFieldValue = id
+            elementTextFieldValue = text
+        }
+    }
+
     @ViewBuilder
     func expandedContent() -> some View {
         Grid {
@@ -268,45 +306,22 @@ private extension ActionCellView {
 
             switch type {
             case .tap:
-                GridRow {
-                    Text("Component.ActionCell.TapGroupLabel")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    HStack(spacing: 6) {
-                        TextField("Component.ActionCell.TapXFieldPlaceholder", value: $tapFieldValueX, format: .number)
-                        TextField("Component.ActionCell.TapYFieldPlaceholder", value: $tapFieldValueY, format: .number)
-                    }
-                }
+                tapPointRowView()
             case .tapElement:
-                GridRow {
-                    Text("Component.ActionCell.ElementIDFieldPlaceholder")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    TextField("Component.ActionCell.ElementIDFieldPlaceholder", text: $elementIDFieldValue)
-                        .focused($focusedSelectorField, equals: .id)
-                }
-
-                GridRow {
-                    Text("Component.ActionCell.ElementTextFieldPlaceholder")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    TextField("Component.ActionCell.ElementTextFieldPlaceholder", text: $elementTextFieldValue)
-                        .focused($focusedSelectorField, equals: .text)
-                }
-
-                if [elementIDFieldValue, elementTextFieldValue].allSatisfy(\.isEmpty) {
-                    GridRow {
-                        Text("Component.ActionCell.ElementRequiredHint")
-                            .font(.caption)
-                            .foregroundStyle(.textSecondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .gridCellColumns(2)
-                    }
-                }
+                elementRowsView()
+            case .longPress:
+                tapPointRowView()
+                holdSecondsRowView()
+            case .longPressElement:
+                elementRowsView()
+                holdSecondsRowView()
             case .swipe:
                 GridRow {
                     Text("Component.ActionCell.SwipeStartLabel")
                         .frame(maxWidth: .infinity, alignment: .leading)
                     HStack(spacing: 6) {
-                        TextField("Component.ActionCell.TapXFieldPlaceholder", value: $swipeStartX, format: .number)
-                        TextField("Component.ActionCell.TapYFieldPlaceholder", value: $swipeStartY, format: .number)
+                        TextField("Component.ActionCell.TapXFieldPlaceholder", value: $swipeStartX, format: .coordinate)
+                        TextField("Component.ActionCell.TapYFieldPlaceholder", value: $swipeStartY, format: .coordinate)
                     }
                 }
                 .foregroundStyle(.textPrimary)
@@ -316,8 +331,8 @@ private extension ActionCellView {
                     Text("Component.ActionCell.SwipeEndLabel")
                         .frame(maxWidth: .infinity, alignment: .leading)
                     HStack(spacing: 6) {
-                        TextField("Component.ActionCell.TapXFieldPlaceholder", value: $swipeEndX, format: .number)
-                        TextField("Component.ActionCell.TapYFieldPlaceholder", value: $swipeEndY, format: .number)
+                        TextField("Component.ActionCell.TapXFieldPlaceholder", value: $swipeEndX, format: .coordinate)
+                        TextField("Component.ActionCell.TapYFieldPlaceholder", value: $swipeEndY, format: .coordinate)
                     }
                 }
                 .foregroundStyle(.textPrimary)
@@ -332,14 +347,14 @@ private extension ActionCellView {
                 GridRow {
                     Text("Component.ActionCell.WaitFieldPlaceholder")
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    TextField("Component.ActionCell.WaitFieldPlaceholder", text: $waitFieldValue)
-                        .onChange(of: waitFieldValue) { _, newValue in
-                            let filtered = newValue.filter { $0.isNumber }
-                            if filtered != newValue {
-                                waitFieldValue = filtered
-                            }
-                        }
+                    TextField(
+                        "Component.ActionCell.WaitFieldPlaceholder",
+                        value: $waitSeconds,
+                        format: SecondsFormatStyle(),
+                    )
                 }
+            case .assertVisible, .assertNotVisible:
+                elementRowsView()
             }
 
             HStack {
@@ -349,6 +364,58 @@ private extension ActionCellView {
         }
         .foregroundStyle(.textPrimary)
         .textFieldStyle(.common())
+    }
+
+    @ViewBuilder
+    func tapPointRowView() -> some View {
+        GridRow {
+            Text("Component.ActionCell.TapGroupLabel")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 6) {
+                TextField("Component.ActionCell.TapXFieldPlaceholder", value: $tapFieldValueX, format: .coordinate)
+                TextField("Component.ActionCell.TapYFieldPlaceholder", value: $tapFieldValueY, format: .coordinate)
+            }
+        }
+    }
+
+    @ViewBuilder
+    func elementRowsView() -> some View {
+        GridRow {
+            Text("Component.ActionCell.ElementIDFieldPlaceholder")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            TextField("Component.ActionCell.ElementIDFieldPlaceholder", text: $elementIDFieldValue)
+                .focused($focusedSelectorField, equals: .id)
+        }
+
+        GridRow {
+            Text("Component.ActionCell.ElementTextFieldPlaceholder")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            TextField("Component.ActionCell.ElementTextFieldPlaceholder", text: $elementTextFieldValue)
+                .focused($focusedSelectorField, equals: .text)
+        }
+
+        if [elementIDFieldValue, elementTextFieldValue].allSatisfy(\.isEmpty) {
+            GridRow {
+                Text("Component.ActionCell.ElementRequiredHint")
+                    .font(.caption)
+                    .foregroundStyle(.textSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .gridCellColumns(2)
+            }
+        }
+    }
+
+    @ViewBuilder
+    func holdSecondsRowView() -> some View {
+        GridRow {
+            Text("Component.ActionCell.HoldSecondsFieldPlaceholder")
+                .frame(maxWidth: .infinity, alignment: .leading)
+            TextField(
+                "Component.ActionCell.HoldSecondsFieldPlaceholder",
+                value: $holdSeconds,
+                format: SecondsFormatStyle(),
+            )
+        }
     }
 
     @ViewBuilder

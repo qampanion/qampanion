@@ -107,12 +107,12 @@ private extension ExcludedZoneCellView {
                     TextField(
                         "Component.ExcludedZoneCell.PositionXFieldPlaceholder",
                         value: $viewModel.positionX,
-                        format: .number,
+                        format: .coordinate,
                     )
                     TextField(
                         "Component.ExcludedZoneCell.PositionYFieldPlaceholder",
                         value: $viewModel.positionY,
-                        format: .number,
+                        format: .coordinate,
                     )
                 }
             }
@@ -126,12 +126,12 @@ private extension ExcludedZoneCellView {
                     TextField(
                         "Component.ExcludedZoneCell.SizeWidhtFieldPlaceholder",
                         value: $viewModel.sizeWidth,
-                        format: .number,
+                        format: .coordinate,
                     )
                     TextField(
                         "Component.ExcludedZoneCell.SizeHeightFieldPlaceholder",
                         value: $viewModel.sizeHeight,
-                        format: .number,
+                        format: .coordinate,
                     )
                 }
             }

@@ -57,7 +57,7 @@ A full run removes the old build, installs it again, and runs every step. Read t
 
 - Test iOS and Android apps on simulators, emulators, and physical devices.
 - Organize test cases, steps, and actions in projects that support both platforms.
-- Use default, linked, network request, and script steps with tap, tap element, swipe, type, and wait actions. Tap element finds a UI element by its ID or text.
+- Use default, linked, network request, and script steps with tap, tap element, long press, long press element, swipe, type, wait, assert visible, and assert not visible actions. Element actions find a UI element by its ID or text.
 - Compare expected and actual screenshots before actions when a step has an expected screenshot.
 - Set comparison thresholds and excluded zones for one step or a whole test case.
 - Turn on self-healing with an OpenAI-compatible API to review and fix failed required steps.
