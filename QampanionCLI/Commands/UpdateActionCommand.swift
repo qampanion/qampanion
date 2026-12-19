@@ -66,7 +66,7 @@ struct UpdateActionCommand: AsyncParsableCommand {
 
     @Option(
         name: .long,
-        help: "Duration in seconds (0 or more, fractions allowed) for wait, longPress and longPressElement actions",
+        help: "Seconds, fractions allowed: wait 0 to 2147483, longPress and longPressElement 0 to 10",
     )
     var seconds: Double?
 

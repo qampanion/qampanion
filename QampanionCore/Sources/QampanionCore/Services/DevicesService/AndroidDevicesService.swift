@@ -286,7 +286,17 @@ struct AndroidDevicesService: DevicesServicing {
             return
         }
 
-        try await processService.perform(.adb, with: arguments)
+        do {
+            try await processService.perform(.adb, with: arguments)
+        } catch where Task.isCancelled {
+            throw CancellationError()
+        } catch {
+            // Retry once after a delay: adb input can transiently fail on a freshly
+            // booted emulator or after a brief reconnect; the second attempt usually succeeds.
+            logger.error("ADB action \(arguments) failed: \(error.localizedDescription). Retrying in 1 second")
+            try await Task.sleep(for: .seconds(1))
+            try await processService.perform(.adb, with: arguments)
+        }
     }
 
     func loadUIHierarchy(from device: Device) async throws -> [UIElement] {

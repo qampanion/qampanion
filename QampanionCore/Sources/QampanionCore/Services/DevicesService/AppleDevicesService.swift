@@ -270,7 +270,19 @@ struct AppleDevicesService: DevicesServicing {
             return
         }
 
-        try await processService.perform(.axe, with: arguments)
+        do {
+            try await processService.perform(.axe, with: arguments)
+        } catch where Task.isCancelled {
+            throw CancellationError()
+        } catch {
+            // Retry once after a delay: on a cold simulator the first AXe input command can fail
+            // (for example with "The simulator reported an inconsistent screen layout. Try again."
+            // or a remote automation session timeout), while the failed attempt still leaves the
+            // simulator-side daemon running, so a second attempt usually succeeds.
+            logger.error("AXe action \(arguments) failed: \(error.localizedDescription). Retrying in 1 second")
+            try await Task.sleep(for: .seconds(1))
+            try await processService.perform(.axe, with: arguments)
+        }
     }
 
     func loadUIHierarchy(from device: Device) async throws -> [UIElement] {

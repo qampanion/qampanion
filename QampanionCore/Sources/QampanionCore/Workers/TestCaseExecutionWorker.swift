@@ -212,7 +212,6 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
             try await Task.sleep(for: .seconds(2))
         }
 
-        try await warmUp(devicesService, device: device, testCase: testCase)
         try await checkCancellation(testResult, stepID: nil, actionID: nil)
 
         logger.info("Starting testCase `\(testCase.name)` on device `\(device.name)`")
@@ -1096,26 +1095,6 @@ private extension TestCaseExecutionWorker {
             appleBundlesService
         case .android:
             androidBundlesService
-        }
-    }
-
-    func warmUp(_ devicesService: DevicesServicing, device: Device, testCase: TestCase) async throws {
-        logger.info(
-            "Warming up device `\(device.name)` before testCase `\(testCase.name)`: reading the UI hierarchy"
-        )
-
-        do {
-            let elements = try await devicesService.loadUIHierarchy(from: device)
-            logger.info("Warm-up of device `\(device.name)` finished: read \(elements.count) UI elements")
-        } catch is CancellationError {
-            throw CancellationError()
-        } catch {
-            logger.error(
-                """
-                Warm-up of device `\(device.name)` failed: \(error.localizedDescription). \
-                The testCase continues without a retry
-                """
-            )
         }
     }
 

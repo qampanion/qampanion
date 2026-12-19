@@ -30,7 +30,6 @@ How to write entries:
 - Changes the Wait action to accept at most 2147483 seconds (about 24.8 days).
 - Changes the Long press and Long press element actions to accept at most 10 seconds.
 - Changes the CLI to print each line at once when the output goes to a file or a pipe.
-- Changes the test run to read the UI hierarchy before the first step, and no longer repeats a failed action.
 
 ### Fixed
 - Fixes the snapshot interval of a test case: a value like 0.5 seconds is no longer cut to 0.
