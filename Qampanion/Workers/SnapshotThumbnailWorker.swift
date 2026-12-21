@@ -19,7 +19,9 @@ protocol SnapshotThumbnailWorking: Sendable {
 final class SnapshotThumbnailWorker: SnapshotThumbnailWorking, @unchecked Sendable {
     // MARK: Properties
 
-    private let maxPixelSize: Int = 480
+    private let portraitMaxPixelSize: Int = 480
+    /// Wide Flow Map cards are up to 480 pt wide, 960 px on Retina.
+    private let landscapeMaxPixelSize: Int = 960
     private let stepProvider: StepProviding
     private let cache: NSCache<NSString, CGImage> = NSCache<NSString, CGImage>()
 
@@ -50,7 +52,7 @@ final class SnapshotThumbnailWorker: SnapshotThumbnailWorking, @unchecked Sendab
             let data = try? await stepProvider.loadSnapshotData(
                 metadata, stepID: node.stepID, testCaseID: node.testCaseID,
             ),
-            let image = CGImage.thumbnail(from: data, maxPixelSize: maxPixelSize)
+            let image = CGImage.thumbnail(from: data, maxPixelSize: maxPixelSize(for: metadata.size))
         else {
             return nil
         }
@@ -65,7 +67,8 @@ final class SnapshotThumbnailWorker: SnapshotThumbnailWorking, @unchecked Sendab
             return cachedImage
         }
 
-        let thumbnail = CGImage.thumbnail(from: image, maxPixelSize: maxPixelSize)
+        let size = CGSize(width: image.width, height: image.height)
+        let thumbnail = CGImage.thumbnail(from: image, maxPixelSize: maxPixelSize(for: size))
         cache.setObject(thumbnail, forKey: key, cost: thumbnail.bytesPerRow * thumbnail.height)
         return thumbnail
     }
@@ -74,6 +77,10 @@ final class SnapshotThumbnailWorker: SnapshotThumbnailWorking, @unchecked Sendab
 // MARK: - Private Methods
 
 private extension SnapshotThumbnailWorker {
+    func maxPixelSize(for size: CGSize) -> Int {
+        size.width > size.height ? landscapeMaxPixelSize : portraitMaxPixelSize
+    }
+
     func cacheKey(for node: FlowNode) -> NSString? {
         guard let metadata = node.snapshot else { return nil }
         return "\(node.testCaseID)/\(node.stepID)/\(metadata.createdDate.timeIntervalSince1970)" as NSString

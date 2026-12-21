@@ -15,6 +15,8 @@ struct SnapshotVisualEditorView: View {
     @State
     private var snapshotImage: Image?
     @State
+    private var sheetWidth: CGFloat = 280
+    @State
     private var screenSize: CGSize = .zero
 
     @State
@@ -48,8 +50,8 @@ struct SnapshotVisualEditorView: View {
 
             buttonControlsView()
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
+        .frame(width: sheetWidth)
         .task {
             await requestToLoadSnapshot()
         }
@@ -88,8 +90,7 @@ private extension SnapshotVisualEditorView {
     func snapshotView(_ snapshotImage: Image) -> some View {
         snapshotImage
             .resizable()
-            .scaledToFit()
-            .aspectRatio(contentMode: .fill)
+            .aspectRatio(contentMode: .fit)
             .frame(maxWidth: .infinity)
             .background(Color.black)
             .clipShape(RoundedRectangle(cornerRadius: 12))
@@ -242,7 +243,9 @@ private extension SnapshotVisualEditorView {
 private extension SnapshotVisualEditorView {
     func requestToLoadSnapshot() async {
         do {
-            snapshotImage = try await presenter.loadSnapshot()
+            let content = try await presenter.loadSnapshot()
+            snapshotImage = content?.image
+            sheetWidth = content?.sheetWidth ?? sheetWidth
             state = .default(())
         } catch {
             state = .empty(error.emptyViewModel)

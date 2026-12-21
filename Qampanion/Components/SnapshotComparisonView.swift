@@ -52,8 +52,8 @@ private extension SnapshotComparisonView {
             Image(decorative: image, scale: 1.0)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 154)
-                .clipShape(RoundedRectangle(cornerRadius: 20))
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+                .frame(maxWidth: 200)
         }
     }
 }
