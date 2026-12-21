@@ -14,6 +14,8 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.81] - 2026-12-22
+
 ### Added
 - Adds testing of macOS apps on This Mac: snapshots, taps, scrolls, typing and element actions.
 - Adds the `macos` platform to `install-dependencies` to request the macOS permissions. `check-dependencies` reports them.
