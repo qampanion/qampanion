@@ -30,6 +30,17 @@ The repository root is the folder that holds `Qampanion.xcworkspace`. All paths 
 - Do not commit, push or open a pull request unless the user asks.
 - If you use AI to write a pull request, say so in the description. Keep the change small and focused. The maintainers can reject any pull request.
 
+## Answers to the user
+
+These are recommendations. Change the format when another one is clearer.
+
+- Start with the result. Then give the details.
+- Use a list when there is more than one topic.
+- For each item, say what changed, where and why it matters. Keep each part short.
+- If the user must decide, give the options and say what you recommend.
+- Use simple words. Explain a term with a short example.
+- Answer a simple question in plain text.
+
 ## Repository structure
 
 | Folder | What it holds | Put new code here |
@@ -80,6 +91,10 @@ swiftlint lint --quiet --strict
 ```
 
 Run `swiftformat .` to fix formatting. SwiftFormat and SwiftLint have fixed versions: SwiftFormat 0.64.8 and SwiftLint 0.65.1. SwiftLint checks only what SwiftFormat cannot fix. Read `.swiftformat` and `.swiftlint.yml` for the rules.
+
+A build does not prove behavior. Say what you did not check on a device.
+An incremental build hides warnings. Use a clean build to check them.
+Agents that build at the same time use different `-derivedDataPath` values.
 
 ## Code rules
 
@@ -133,6 +148,47 @@ Run `swiftformat .` to fix formatting. SwiftFormat and SwiftLint have fixed vers
 - **CLI.** A command parses its arguments and calls Core. A command has no business logic.
 - **MCP.** A tool checks its arguments, builds the CLI arguments and runs the CLI. A tool does not use Core managers.
 - Names of CLI commands and options, MCP tool names and schemas, and the JSON output are a public contract. Do not change them without the owners' agreement.
+
+## Platforms
+
+- Do not add a method to a common protocol for one platform. Empty implementations are not allowed.
+- Platform logic lives in the service of that platform. Common managers and workers call only common methods.
+- If the common methods are not enough, ask before you change them.
+- Behavior that only the app needs stays in the app, not in Core.
+
+## Design choices
+
+- A protocol with one implementation lives in the same file or folder as the implementation.
+- Put helper types of a service in a `Support/` folder inside the service folder.
+- Prefer a new option of an existing CLI command over a new command or MCP tool.
+- Group the errors of one platform into a few cases with a localized detail. Do not add a separate error type
+  or static error factories for them.
+
+## Safety
+
+- Do not log typed text, secrets or process arguments that hold them.
+- Escape user text before a shell reads it.
+
+## Test execution
+
+- A failed action is a failed result, not a thrown error. Save it and continue the test plan.
+- A negative check must not pass on incomplete data.
+
+## macOS
+
+- Activate the target app before you read its window. Wait until the window frame stops changing.
+- Do not run live actions on the Mac without the consent of the user. They take the mouse and the focus.
+- macOS grants permissions to the process that starts the CLI, not to Qampanion.
+
+## UI
+
+- Prefer a simple SwiftUI layout. Do not compute sizes from the window size.
+
+## Review
+
+- Fix small local problems at once.
+- Report changes of public contracts, layers or behavior. Give two options and a recommendation.
+- Report format: what, where, why. One short line for each item.
 
 ## How to add
 
