@@ -15,6 +15,8 @@ struct DevicePreviewView: View {
     @State
     private var previewImage: Image?
     @State
+    private var previewError: DevicePreviewError?
+    @State
     private var screenSize: CGSize = .zero
     @State
     private var isPerformingAction: Bool = false
@@ -55,6 +57,8 @@ private extension DevicePreviewView {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.background)
         .task(id: deviceID) {
+            previewImage = nil
+            previewError = nil
             isTestRunning = await presenter.isTestRunning()
             state = await presenter.fetchInitialState(deviceID: deviceID)
             await runPreviewLoop()
@@ -135,7 +139,11 @@ private extension DevicePreviewView {
             .padding()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         case .ready:
-            if let previewImage {
+            if let previewError {
+                EmptyStateView(previewError.emptyViewModel)
+                    .padding()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else if let previewImage {
                 previewImageView(previewImage)
             } else {
                 ProgressView("Scene.DevicePreview.LoadingPreview")
@@ -196,6 +204,7 @@ private extension DevicePreviewView {
 
             guard case .default(let viewModel) = state, viewModel.state == .ready else {
                 previewImage = nil
+                previewError = nil
                 try? await Task.sleep(for: idleInterval)
                 continue
             }
@@ -206,6 +215,8 @@ private extension DevicePreviewView {
                         break
                     }
 
+                    previewError = nil
+
                     if !isPerformingAction {
                         previewImage = image
                     }
@@ -213,6 +224,12 @@ private extension DevicePreviewView {
 
                 try? await Task.sleep(for: idleInterval)
             } catch {
+                guard !Task.isCancelled else {
+                    return
+                }
+
+                previewImage = nil
+                previewError = error as? DevicePreviewError ?? .captureFailed(error)
                 state = await presenter.fetchInitialState(deviceID: deviceID)
                 try? await Task.sleep(for: idleInterval)
             }
