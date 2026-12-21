@@ -268,6 +268,31 @@ struct DevicesServiceLongPressTests {
         // then
         #expect(harness.actionCalls.isEmpty)
     }
+
+    @Test(
+        "Should quote the typed text for the device shell",
+        .timeLimit(.minutes(1)),
+        arguments: [
+            ("text", "'text'"),
+            ("two words", "'two%swords'"),
+            ("a&b;c|d $HOME `id` \"q\" \\", "'a&b;c|d%s$HOME%s`id`%s\"q\"%s\\'"),
+            ("it's", "'it'\\''s'"),
+        ],
+    )
+    func androidTypeQuotesText(text: String, expectedArgument: String) async throws {
+        // given
+        let harness = Harness()
+
+        // when
+        try await harness.makeAndroid().perform(
+            Self.action(.type(text)),
+            device: Self.androidDevice,
+            environments: [],
+        )
+
+        // then
+        #expect(harness.actionCalls == [["-s", "device-id", "shell", "input", "text", expectedArgument]])
+    }
 }
 
 // MARK: - Helpers
