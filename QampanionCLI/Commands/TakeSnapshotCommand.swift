@@ -59,9 +59,7 @@ struct TakeSnapshotCommand: AsyncParsableCommand {
             at: url,
         )
         testCase.steps[stepIndex] = .default(step)
-        project.testCases[testCaseID.uuidString] = testCase
-
-        try await projectManager.update(project, at: url)
+        try await project.save(testCase: testCase, using: projectManager, at: url)
 
         console.info("Snapshot saved into step '\(stepID)'.")
     }

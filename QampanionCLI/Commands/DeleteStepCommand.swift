@@ -42,9 +42,7 @@ struct DeleteStepCommand: AsyncParsableCommand {
         let stepIndex = try testCase.stepIndex(of: stepID)
 
         let removedStep = testCase.steps.remove(at: stepIndex)
-        project.testCases[testCaseID.uuidString] = testCase
-
-        try await projectManager.update(project, at: url)
+        try await project.save(testCase: testCase, using: projectManager, at: url)
 
         if case let .default(step) = removedStep, step.snapshot != nil {
             do {
