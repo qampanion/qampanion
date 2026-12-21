@@ -5,6 +5,7 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
+import Combine
 import SwiftUI
 
 struct ConsoleView: View {
@@ -175,25 +176,21 @@ private extension ConsoleView {
         }
     }
 
-    @ViewBuilder
+    /// Uses a lazy stack, because a `List` on macOS estimates the row height and stops short of the last log.
     func consoleListView(_ logs: [ConsoleLogCellView.ViewModel]) -> some View {
-        ScrollViewReader { proxy in
-            List(logs, id: \.id) { item in
-                ConsoleLogCellView(viewModel: item)
-                    .equatable()
-                    .id(item.id)
-            }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .background(Color.background)
-            .onChange(of: logs) { _, _ in
-                if let lastLog = logs.last {
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        proxy.scrollTo(lastLog.id, anchor: .bottom)
-                    }
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(logs) { item in
+                    ConsoleLogCellView(viewModel: item)
+                        .equatable()
+
+                    Divider()
                 }
             }
         }
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .defaultScrollAnchor(.bottom, for: .sizeChanges)
+        .background(Color.background)
     }
 
     @ViewBuilder
