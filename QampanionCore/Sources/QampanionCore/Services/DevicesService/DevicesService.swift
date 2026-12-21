@@ -42,6 +42,12 @@ enum DevicesServiceError: ServiceError, Sendable {
     case unsupportedOnPhysicalDevice
     case elementNotFound(String)
     case elementStillVisible(String)
+    /// Lists the permissions that This Mac still needs.
+    case macOSPermissionsMissing([MacOSPermission])
+    /// Reports that the app under test or its window is not ready for the action. The text tells the user what to do.
+    case macOSTargetNotReady(String)
+    /// Reports that a system call of macOS failed, for example screen capture, Accessibility or an input event.
+    case macOSSystemCallFailed(String)
 
     // MARK: Computed Properties
 
@@ -77,6 +83,10 @@ enum DevicesServiceError: ServiceError, Sendable {
             localized("Devices.Error.ElementNotFound_\(description)")
         case let .elementStillVisible(description):
             localized("Devices.Error.ElementStillVisible_\(description)")
+        case let .macOSPermissionsMissing(permissions):
+            localized("Devices.Error.MacOSPermissionsMissing_\(permissions.map(\.title).joined(separator: ", "))")
+        case let .macOSTargetNotReady(details), let .macOSSystemCallFailed(details):
+            details
         }
     }
 

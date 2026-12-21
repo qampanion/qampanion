@@ -11,4 +11,6 @@ import Foundation
 public enum SystemUtilityPlatform: String, Codable, CaseIterable, Sendable {
     case apple
     case android
+    /// Has no tools. Needs macOS privacy permissions for This Mac.
+    case macos
 }

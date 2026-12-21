@@ -70,14 +70,6 @@ final actor QampanionTestCasesManager: QampanionTestCasesManaging {
 
     private let dataStore: QampanionDataStoring
 
-    private let appleDevicesService: DevicesServicing
-    private let androidDevicesService: DevicesServicing
-
-    private let appleBundlesService: BundlesServicing
-    private let androidBundlesService: BundlesServicing
-
-    private let snapshotsService: SnapshotsServicing
-
     private let testResultsStorageService: TestResultsStorageServicing
 
     private let executionWorker: TestCaseExecutionWorking
@@ -88,20 +80,10 @@ final actor QampanionTestCasesManager: QampanionTestCasesManaging {
 
     init(
         dataStore: QampanionDataStoring,
-        appleDevicesService: DevicesServicing,
-        androidDevicesService: DevicesServicing,
-        appleBundlesService: BundlesServicing,
-        androidBundlesService: BundlesServicing,
-        snapshotsService: SnapshotsServicing,
         testResultsStorageService: TestResultsStorageServicing,
         executionWorker: TestCaseExecutionWorking,
     ) {
         self.dataStore = dataStore
-        self.appleDevicesService = appleDevicesService
-        self.androidDevicesService = androidDevicesService
-        self.appleBundlesService = appleBundlesService
-        self.androidBundlesService = androidBundlesService
-        self.snapshotsService = snapshotsService
         self.testResultsStorageService = testResultsStorageService
         self.executionWorker = executionWorker
     }
@@ -306,7 +288,3 @@ final actor QampanionTestCasesManager: QampanionTestCasesManaging {
         }
     }
 }
-
-// MARK: - Private Methods
-
-private extension QampanionTestCasesManager {}

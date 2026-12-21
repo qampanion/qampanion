@@ -73,109 +73,22 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
     }
 
     public func makeTestCasesManager() -> QampanionTestCasesManaging {
-        let dataStore = makeDataStore()
-        let processService = SubprocessService()
-        let appleDevicesService = AppleDevicesService(
-            processService: processService,
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(),
-        )
-        let androidDevicesService = AndroidDevicesService(
-            processService: processService,
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(),
-        )
-        let appleBundlesService = AppleBundlesService(
-            processService: processService,
-            fileStorageService: FileStorageService(),
-            propertyListDecoder: PropertyListDecoder(),
-        )
-        let androidBundlesService = AndroidBundlesService(
-            processService: processService,
-            fileStorageService: FileStorageService(),
-        )
-        let snapshotsService = SnapshotsService()
-        let bashScriptService = BashScriptService(processService: processService)
-
-        let testResultsStorageService = TestResultsStorageService(
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(decoder: .qampanion, encoder: .qampanion),
-        )
-
-        let executionWorker = TestCaseExecutionWorker(
-            dataStore: dataStore,
-            appleDevicesService: appleDevicesService,
-            androidDevicesService: androidDevicesService,
-            appleBundlesService: appleBundlesService,
-            androidBundlesService: androidBundlesService,
-            snapshotsService: snapshotsService,
-            snapshotsStorageService: SnapshotsStorageService.default,
-            testResultsStorageService: testResultsStorageService,
-            bashScriptService: bashScriptService,
-            selfHealingService: SelfHealingService(aiService: AIService(directoryProvider: DirectoryProvider())),
-            aiTokenProvider: makeAITokenProvider(),
-        )
+        let testResultsStorageService = makeTestResultsStorageService()
 
         return QampanionTestCasesManager(
-            dataStore: dataStore,
-            appleDevicesService: appleDevicesService,
-            androidDevicesService: androidDevicesService,
-            appleBundlesService: appleBundlesService,
-            androidBundlesService: androidBundlesService,
-            snapshotsService: snapshotsService,
+            dataStore: makeDataStore(),
             testResultsStorageService: testResultsStorageService,
-            executionWorker: executionWorker,
+            executionWorker: makeExecutionWorker(testResultsStorageService: testResultsStorageService),
         )
     }
 
     public func makeTestPlansManager() -> QampanionTestPlansManaging {
-        let dataStore = makeDataStore()
-        let processService = SubprocessService()
-        let appleDevicesService = AppleDevicesService(
-            processService: processService,
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(),
-        )
-        let androidDevicesService = AndroidDevicesService(
-            processService: processService,
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(),
-        )
-        let appleBundlesService = AppleBundlesService(
-            processService: processService,
-            fileStorageService: FileStorageService(),
-            propertyListDecoder: PropertyListDecoder(),
-        )
-        let androidBundlesService = AndroidBundlesService(
-            processService: processService,
-            fileStorageService: FileStorageService(),
-        )
-        let snapshotsService = SnapshotsService()
-        let bashScriptService = BashScriptService(processService: processService)
-
-        let testResultsStorageService = TestResultsStorageService(
-            directoryProvider: DirectoryProvider(),
-            fileStorageService: FileStorageService(decoder: .qampanion, encoder: .qampanion),
-        )
-
-        let executionWorker = TestCaseExecutionWorker(
-            dataStore: dataStore,
-            appleDevicesService: appleDevicesService,
-            androidDevicesService: androidDevicesService,
-            appleBundlesService: appleBundlesService,
-            androidBundlesService: androidBundlesService,
-            snapshotsService: snapshotsService,
-            snapshotsStorageService: SnapshotsStorageService.default,
-            testResultsStorageService: testResultsStorageService,
-            bashScriptService: bashScriptService,
-            selfHealingService: SelfHealingService(aiService: AIService(directoryProvider: DirectoryProvider())),
-            aiTokenProvider: makeAITokenProvider(),
-        )
+        let testResultsStorageService = makeTestResultsStorageService()
 
         return QampanionTestPlansManager(
-            dataStore: dataStore,
+            dataStore: makeDataStore(),
             testResultsStorageService: testResultsStorageService,
-            executionWorker: executionWorker,
+            executionWorker: makeExecutionWorker(testResultsStorageService: testResultsStorageService),
         )
     }
 
@@ -223,6 +136,8 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
                 directoryProvider: DirectoryProvider(),
                 fileStorageService: FileStorageService(),
             ),
+            macOSDevicesService: makeMacOSDevicesService(),
+            macOSPermissionsService: MacOSPermissionsService(),
         )
     }
 
@@ -234,6 +149,7 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
             androidRuntimesService: AndroidRuntimesService(
                 processService: SubprocessService()
             ),
+            macOSRuntimesService: MacOSRuntimesService(),
         )
     }
 
@@ -248,6 +164,7 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
                 processService: SubprocessService(),
                 fileStorageService: FileStorageService(),
             ),
+            macOSBundlesService: makeMacOSBundlesService(),
             fileStorageService: FileStorageService(),
             zipArchiveService: ZipArchiveService(
                 processService: SubprocessService()
@@ -307,5 +224,86 @@ public struct QampanionCoreFactory: QampanionCoreFactoring {
 
     public func makeAITokenProvider() -> AITokenProviding {
         AITokenProvider()
+    }
+}
+
+// MARK: - Private Methods
+
+private extension QampanionCoreFactory {
+    func makeTestResultsStorageService() -> TestResultsStorageService {
+        TestResultsStorageService(
+            directoryProvider: DirectoryProvider(),
+            fileStorageService: FileStorageService(decoder: .qampanion, encoder: .qampanion),
+        )
+    }
+
+    func makeExecutionWorker(testResultsStorageService: TestResultsStorageServicing) -> TestCaseExecutionWorker {
+        let processService = SubprocessService()
+        let appleDevicesService = AppleDevicesService(
+            processService: processService,
+            directoryProvider: DirectoryProvider(),
+            fileStorageService: FileStorageService(),
+        )
+        let androidDevicesService = AndroidDevicesService(
+            processService: processService,
+            directoryProvider: DirectoryProvider(),
+            fileStorageService: FileStorageService(),
+        )
+        let appleBundlesService = AppleBundlesService(
+            processService: processService,
+            fileStorageService: FileStorageService(),
+            propertyListDecoder: PropertyListDecoder(),
+        )
+        let androidBundlesService = AndroidBundlesService(
+            processService: processService,
+            fileStorageService: FileStorageService(),
+        )
+        let snapshotsService = SnapshotsService()
+        let bashScriptService = BashScriptService(processService: processService)
+
+        return TestCaseExecutionWorker(
+            dataStore: makeDataStore(),
+            appleDevicesService: appleDevicesService,
+            androidDevicesService: androidDevicesService,
+            macOSDevicesService: makeMacOSDevicesService(),
+            appleBundlesService: appleBundlesService,
+            androidBundlesService: androidBundlesService,
+            macOSBundlesService: makeMacOSBundlesService(),
+            snapshotsService: snapshotsService,
+            snapshotsStorageService: SnapshotsStorageService.default,
+            testResultsStorageService: testResultsStorageService,
+            bashScriptService: bashScriptService,
+            selfHealingService: SelfHealingService(aiService: AIService(directoryProvider: DirectoryProvider())),
+            aiTokenProvider: makeAITokenProvider(),
+        )
+    }
+
+    func makeMacOSDevicesService() -> MacOSDevicesService {
+        MacOSDevicesService(
+            permissionsService: MacOSPermissionsService(),
+            targetAppStorageService: makeMacOSTargetAppStorageService(),
+            appProcessService: MacOSAppProcessService(),
+            windowService: MacOSWindowService(),
+            screenCaptureService: MacOSScreenCaptureService(),
+            accessibilityService: MacOSAccessibilityService(),
+            inputService: MacOSInputService(),
+        )
+    }
+
+    func makeMacOSBundlesService() -> MacOSBundlesService {
+        MacOSBundlesService(
+            fileStorageService: FileStorageService(),
+            propertyListDecoder: PropertyListDecoder(),
+            appProcessService: MacOSAppProcessService(),
+            windowService: MacOSWindowService(),
+            targetAppStorageService: makeMacOSTargetAppStorageService(),
+        )
+    }
+
+    func makeMacOSTargetAppStorageService() -> MacOSTargetAppStorageService {
+        MacOSTargetAppStorageService(
+            fileStorageService: FileStorageService(),
+            directoryProvider: DirectoryProvider(),
+        )
     }
 }

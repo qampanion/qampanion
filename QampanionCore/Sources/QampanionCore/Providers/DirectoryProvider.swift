@@ -20,6 +20,8 @@ protocol DirectoryProviding: Sendable {
     var agentSkillLinkURLs: [URL] { get }
     var secretsFileURL: URL { get }
     var lastAgentResponseLogFileURL: URL { get }
+    /// `URL.applicationSupportDirectory/Qampanion/macos-target-app.json`
+    var macOSTargetAppFileURL: URL { get }
 }
 
 struct DirectoryProvider: DirectoryProviding, Sendable {
@@ -34,6 +36,7 @@ struct DirectoryProvider: DirectoryProviding, Sendable {
     let agentSkillLinkURLs: [URL]
     let secretsFileURL: URL
     let lastAgentResponseLogFileURL: URL
+    let macOSTargetAppFileURL: URL
 
     private let dateFormatter = DateFormatter(format: "yyyy.MM.dd")
 
@@ -58,5 +61,6 @@ struct DirectoryProvider: DirectoryProviding, Sendable {
         ]
         secretsFileURL = URL.applicationSupportDirectory.appending(path: "Qampanion/secrets.json")
         lastAgentResponseLogFileURL = logsDirectoryURL.appending(path: "last_agent_response.log")
+        macOSTargetAppFileURL = URL.applicationSupportDirectory.appending(path: "Qampanion/macos-target-app.json")
     }
 }

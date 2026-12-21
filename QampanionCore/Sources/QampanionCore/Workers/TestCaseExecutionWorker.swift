@@ -94,9 +94,11 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
 
     private let appleDevicesService: DevicesServicing
     private let androidDevicesService: DevicesServicing
+    private let macOSDevicesService: DevicesServicing
 
     private let appleBundlesService: BundlesServicing
     private let androidBundlesService: BundlesServicing
+    private let macOSBundlesService: BundlesServicing
 
     private let snapshotsService: SnapshotsServicing
     private let snapshotsStorageService: SnapshotsStorageServicing
@@ -113,8 +115,10 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
         dataStore: QampanionDataStoring,
         appleDevicesService: DevicesServicing,
         androidDevicesService: DevicesServicing,
+        macOSDevicesService: DevicesServicing,
         appleBundlesService: BundlesServicing,
         androidBundlesService: BundlesServicing,
+        macOSBundlesService: BundlesServicing,
         snapshotsService: SnapshotsServicing,
         snapshotsStorageService: SnapshotsStorageServicing,
         testResultsStorageService: TestResultsStorageServicing,
@@ -125,8 +129,10 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
         self.dataStore = dataStore
         self.appleDevicesService = appleDevicesService
         self.androidDevicesService = androidDevicesService
+        self.macOSDevicesService = macOSDevicesService
         self.appleBundlesService = appleBundlesService
         self.androidBundlesService = androidBundlesService
+        self.macOSBundlesService = macOSBundlesService
         self.snapshotsService = snapshotsService
         self.snapshotsStorageService = snapshotsStorageService
         self.testResultsStorageService = testResultsStorageService
@@ -510,6 +516,12 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                 try await Task.sleep(for: .seconds(0.1))
                 try await devicesService.perform(actionItem, device: device, environments: environments)
             } catch {
+                try await checkCancellation(testResult, stepID: step.id, actionID: actionItem.id)
+
+                guard !Task.isCancelled, !isCancellation(error) else {
+                    throw CancellationError()
+                }
+
                 logger.error(
                     "Action `\(actionItem.type.debugDescription)` failed for step `\(step.description)` on device `\(device.name)`: \(error.localizedDescription)"
                 )
@@ -518,12 +530,6 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                 testResult.status = .failed(reason)
                 testResult.stepsStatuses[step.id] = .failed(reason)
                 testResult.actionsStatuses[actionItem.id] = .failed(reason)
-                try await checkCancellation(testResult, stepID: step.id, actionID: actionItem.id)
-
-                guard !Task.isCancelled, !isCancellation(error) else {
-                    throw CancellationError()
-                }
-
                 testResult.lastUpdateType = .actions(actionItem, step: step)
                 await handler(testResult)
 
@@ -1094,6 +1100,8 @@ private extension TestCaseExecutionWorker {
             appleDevicesService
         case .android:
             androidDevicesService
+        case .macos:
+            macOSDevicesService
         }
     }
 
@@ -1103,6 +1111,8 @@ private extension TestCaseExecutionWorker {
             appleBundlesService
         case .android:
             androidBundlesService
+        case .macos:
+            macOSBundlesService
         }
     }
 

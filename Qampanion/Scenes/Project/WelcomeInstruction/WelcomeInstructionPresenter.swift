@@ -156,11 +156,13 @@ private extension WelcomeInstructionPresenter {
                 iosDevicesCount += 1
             case .android:
                 androidDevicesCount += 1
+            case .macos:
+                break
             }
         }
 
         let devicesStatus: WelcomeInstructionModels.SetupStatusType
-        if devices.isEmpty {
+        if iosDevicesCount == 0 && androidDevicesCount == 0 {
             devicesStatus = .error
         } else if iosDevicesCount > 0 && androidDevicesCount > 0 {
             devicesStatus = .success

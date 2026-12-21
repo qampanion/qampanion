@@ -16,6 +16,7 @@ extension OperatingSystemType {
         case .ios: .deviceApplePhone
         case .watchos: .deviceAppleWatch
         case .android: .deviceAndroidPhone
+        case .macos: .deviceMac
         }
     }
 }

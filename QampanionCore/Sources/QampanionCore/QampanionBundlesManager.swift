@@ -84,6 +84,7 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
 
     private let appleBundlesService: BundlesServicing
     private let androidBundlesService: BundlesServicing
+    private let macOSBundlesService: BundlesServicing
     private let fileStorageService: FileStorageServicing
     private let zipArchiveService: ZipArchiveServicing
     private let directoryProvider: DirectoryProviding
@@ -98,6 +99,7 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
     init(
         appleBundlesService: BundlesServicing,
         androidBundlesService: BundlesServicing,
+        macOSBundlesService: BundlesServicing,
         fileStorageService: FileStorageServicing,
         zipArchiveService: ZipArchiveServicing,
         directoryProvider: DirectoryProviding,
@@ -105,6 +107,7 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
     ) {
         self.appleBundlesService = appleBundlesService
         self.androidBundlesService = androidBundlesService
+        self.macOSBundlesService = macOSBundlesService
         self.fileStorageService = fileStorageService
         self.zipArchiveService = zipArchiveService
         self.directoryProvider = directoryProvider
@@ -129,6 +132,12 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
         logger.info("Downloading bundle from URL: \(url.absoluteString)")
 
         let bundleID = UUID()
+
+        if await isLocalMacOSApp(at: url) {
+            logger.info("Keeping the local macOS app in place: \(url.path())")
+            return (bundleID, url.deletingPathExtension().lastPathComponent, url)
+        }
+
         let cacheFileName = "\(bundleID.uuidString).\(url.pathExtension)"
         let cachedFileURL = directoryProvider.bundlesDirectoryURL.appendingPathComponent(cacheFileName)
 
@@ -199,7 +208,7 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
         let extensionOperatingSystem: OperatingSystem =
             switch pathExtension {
             case .app:
-                .ios
+                await isLocalMacOSApp(at: bundleURL) ? .macos : .ios
             case .apk:
                 .android
             case .zip:
@@ -249,6 +258,11 @@ final actor QampanionBundlesManager: QampanionBundlesManaging {
         }
 
         bundles.removeAll { $0.id == bundle.id }
+
+        guard isInBundlesDirectory(bundle.bundleURL) else {
+            logger.info("Keeping the bundle outside the bundles directory: \(bundle.bundleURL.path())")
+            return
+        }
 
         guard await fileStorageService.exists(at: bundle.bundleURL) else {
             return
@@ -314,6 +328,26 @@ private extension QampanionBundlesManager {
             appleBundlesService
         case .android:
             androidBundlesService
+        case .macos:
+            macOSBundlesService
         }
+    }
+
+    func isLocalMacOSApp(at url: URL) async -> Bool {
+        guard url.host == nil, FileExtension(url: url) == .app else {
+            return false
+        }
+
+        return await fileStorageService.exists(at: url.appending(path: "Contents/Info.plist"))
+    }
+
+    func isInBundlesDirectory(_ url: URL) -> Bool {
+        var directoryPath = directoryProvider.bundlesDirectoryURL.resolvingSymlinksInPath().path()
+        if !directoryPath.hasSuffix("/") {
+            directoryPath += "/"
+        }
+
+        let path = url.resolvingSymlinksInPath().path()
+        return path.hasPrefix(directoryPath) && path.count > directoryPath.count
     }
 }

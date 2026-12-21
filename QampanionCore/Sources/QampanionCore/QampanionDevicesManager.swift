@@ -8,7 +8,7 @@
 import Foundation
 import Logging
 
-/// Manages iOS simulators, Android emulators, and physical iOS and Android devices.
+/// Manages iOS simulators, Android emulators, physical iOS and Android devices, and This Mac.
 public protocol QampanionDevicesManaging: Actor, Sendable {
     /// Returns all available devices across every supported operating system.
     func loadDevices() async -> [Device]
@@ -50,6 +50,12 @@ public protocol QampanionDevicesManaging: Actor, Sendable {
     /// Performs a test action on the device.
     func perform(_ action: Action, on device: Device, environments: [ProjectEnvironment])
         async throws(QampanionDevicesManagerError)
+
+    /// Returns the macOS permissions that This Mac still needs. Shows no system prompt.
+    func loadMissingMacOSPermissions() -> [MacOSPermission]
+
+    /// Shows the system prompt for one macOS permission. Shows no prompt for the other permissions.
+    func requestMacOSPermission(_ permission: MacOSPermission) async
 }
 
 /// Describes errors of the devices manager.
@@ -81,14 +87,23 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
 
     private let appleDevicesService: DevicesServicing
     private let androidDevicesService: DevicesServicing
+    private let macOSDevicesService: DevicesServicing
+    private let macOSPermissionsService: MacOSPermissionsServicing
 
     private let logger: Logger = Logger(QampanionDevicesManager.self)
 
     // MARK: Lifecycle
 
-    init(appleDevicesService: DevicesServicing, androidDevicesService: DevicesServicing) {
+    init(
+        appleDevicesService: DevicesServicing,
+        androidDevicesService: DevicesServicing,
+        macOSDevicesService: DevicesServicing,
+        macOSPermissionsService: MacOSPermissionsServicing,
+    ) {
         self.appleDevicesService = appleDevicesService
         self.androidDevicesService = androidDevicesService
+        self.macOSDevicesService = macOSDevicesService
+        self.macOSPermissionsService = macOSPermissionsService
     }
 
     // MARK: Functions
@@ -98,18 +113,20 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
 
         var devices: [Device] = []
 
-        do {
-            devices += try await appleDevicesService.loadDevices()
-            logger.info("Loaded iOS devices: \(devices.count)")
-        } catch {
-            logger.error("Failed to load devices: \(error)")
-        }
+        let services = [
+            ("Apple", appleDevicesService),
+            ("Android", androidDevicesService),
+            ("macOS", macOSDevicesService),
+        ]
 
-        do {
-            devices += try await androidDevicesService.loadDevices()
-            logger.info("Loaded Android devices: \(devices.count)")
-        } catch {
-            logger.error("Failed to load devices: \(error)")
+        for (platform, service) in services {
+            do {
+                let platformDevices = try await service.loadDevices()
+                devices += platformDevices
+                logger.info("Loaded \(platform) devices: \(platformDevices.count)")
+            } catch {
+                logger.error("Failed to load \(platform) devices: \(error)")
+            }
         }
 
         return devices
@@ -119,15 +136,9 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Loading devices for OS: \(operatingSystem.rawValue)")
 
         do {
-            let devices: [Device] =
-                switch operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.loadDevices().filter {
-                        $0.operatingSystem == operatingSystem
-                    }
-                case .android:
-                    try await androidDevicesService.loadDevices()
-                }
+            let devices = try await devicesService(for: operatingSystem).loadDevices().filter {
+                $0.operatingSystem == operatingSystem
+            }
 
             logger.info("Loaded \(devices.count) devices for \(operatingSystem.rawValue)")
 
@@ -142,15 +153,7 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Loading status for device: \(device.name)")
 
         do {
-            let status: DeviceStatus =
-                switch device.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.loadStatus(for: device)
-                case .android:
-                    try await androidDevicesService.loadStatus(for: device)
-                }
-
-            return status
+            return try await devicesService(for: device.operatingSystem).loadStatus(for: device)
         } catch {
             logger.error("Failed to load status for device \(device.name): \(error.localizedDescription)")
             throw QampanionDevicesManagerError.internalError(error)
@@ -165,13 +168,8 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Creating device with name \(name) for OS \(runtime.operatingSystem.rawValue)")
 
         do {
-            let newDevice: Device =
-                switch runtime.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.create(name: name, runtime: runtime, device: device)
-                case .android:
-                    try await androidDevicesService.create(name: name, runtime: runtime, device: device)
-                }
+            let newDevice = try await devicesService(for: runtime.operatingSystem)
+                .create(name: name, runtime: runtime, device: device)
 
             logger.info("Device created successfully: \(newDevice.name)")
 
@@ -186,12 +184,7 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Deleting device: \(device.name)")
 
         do {
-            switch device.operatingSystem {
-            case .ios, .watchos:
-                try await appleDevicesService.remove(device)
-            case .android:
-                try await androidDevicesService.remove(device)
-            }
+            try await devicesService(for: device.operatingSystem).remove(device)
 
             logger.info("Device deleted successfully: \(device.name)")
         } catch {
@@ -204,12 +197,7 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Booting device: \(device.name)")
 
         do {
-            switch device.operatingSystem {
-            case .ios, .watchos:
-                try await appleDevicesService.boot(device)
-            case .android:
-                try await androidDevicesService.boot(device)
-            }
+            try await devicesService(for: device.operatingSystem).boot(device)
 
             logger.info("Device booted successfully: \(device.name)")
         } catch {
@@ -222,12 +210,7 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Shutdown device: \(device.name)")
 
         do {
-            switch device.operatingSystem {
-            case .ios, .watchos:
-                try await appleDevicesService.shutdown(device)
-            case .android:
-                try await androidDevicesService.shutdown(device)
-            }
+            try await devicesService(for: device.operatingSystem).shutdown(device)
 
             logger.info("Device shutdown successfully: \(device.name)")
         } catch {
@@ -240,26 +223,16 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Taking snapshot from device: \(device.name)")
 
         do {
-            let status: DeviceStatus =
-                switch device.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.loadStatus(for: device)
-                case .android:
-                    try await androidDevicesService.loadStatus(for: device)
-                }
+            let service = devicesService(for: device.operatingSystem)
+            let status = try await service.loadStatus(for: device)
 
-            guard status == .booted else {
+            // This Mac is not booted only while a permission is missing. The service reports the missing permissions.
+            guard status == .booted || device.operatingSystem == .macos else {
                 logger.error("Device \(device.name) is not booted")
                 throw QampanionDevicesManagerError.deviceNotBooted
             }
 
-            let snapshotData: SnapshotData =
-                switch device.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.takeSnapshot(from: device)
-                case .android:
-                    try await androidDevicesService.takeSnapshot(from: device)
-                }
+            let snapshotData = try await service.takeSnapshot(from: device)
 
             logger.info("Snapshot taken successfully from device: \(device.name)")
 
@@ -274,13 +247,7 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Taking snapshot from device: \(device.name)")
 
         do {
-            let snapshotData: SnapshotData =
-                switch device.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.takeSnapshot(from: device)
-                case .android:
-                    try await androidDevicesService.takeSnapshot(from: device)
-                }
+            let snapshotData = try await devicesService(for: device.operatingSystem).takeSnapshot(from: device)
 
             logger.info("Unsafe taken successfully from device: \(device.name)")
 
@@ -294,25 +261,15 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
     func streamSnapshots(from device: Device, framesPerSecond: Int) -> AsyncThrowingStream<SnapshotData, Error> {
         logger.info("Streaming snapshots from device: \(device.name)")
 
-        return switch device.operatingSystem {
-        case .ios, .watchos:
-            appleDevicesService.streamSnapshots(from: device, framesPerSecond: framesPerSecond)
-        case .android:
-            androidDevicesService.streamSnapshots(from: device, framesPerSecond: framesPerSecond)
-        }
+        return devicesService(for: device.operatingSystem)
+            .streamSnapshots(from: device, framesPerSecond: framesPerSecond)
     }
 
     func loadUIHierarchy(from device: Device) async throws(QampanionDevicesManagerError) -> [UIElement] {
         logger.info("Getting UI hierarchy from device: \(device.name)")
 
         do {
-            let elements: [UIElement] =
-                switch device.operatingSystem {
-                case .ios, .watchos:
-                    try await appleDevicesService.loadUIHierarchy(from: device)
-                case .android:
-                    try await androidDevicesService.loadUIHierarchy(from: device)
-                }
+            let elements = try await devicesService(for: device.operatingSystem).loadUIHierarchy(from: device)
 
             logger.info("Got \(elements.count) UI elements from device: \(device.name)")
 
@@ -328,17 +285,37 @@ final actor QampanionDevicesManager: QampanionDevicesManaging {
         logger.info("Performing action '\(action.type.description)' on device: \(device.name)")
 
         do {
-            switch device.operatingSystem {
-            case .ios, .watchos:
-                try await appleDevicesService.perform(action, device: device, environments: environments)
-            case .android:
-                try await androidDevicesService.perform(action, device: device, environments: environments)
-            }
+            try await devicesService(for: device.operatingSystem)
+                .perform(action, device: device, environments: environments)
 
             logger.info("Action performed successfully on device: \(device.name)")
         } catch {
             logger.error("Failed to perform action on \(device.name): \(error.localizedDescription)")
             throw QampanionDevicesManagerError.internalError(error)
+        }
+    }
+
+    func loadMissingMacOSPermissions() -> [MacOSPermission] {
+        macOSPermissionsService.loadMissingPermissions()
+    }
+
+    func requestMacOSPermission(_ permission: MacOSPermission) async {
+        logger.info("Requesting macOS permission: \(permission.rawValue)")
+        await macOSPermissionsService.request(permission)
+    }
+}
+
+// MARK: - Private Methods
+
+private extension QampanionDevicesManager {
+    func devicesService(for operatingSystem: OperatingSystem) -> DevicesServicing {
+        switch operatingSystem {
+        case .ios, .watchos:
+            appleDevicesService
+        case .android:
+            androidDevicesService
+        case .macos:
+            macOSDevicesService
         }
     }
 }

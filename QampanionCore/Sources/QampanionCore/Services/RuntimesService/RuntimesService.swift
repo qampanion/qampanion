@@ -18,6 +18,7 @@ enum RuntimesServiceError: ServiceError, Sendable {
     case runtimesNotFound
     case decodingFailed
     case installationFailed
+    case unsupportedOperatingSystem
 
     // MARK: Computed Properties
 
@@ -29,6 +30,8 @@ enum RuntimesServiceError: ServiceError, Sendable {
             localized("Runtimes.Error.DecodingFailed")
         case .installationFailed:
             localized("Runtimes.Error.InstallationFailed")
+        case .unsupportedOperatingSystem:
+            localized("Runtimes.Error.UnsupportedOperatingSystem")
         }
     }
 

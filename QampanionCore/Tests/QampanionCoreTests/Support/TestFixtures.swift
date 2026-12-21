@@ -26,15 +26,20 @@ enum TestFixtures {
         )
     }
 
-    static func bundle() -> AppBundle {
+    static func bundle(
+        operatingSystem: OperatingSystem = .ios,
+        supportedDeviceKinds: [DeviceKind] = [.virtual],
+        bundleIdentificator: String = "com.example.demo",
+        bundleURL: URL = URL(filePath: "/tmp/Demo.app", directoryHint: .isDirectory),
+    ) -> AppBundle {
         AppBundle(
             id: UUID(),
             name: "Demo",
-            operatingSystem: .ios,
-            supportedDeviceKinds: [.virtual],
-            bundleIdentificator: "com.example.demo",
+            operatingSystem: operatingSystem,
+            supportedDeviceKinds: supportedDeviceKinds,
+            bundleIdentificator: bundleIdentificator,
             bundleAdditionalInfo: [:],
-            bundleURL: URL(filePath: "/tmp/Demo.app", directoryHint: .isDirectory),
+            bundleURL: bundleURL,
             version: "1.0",
             createdDate: Date(timeIntervalSince1970: 1_700_000_000),
         )

@@ -337,11 +337,6 @@ private extension QampanionTestCasesManagerTests {
         let testResultsStorageService = MockTestResultsStorageServicing()
         let sut = QampanionTestCasesManager(
             dataStore: dataStore,
-            appleDevicesService: MockDevicesServicing(),
-            androidDevicesService: MockDevicesServicing(),
-            appleBundlesService: MockBundlesServicing(),
-            androidBundlesService: MockBundlesServicing(),
-            snapshotsService: MockSnapshotsServicing(),
             testResultsStorageService: testResultsStorageService,
             executionWorker: executionWorker,
         )
