@@ -47,7 +47,7 @@ struct CreateStepCommand: AsyncParsableCommand {
         let step = Step(
             description: description,
             actions: [],
-            excludedZones: [],
+            excludedZones: testCase.defaultValues.excludedZones,
             snapshot: nil,
             parameters: StepParameters(
                 snapshotCompareThreshold: threshold ?? testCase.defaultValues.snapshotThreshold
