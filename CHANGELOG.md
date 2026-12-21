@@ -17,6 +17,7 @@ How to write entries:
 ### Added
 - Adds testing of macOS apps on This Mac: snapshots, taps, scrolls, typing and element actions.
 - Adds the `macos` platform to `install-dependencies` to request the macOS permissions. `check-dependencies` reports them.
+- Adds the `macos` platform to the install script for AI agents.
 
 ### Changed
 - Changes the bundle list to keep a local macOS app in place. Removing it from the list does not delete the app.

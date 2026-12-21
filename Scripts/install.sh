@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install Qampanion for AI agents.
-# Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both
+# Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both|macos
 set -eu
 
 APPCAST_URL="https://github.com/qampanion/qampanion/releases/latest/download/appcast.xml"
@@ -31,7 +31,7 @@ cleanup() {
 trap cleanup EXIT
 
 usage() {
-    echo "Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both" >&2
+    echo "Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both|macos" >&2
 }
 
 platform=""
@@ -39,7 +39,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --platform)
             if [ $# -lt 2 ]; then
-                echo "Error: --platform needs a value (ios, android, or both)." >&2
+                echo "Error: --platform needs a value (ios, android, both, or macos)." >&2
                 usage
                 exit 1
             fi
@@ -68,8 +68,11 @@ case "$platform" in
     both)
         platforms_label="ios, android"
         ;;
+    macos)
+        platforms_label="macos"
+        ;;
     *)
-        echo "Error: --platform is required and must be ios, android, or both." >&2
+        echo "Error: --platform is required and must be ios, android, both, or macos." >&2
         usage
         exit 1
         ;;
@@ -157,6 +160,10 @@ case "$platform" in
         "$BIN_DIR/qampanion" install-dependencies --platform android
         "$BIN_DIR/qampanion" install-runtime --os android
         ;;
+    macos)
+        # Shows the macOS permission prompts. macOS has no runtime to install.
+        "$BIN_DIR/qampanion" install-dependencies --platform macos
+        ;;
 esac
 
 echo
@@ -167,5 +174,11 @@ echo "1. Add the MCP server (stdio): /Applications/Qampanion.app/Contents/MacOS/
 echo "   If the MCP tools are not available after that, ask the user to restart the agent session."
 echo "2. Load the Qampanion skill."
 echo "3. Call check_dependencies. Make sure the selected platforms are healthy."
-echo "4. Create a device for each selected platform: $platforms_label."
+if [ "$platform" = "macos" ]; then
+    echo "   If a macOS permission is missing, ask the user to allow it in System Settings > Privacy & Security."
+    echo "   After the user allows Screen Recording, ask the user to restart the app that ran this script."
+    echo "4. Use the device This Mac (ID this-mac). Do not create a device."
+else
+    echo "4. Create a device for each selected platform: $platforms_label."
+fi
 echo "5. Tell the user which devices are ready."
