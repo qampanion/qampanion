@@ -26,24 +26,20 @@ struct TestCaseExecutionWorkerTapElementTests {
             .willThrow(DevicesServiceError.elementNotFound("id: missing"))
 
         // when
-        await #expect {
-            try await harness.sut.perform(
-                testCase,
-                on: device,
-                bundle: nil,
-                with: TestFixtures.projectParameters(),
-                handler: { await recorder.record($0) },
-            )
-        } throws: { error in
-            guard case DevicesServiceError.elementNotFound = error else { return false }
-            return true
-        }
+        let result = try await harness.sut.perform(
+            testCase,
+            on: device,
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { await recorder.record($0) },
+        )
 
         // then
         let lastUpdate = try #require(await recorder.results.last)
         let expectedReason = TestFailureReason.actionExecutionFailed(
             DevicesServiceError.elementNotFound("id: missing").localizedDescription
         )
+        #expect(result.status == .failed(expectedReason))
         #expect(lastUpdate.actionsStatuses[action.id] == .failed(expectedReason))
     }
 

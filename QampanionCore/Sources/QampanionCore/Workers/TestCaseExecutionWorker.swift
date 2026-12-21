@@ -514,12 +514,20 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                     "Action `\(actionItem.type.debugDescription)` failed for step `\(step.description)` on device `\(device.name)`: \(error.localizedDescription)"
                 )
 
-                testResult.stepsStatuses[step.id] = .failed(.actionExecutionFailed(error.localizedDescription))
-                testResult.actionsStatuses[actionItem.id] = .failed(.actionExecutionFailed(error.localizedDescription))
+                let reason = TestFailureReason.actionExecutionFailed(error.localizedDescription)
+                testResult.status = .failed(reason)
+                testResult.stepsStatuses[step.id] = .failed(reason)
+                testResult.actionsStatuses[actionItem.id] = .failed(reason)
+                try await checkCancellation(testResult, stepID: step.id, actionID: actionItem.id)
+
+                guard !Task.isCancelled, !isCancellation(error) else {
+                    throw CancellationError()
+                }
+
                 testResult.lastUpdateType = .actions(actionItem, step: step)
                 await handler(testResult)
 
-                throw error
+                return testResult
             }
 
             testResult.actionsStatuses[actionItem.id] = .passed
