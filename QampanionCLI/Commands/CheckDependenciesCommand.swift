@@ -14,7 +14,7 @@ struct CheckDependenciesCommand: AsyncParsableCommand {
 
     static let configuration = CommandConfiguration(
         commandName: "check-dependencies",
-        abstract: "Check health of installed dependencies",
+        abstract: "Check health of installed dependencies and macOS permissions",
     )
 
     // MARK: Properties
@@ -31,6 +31,8 @@ struct CheckDependenciesCommand: AsyncParsableCommand {
         let utilitiesManager = QampanionCoreFactory.cli.makeSystemUtilitiesManager()
 
         let health = await utilitiesManager.loadHealthStatus()
+        let permissions = await MacOSPermissionsManager(devicesManager: QampanionCoreFactory.cli.makeDevicesManager())
+            .loadStatuses()
         let toolsDirectory = await utilitiesManager.toolsDirectoryURL
         let store = DependenciesInstallStatusStore(directoryURL: toolsDirectory)
 
@@ -42,13 +44,13 @@ struct CheckDependenciesCommand: AsyncParsableCommand {
             installation?.state = .interrupted
         }
 
-        let platforms = makePlatforms(from: health.utilities, filter: platform)
+        let platforms = makePlatforms(from: health.utilities, permissions: permissions, filter: platform)
 
         if jsonArguments.isJSON {
             let output = JSONOutput(
                 isHealthy: platform.map { filter in
                     platforms.first(where: { $0.platform == filter })?.isHealthy ?? false
-                } ?? health.isHealthy,
+                } ?? (health.isHealthy || platforms.contains { $0.platform == .macos && $0.isHealthy }),
                 toolsDirectory: toolsDirectory.path,
                 platforms: platforms.map { platform in
                     JSONOutput.Platform(
@@ -56,7 +58,7 @@ struct CheckDependenciesCommand: AsyncParsableCommand {
                         isHealthy: platform.isHealthy,
                         utilities: platform.utilities.map { utility in
                             JSONOutput.Utility(
-                                type: utility.type.rawValue,
+                                type: utility.type,
                                 version: utility.version,
                                 isInstalled: utility.isInstalled,
                             )
@@ -72,7 +74,7 @@ struct CheckDependenciesCommand: AsyncParsableCommand {
                 for utility in platform.utilities {
                     console
                         .info(
-                            "\(platform.platform.rawValue) | \(utility.type.rawValue) | \(utility.version ?? "missing")"
+                            "\(platform.platform.rawValue) | \(utility.type) | \(utility.version ?? "missing")"
                         )
                 }
             }
@@ -96,17 +98,38 @@ private extension CheckDependenciesCommand {
     struct PlatformEntry {
         let platform: SystemUtilityPlatform
         let isHealthy: Bool
-        let utilities: [SystemUtility]
+        let utilities: [UtilityEntry]
+    }
+
+    struct UtilityEntry {
+        // MARK: Properties
+
+        let type: String
+        let version: String?
+
+        // MARK: Computed Properties
+
+        var isInstalled: Bool {
+            version != nil
+        }
     }
 
     func makePlatforms(
         from utilities: [SystemUtility],
+        permissions: [MacOSPermissionsManager.Status],
         filter: SystemUtilityPlatform?,
     ) -> [PlatformEntry] {
         let platforms = filter.map { [$0] } ?? SystemUtilityPlatform.allCases
 
         return platforms.map { platform in
-            let platformUtilities = utilities.filter { $0.type.platform == platform }
+            let platformUtilities: [UtilityEntry] =
+                if platform == .macos {
+                    permissions.map { UtilityEntry(type: $0.permission.rawValue, version: $0.version) }
+                } else {
+                    utilities
+                        .filter { $0.type.platform == platform }
+                        .map { UtilityEntry(type: $0.type.rawValue, version: $0.version) }
+                }
 
             return PlatformEntry(
                 platform: platform,

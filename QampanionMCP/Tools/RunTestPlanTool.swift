@@ -24,9 +24,10 @@ struct RunTestPlanTool: MCPTool {
             name: "run_test_plan",
             description: """
             Run all test cases in a test plan one by one. Boots the device if needed. Each test case reinstalls the \
-            app (the app data is reset) and launches it. After a finished run (passed or failed) \
-            Qampanion saves a test report for each test case. Call `get_test_result` for each test case to get its \
-            report folder. A failed plan returns an error with the run log. Still call `get_test_result`.
+            app (the app data is reset) and launches it. On This Mac, the app is only quit and launched again, and \
+            its data is not reset. After a finished run (passed or failed) Qampanion saves a test report for each test \
+            case. Call `get_test_result` for each test case to get its report folder. A failed plan returns an error \
+            with the run log. Still call `get_test_result`.
             """,
             inputSchema: .object([
                 "type": .string("object"),

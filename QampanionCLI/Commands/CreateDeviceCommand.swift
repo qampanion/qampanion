@@ -37,6 +37,10 @@ struct CreateDeviceCommand: AsyncParsableCommand {
     // MARK: Functions
 
     mutating func validate() throws {
+        if operatingSystem == .macos {
+            throw ValidationError("This Mac is always available. Use get-devices. You cannot create macOS devices.")
+        }
+
         if operatingSystem == .android {
             try validateAndroidDeviceName()
         }

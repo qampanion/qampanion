@@ -24,9 +24,10 @@ struct RunTestCaseTool: MCPTool {
             name: "run_test_case",
             description: """
             Run a test case from a Qampanion project on a device. Boots the device if needed, reinstalls the app \
-            (the app data is reset), and launches it. After a finished run (passed or failed) Qampanion saves a \
-            test report. Call `get_test_result` to get the report folder. \
-            A failed test returns an error with the run log. Still call `get_test_result`.
+            (the app data is reset), and launches it. On This Mac, the app is only quit and launched again, and its \
+            data is not reset. After a finished run (passed or failed) Qampanion saves a test report. \
+            Call `get_test_result` to get the report folder. A failed test returns an error with the run log. \
+            Still call `get_test_result`.
             """,
             inputSchema: .object([
                 "type": .string("object"),

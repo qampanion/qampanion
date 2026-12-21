@@ -24,6 +24,12 @@ struct InstallRuntimeCommand: AsyncParsableCommand {
 
     // MARK: Functions
 
+    mutating func validate() throws {
+        if operatingSystem == .macos {
+            throw ValidationError("macOS needs no runtime.")
+        }
+    }
+
     func run() async throws {
         let utilitiesManager = QampanionCoreFactory.cli.makeSystemUtilitiesManager()
         let runtimesManager = QampanionCoreFactory.cli.makeRuntimesManager()
