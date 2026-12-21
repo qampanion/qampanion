@@ -17,7 +17,6 @@ actor ProjectSettingsPresenter: ProjectSettingsPresenting {
     // MARK: Properties
 
     private let projectProvider: ProjectProviding
-    private let coreProjectManager: QampanionProjectManaging
     private let aiTokenProvider: AITokenProviding
 
     @StorageWrapper
@@ -27,12 +26,10 @@ actor ProjectSettingsPresenter: ProjectSettingsPresenting {
 
     init(
         projectProvider: ProjectProviding,
-        coreProjectManager: QampanionProjectManaging,
         aiTokenProvider: AITokenProviding,
         recentProjects: StorageWrapper<Set<RecentProject>>,
     ) {
         self.projectProvider = projectProvider
-        self.coreProjectManager = coreProjectManager
         self.aiTokenProvider = aiTokenProvider
         self._recentProjects = recentProjects
     }

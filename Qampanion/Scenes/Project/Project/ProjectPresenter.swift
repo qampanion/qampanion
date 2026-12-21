@@ -37,9 +37,6 @@ actor ProjectPresenter: ProjectPresenting {
 
     private let projectProvider: ProjectProviding
     private let testCaseProvider: TestCaseProviding
-    private let testPlanProvider: TestPlanProviding
-    private let stepProvider: StepProviding
-    private let testResultProvider: TestResultProviding
     private let logsProvider: LogsProviding
 
     private let coreProjectManager: QampanionProjectManaging
@@ -60,9 +57,6 @@ actor ProjectPresenter: ProjectPresenting {
     init(
         projectProvider: ProjectProviding,
         testCaseProvider: TestCaseProviding,
-        testPlanProvider: TestPlanProviding,
-        stepProvider: StepProviding,
-        testResultProvider: TestResultProviding,
         logsProvider: LogsProviding,
         coreProjectManager: QampanionProjectManaging,
         coreDevicesManager: QampanionDevicesManaging,
@@ -76,9 +70,6 @@ actor ProjectPresenter: ProjectPresenting {
     ) {
         self.projectProvider = projectProvider
         self.testCaseProvider = testCaseProvider
-        self.testPlanProvider = testPlanProvider
-        self.stepProvider = stepProvider
-        self.testResultProvider = testResultProvider
         self.logsProvider = logsProvider
         self.coreProjectManager = coreProjectManager
         self.coreDevicesManager = coreDevicesManager

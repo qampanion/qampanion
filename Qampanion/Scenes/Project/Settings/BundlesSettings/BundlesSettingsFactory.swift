@@ -21,14 +21,11 @@ struct BundlesSettingsFactory: SceneFactory {
         @InjectDependency
         var coreBundlesManager: QampanionBundlesManaging
         @InjectDependency
-        var projectProvider: ProjectProviding
-        @InjectDependency
         var analyticsService: AnalyticsServicing
 
         BundlesSettingsView(
             presenter: BundlesSettingsPresenter(
                 coreBundlesManager: coreBundlesManager,
-                projectProvider: projectProvider,
                 analyticsService: analyticsService,
                 bundles: StorageWrapper(.local(UserDefaultsKey.bundles.rawValue), value: []),
             ),

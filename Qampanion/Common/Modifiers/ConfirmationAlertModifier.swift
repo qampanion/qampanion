@@ -20,21 +20,6 @@ private struct ConfirmationAlertModifier<ViewModelData: Hashable & Sendable & Id
     let description: LocalizedStringResource
     let handler: @Sendable (ViewModelData) async -> Void
 
-    // MARK: Computed Properties
-
-    private var isPresented: Binding<Bool> {
-        Binding(
-            get: {
-                viewModel != nil
-            },
-            set: {
-                if !$0 {
-                    viewModel = nil
-                }
-            },
-        )
-    }
-
     // MARK: Content Methods
 
     func body(content: Content) -> some View {

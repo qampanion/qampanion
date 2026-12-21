@@ -25,7 +25,6 @@ protocol RootListPresenting: Actor, Sendable {
 actor RootListPresenter: RootListPresenting {
     // MARK: Properties
 
-    private let projectProvider: ProjectProviding
     private let testCaseProvider: TestCaseProviding
     private let testPlanProvider: TestPlanProviding
     private let testResultProvider: TestResultProviding
@@ -50,7 +49,6 @@ actor RootListPresenter: RootListPresenting {
     // MARK: Lifecycle
 
     init(
-        projectProvider: ProjectProviding,
         testCaseProvider: TestCaseProviding,
         testPlanProvider: TestPlanProviding,
         testResultProvider: TestResultProviding,
@@ -58,7 +56,6 @@ actor RootListPresenter: RootListPresenting {
         sortOrder: StorageWrapper<RootListModels.SortOrder>,
         sortDirection: StorageWrapper<RootListModels.SortDirection>,
     ) {
-        self.projectProvider = projectProvider
         self.testCaseProvider = testCaseProvider
         self.testPlanProvider = testPlanProvider
         self.testResultProvider = testResultProvider

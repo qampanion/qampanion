@@ -23,7 +23,6 @@ actor WelcomePresenter: WelcomePresenting {
     private let coreProjectManager: QampanionProjectManaging
     private let analyticsService: AnalyticsServicing
     private let demoProjectManager: QampanionDemoProjectManaging
-    private let encoder: JSONEncoder
 
     @StorageWrapper
     private var recentProjects: Set<RecentProject>
@@ -44,13 +43,11 @@ actor WelcomePresenter: WelcomePresenting {
         coreProjectManager: QampanionProjectManaging,
         analyticsService: AnalyticsServicing,
         demoProjectManager: QampanionDemoProjectManaging,
-        encoder: JSONEncoder,
         recentProjects: StorageWrapper<Set<RecentProject>>,
     ) {
         self.coreProjectManager = coreProjectManager
         self.analyticsService = analyticsService
         self.demoProjectManager = demoProjectManager
-        self.encoder = encoder
         _recentProjects = recentProjects
     }
 

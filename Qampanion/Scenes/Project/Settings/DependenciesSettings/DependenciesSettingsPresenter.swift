@@ -19,18 +19,15 @@ actor DependenciesSettingsPresenter: DependenciesSettingsPresenting {
     // MARK: Properties
 
     private let coreSystemUtilitiesManager: QampanionSystemUtilitiesManaging
-    private let coreDevicesManager: QampanionDevicesManaging
     private let analyticsService: AnalyticsServicing
 
     // MARK: Lifecycle
 
     init(
         coreSystemUtilitiesManager: QampanionSystemUtilitiesManaging,
-        coreDevicesManager: QampanionDevicesManaging,
         analyticsService: AnalyticsServicing,
     ) {
         self.coreSystemUtilitiesManager = coreSystemUtilitiesManager
-        self.coreDevicesManager = coreDevicesManager
         self.analyticsService = analyticsService
     }
 

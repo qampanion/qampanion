@@ -175,12 +175,6 @@ private extension WelcomeInstructionView {
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 
-    var separatorView: some View {
-        Color.splitSeparator
-            .frame(height: 1)
-            .padding(.leading, 58)
-    }
-
     var testCaseCardView: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Scene.WelcomeInstruction.FirstTestCase.Title")

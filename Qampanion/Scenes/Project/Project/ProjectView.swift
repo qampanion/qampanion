@@ -15,11 +15,6 @@ struct ProjectView: View {
     private var state: ViewState<ProjectMetadataViewModel> = .loading
 
     @State
-    private var devices: [DeviceViewModel] = []
-    @State
-    private var bundles: [BundleViewModel] = []
-
-    @State
     private var selectedTestCaseID: TestCaseViewModel.ID?
     @State
     private var selectedTestPlanID: TestPlanViewModel.ID?

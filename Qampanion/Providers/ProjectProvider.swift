@@ -24,7 +24,6 @@ final actor ProjectProvider: ProjectProviding {
     // MARK: Properties
 
     private let dataStore: QampanionDataStoring
-    private let projectManger: QampanionProjectManaging
 
     // MARK: Computed Properties
 
@@ -46,17 +45,10 @@ final actor ProjectProvider: ProjectProviding {
         }
     }
 
-    var activeBundle: AppBundle {
-        get async throws(QampanionDataStoreError) {
-            try await dataStore.activeBundle
-        }
-    }
-
     // MARK: Lifecycle
 
-    init(dataStore: QampanionDataStoring, projectManger: QampanionProjectManaging) {
+    init(dataStore: QampanionDataStoring) {
         self.dataStore = dataStore
-        self.projectManger = projectManger
     }
 
     // MARK: Functions

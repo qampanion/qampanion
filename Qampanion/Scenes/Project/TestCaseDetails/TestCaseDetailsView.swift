@@ -25,8 +25,6 @@ struct TestCaseDetailsView: View {
     @State
     private var removeStepConfirmationAlert: TestCaseDetailsModels.StepCellType?
     @State
-    private var draggedStepID: UUID?
-    @State
     private var dropTargetIndex: Int?
 
     @Environment(\.sendNotification)

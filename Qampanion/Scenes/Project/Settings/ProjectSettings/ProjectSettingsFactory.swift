@@ -25,13 +25,10 @@ struct ProjectSettingsFactory: SceneFactory {
         @InjectDependency
         var projectProvider: ProjectProviding
         @InjectDependency
-        var coreProjectManager: QampanionProjectManaging
-        @InjectDependency
         var aiTokenProvider: AITokenProviding
 
         let presenter = ProjectSettingsPresenter(
             projectProvider: projectProvider,
-            coreProjectManager: coreProjectManager,
             aiTokenProvider: aiTokenProvider,
             recentProjects: StorageWrapper(.local(UserDefaultsKey.recentProjects.rawValue), value: []),
         )

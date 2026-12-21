@@ -32,8 +32,6 @@ struct DefaultStepCellView: View {
 
     @State
     private var isExpanded: Bool = false
-    @State
-    private var isHovered: Bool = false
 
     // MARK: Properties
 
@@ -51,10 +49,6 @@ struct DefaultStepCellView: View {
 
     private var foregroundColor: Color {
         isSelected ? Color.white : Color.textPrimary
-    }
-
-    private var iconStatusForegroundColor: Color {
-        isSelected ? Color.white.opacity(0.9) : viewModel.processStatus.color
     }
 
     private var secondaryForegroundColor: Color {
