@@ -19,8 +19,11 @@ struct PerformActionCommand: AsyncParsableCommand {
 
     // MARK: Properties
 
-    @OptionGroup
-    var projectArguments: ProjectGroupArguments
+    @Option(
+        name: .long,
+        help: "Path to the Qampanion project package (.qpn folder). Optional: it only supplies environment variables",
+    )
+    var project: String?
 
     @Option(name: .long, help: "ID of the device to perform the action on")
     var deviceID: String
@@ -32,11 +35,7 @@ struct PerformActionCommand: AsyncParsableCommand {
 
     func run() async throws {
         let factory = QampanionCoreFactory.cli
-        let projectManager = factory.makeProjectManager()
         let devicesManager = factory.makeDevicesManager()
-
-        let url = projectArguments.url
-        let project = try await projectManager.load(at: url)
 
         let device = try await devicesManager.device(withID: deviceID)
 
@@ -47,10 +46,22 @@ struct PerformActionCommand: AsyncParsableCommand {
         let actionType = try actionArguments.makeActionType()
 
         let action = Action(type: actionType, description: actionArguments.type.rawValue)
-        let environments = project.parameters.environments
+        let environments = try await loadEnvironments(using: factory.makeProjectManager())
 
         try await devicesManager.perform(action, on: device, environments: environments)
 
         console.info("Action '\(actionArguments.type.rawValue)' performed on device '\(device.name)'.")
+    }
+}
+
+// MARK: - Private Methods
+
+private extension PerformActionCommand {
+    func loadEnvironments(using projectManager: QampanionProjectManaging) async throws -> [ProjectEnvironment] {
+        guard let project else {
+            return []
+        }
+
+        return try await projectManager.load(at: URL(fileURLWithPath: project)).parameters.environments
     }
 }

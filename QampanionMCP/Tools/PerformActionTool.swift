@@ -34,11 +34,10 @@ struct PerformActionTool: MCPTool {
             name: "perform_action",
             description: "Perform a live action on a device without saving it to the project. "
                 + "Use it to navigate during test creation. "
-                + "The project is used to replace environment variables in type actions.",
+                + "The optional project is used to replace environment variables in type actions.",
             inputSchema: .object([
                 "type": .string("object"),
                 "required": .array([
-                    .string("project"),
                     .string("device_id"),
                     .string("type"),
                 ]),
@@ -120,12 +119,10 @@ struct PerformActionTool: MCPTool {
 
     func handle(_ arguments: [String: Value]?) async throws -> CallTool.Result {
         guard
-            let projectPath = arguments?.string(Arguments.project.rawValue),
             let deviceID = arguments?.string(Arguments.deviceID.rawValue),
             let typeString = arguments?.string(Arguments.type.rawValue)
         else {
             return CallTool.Result(missingRequired: [
-                Arguments.project.rawValue,
                 Arguments.deviceID.rawValue,
                 Arguments.type.rawValue,
             ])
@@ -133,10 +130,13 @@ struct PerformActionTool: MCPTool {
 
         var args: [String] = [
             "perform-action",
-            "--project", projectPath,
             "--device-id", deviceID,
             "--type", typeString,
         ]
+
+        if let projectPath = arguments?.string(Arguments.project.rawValue) {
+            args += ["--project", projectPath]
+        }
 
         let integerArguments: [(Arguments, String)] = [
             (.coordinateX, "--x"),
