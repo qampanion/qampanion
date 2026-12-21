@@ -5,18 +5,23 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
+import QampanionCore
 import SwiftUI
 
 protocol ConsolePresenting: Actor, Sendable {
     func loadLogs(by searchText: String?) async -> ViewState<ConsoleModels.ScreenViewModel>
     func pruneLogs() async
     func copyLogs() async
+    func isDevicePreviewAvailable(deviceID: DeviceViewModel.ID?) async -> Bool
 }
 
 actor ConsolePresenter: ConsolePresenting {
     // MARK: Properties
 
     private let logsProvider: LogsProviding
+
+    @StorageWrapper
+    private var devices: [Device]
 
     // MARK: Computed Properties
 
@@ -38,8 +43,9 @@ actor ConsolePresenter: ConsolePresenting {
 
     // MARK: Lifecycle
 
-    init(logsProvider: LogsProviding) {
+    init(logsProvider: LogsProviding, devices: StorageWrapper<[Device]>) {
         self.logsProvider = logsProvider
+        self._devices = devices
     }
 
     // MARK: Functions
@@ -126,5 +132,10 @@ actor ConsolePresenter: ConsolePresenting {
                 .joined(separator: "\n")
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    func isDevicePreviewAvailable(deviceID: DeviceViewModel.ID?) async -> Bool {
+        let device = devices.first { $0.id == deviceID }
+        return device?.operatingSystem.supportsDevicePreview ?? true
     }
 }

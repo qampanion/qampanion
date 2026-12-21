@@ -20,6 +20,8 @@ struct DevicesSettingsView: View {
     private var hasRuntimes: Bool = true
     @State
     private var hasRuntimeActiveProcess: Bool = false
+    @State
+    private var permissions: [DevicesSettingsModels.PermissionViewModel] = []
 
     @State
     private var selectedName: String = ""
@@ -39,6 +41,10 @@ struct DevicesSettingsView: View {
 
     @Environment(\.sendNotification)
     private var sendNotification: SendNotificationAction
+    @Environment(\.openURL)
+    private var openURL: OpenURLAction
+    @Environment(\.scenePhase)
+    private var scenePhase
 
     // MARK: Properties
 
@@ -92,6 +98,11 @@ struct DevicesSettingsView: View {
         .onChangeAsync(of: selectedOperatingSystem) { _ in
             await requestToLoadRuntimes()
         }
+        .onChangeAsync(of: scenePhase) { newValue in
+            if newValue == .active {
+                await requestToFetchData()
+            }
+        }
         .onChange(of: selectedRuntime) { _, newValue in
             supportedDevices = newValue?.supportedDevices ?? []
             selectedDeviceType = newValue?.supportedDevices.first
@@ -110,7 +121,7 @@ private extension DevicesSettingsView {
 
         HStack {
             Picker("Scene.DevicesSettings.OperatingSystemFieldPlaceholder", selection: $selectedOperatingSystem) {
-                ForEach(OperatingSystemType.allCases, id: \.self) { type in
+                ForEach(presenter.creatableOperatingSystems, id: \.self) { type in
                     Text(type.displayName)
                 }
             }
@@ -197,6 +208,10 @@ private extension DevicesSettingsView {
                     Section(section.title) {
                         ForEach(sectionDevices, id: \.id) { device in
                             deviceRowView(device: device)
+
+                            if device.showsPermissions {
+                                permissionsView()
+                            }
                         }
                     }
                 }
@@ -227,6 +242,52 @@ private extension DevicesSettingsView {
         .font(.body)
         .foregroundStyle(.textPrimary)
         .frame(minHeight: 26)
+    }
+
+    func permissionsView() -> some View {
+        ForEach(permissions) { permission in
+            permissionRowView(permission: permission)
+        }
+    }
+
+    func permissionRowView(permission: DevicesSettingsModels.PermissionViewModel) -> some View {
+        let statusTitle: LocalizedStringKey = permission.isGranted
+            ? "Scene.DevicesSettings.Permission.Granted"
+            : "Scene.DevicesSettings.Permission.NotGranted"
+
+        return HStack(spacing: 8) {
+            Image(systemName: permission.icon.name)
+                .foregroundStyle(permission.isGranted ? .green : .orange)
+                .accessibilityLabel(statusTitle)
+                .help(statusTitle)
+                .frame(width: 16)
+            Text(permission.title)
+                .lineLimit(1)
+                .fixedSize(horizontal: true, vertical: false)
+
+            Spacer(minLength: 8)
+
+            if !permission.isGranted {
+                AsyncButton("Scene.DevicesSettings.Permission.GrantButton") {
+                    await requestToGrantPermission(id: permission.id)
+                }
+                .buttonStyle(.secondaryCompact())
+                .lineLimit(1)
+                .fixedSize()
+            }
+
+            if let settingsURL = permission.settingsURL {
+                Button("Scene.DevicesSettings.Permission.OpenSettingsButton") {
+                    openURL(settingsURL)
+                }
+                .buttonStyle(.secondaryCompact())
+                .lineLimit(1)
+                .fixedSize()
+            }
+        }
+        .font(.body)
+        .foregroundStyle(.textPrimary)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     func checkConnectionButton(device: DevicesSettingsModels.DeviceItemViewModel) -> some View {
@@ -281,6 +342,16 @@ private extension DevicesSettingsView {
 private extension DevicesSettingsView {
     func requestToFetchData() async {
         state = await presenter.fetchData()
+        await requestToLoadPermissions()
+    }
+
+    func requestToLoadPermissions() async {
+        permissions = await presenter.loadPermissions()
+    }
+
+    func requestToGrantPermission(id: DevicesSettingsModels.PermissionViewModel.ID) async {
+        await presenter.requestPermission(with: id)
+        await requestToFetchData()
     }
 
     func requestToLoadRuntimes() async {
@@ -354,6 +425,7 @@ private extension DevicesSettingsView {
             }
 
             state = .default(devices.map { $0.id == id ? checkedDevice : $0 })
+            await requestToLoadPermissions()
         } catch {
             self.error = error
             await requestToFetchData()

@@ -55,6 +55,8 @@ extension SFSymbol {
     static let deviceAndroidPhone = Self(systemName: "smartphone")
     static let deviceMac = Self(systemName: "desktopcomputer")
     static let deviceCheckConnection = Self(systemName: "cable.connector")
+    static let permissionGranted = Self(systemName: "checkmark.circle.fill")
+    static let permissionMissing = Self(systemName: "exclamationmark.circle.fill")
     static let deviceApp = Self(systemName: "app.fill")
     static let deviceEmptyApp = Self(systemName: "app.dashed")
 

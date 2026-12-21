@@ -170,6 +170,8 @@ actor ProjectPresenter: ProjectPresenting {
                         throw ProjectError.deviceNotFound
                     }
 
+                    defer { await device.returnFocusToApp() }
+
                     analyticsService.track(eventName: .stepDebugLaunched)
 
                     for try await result in await coreTestCasesManager.debugRun(
@@ -187,7 +189,7 @@ actor ProjectPresenter: ProjectPresenting {
                         .error, message: "Scene.Project.Log.DebugTestStatusError_\(error.localizedDescription)",
                     )
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()
@@ -267,6 +269,8 @@ private extension ProjectPresenter {
                         throw ProjectError.deviceNotFound
                     }
 
+                    defer { await device.returnFocusToApp() }
+
                     let bundles = await coreBundlesManager.loadList(for: device)
                     let bundle = bundles.first(where: { $0.id == deviceAppID })
 
@@ -323,7 +327,7 @@ private extension ProjectPresenter {
                     )
 
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()
@@ -380,6 +384,8 @@ private extension ProjectPresenter {
                     guard let device = devices.first(where: { $0.id == deviceID }) else {
                         throw ProjectError.deviceNotFound
                     }
+
+                    defer { await device.returnFocusToApp() }
 
                     let bundles = await coreBundlesManager.loadList(for: device)
                     let bundle = bundles.first(where: { $0.id == deviceAppID })
@@ -443,7 +449,7 @@ private extension ProjectPresenter {
                     )
 
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()

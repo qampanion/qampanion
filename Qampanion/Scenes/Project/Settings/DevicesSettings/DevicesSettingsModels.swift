@@ -15,6 +15,7 @@ enum DevicesSettingsModels {
         let details: String
         let icon: SFSymbol
         let section: DeviceSection
+        let showsPermissions: Bool
     }
 
     enum DeviceSection: CaseIterable {
@@ -31,6 +32,14 @@ enum DevicesSettingsModels {
             case .devices: "Scene.DevicesSettings.PhysicalDevicesSection"
             }
         }
+    }
+
+    struct PermissionViewModel: Identifiable, Hashable, Sendable {
+        let id: String
+        let title: String
+        let isGranted: Bool
+        let icon: SFSymbol
+        let settingsURL: URL?
     }
 
     struct RuntimeViewModel: Identifiable, Hashable {
