@@ -14,6 +14,25 @@ How to write entries:
 
 ## [Unreleased]
 
+### Added
+- Adds testing of macOS apps on This Mac: snapshots, taps, scrolls, typing and element actions.
+- Adds the `macos` platform to `install-dependencies` to request the macOS permissions. `check-dependencies` reports them.
+
+### Changed
+- Changes the bundle list to keep a local macOS app in place. Removing it from the list does not delete the app.
+- Changes `perform-action` and the `perform_action` MCP tool to make the project optional.
+- Changes the snapshot comparison in test case details to show larger images.
+- Changes the Flow Map to show wide snapshots, such as iPad and macOS, on wider cards.
+- Changes the snapshot editor to open a wider window for landscape snapshots.
+
+### Fixed
+- Fixes test plans that stopped after a failed action. The test case fails, its result is saved and the plan continues.
+- Fixes typing of special characters on Android.
+- Fixes variables whose name starts with the name of another variable, such as `$NAME` and `$NAME_FULL`.
+- Fixes the endless spinner or old frame in the device preview when the screen capture fails.
+- Fixes steps created by the CLI and MCP missing the global excluded zones.
+- Fixes the console that opened at the first log instead of the last one.
+
 ## [0.0.80] - 2026-12-19
 
 ### Added

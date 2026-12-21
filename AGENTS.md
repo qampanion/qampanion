@@ -4,7 +4,7 @@ Instructions for AI agents and contributors who work on Qampanion.
 
 ## About the project
 
-Qampanion is a macOS app (macOS 26, Swift 6.4, Apple Silicon) that creates and runs tests for iOS and Android apps.
+Qampanion is a macOS app (macOS 26, Swift 6.4, Apple Silicon) that creates and runs tests for iOS, Android and macOS apps.
 
 The repository has four parts:
 
