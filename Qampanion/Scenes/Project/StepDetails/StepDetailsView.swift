@@ -72,7 +72,6 @@ struct StepDetailsView: View {
         }
         .sheet(item: $snapshotVisualEditorSheet) { configurableItem in
             snapshotVisualEditorSheetView(by: configurableItem)
-                .frame(width: 280)
         }
         .errorAlert(with: $error)
     }

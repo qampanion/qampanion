@@ -29,7 +29,8 @@ protocol FlowMapPresenting: Sendable {
 struct FlowMapPresenter: FlowMapPresenting {
     // MARK: Static Properties
 
-    private static let cardWidth: CGFloat = 168
+    private static let minCardWidth: CGFloat = 168
+    private static let minPreviewHeight: CGFloat = 240
     private static let cardTextAreaHeight: CGFloat = 84
     private static let fallbackPreviewAspectRatio: CGFloat = 9 / 19.5
 
@@ -163,12 +164,14 @@ private extension FlowMapPresenter {
             $0.width > 0 && $0.height > 0
         }
         let aspectRatio: CGFloat =
-            snapshotSize.map { ($0.width / $0.height).clamped(min: 0.4, max: 0.8) }
+            snapshotSize.map { ($0.width / $0.height).clamped(min: 0.4, max: 2) }
                 ?? Self.fallbackPreviewAspectRatio
-        let previewHeight: CGFloat = (Self.cardWidth / aspectRatio).rounded()
+        // Tall previews keep the minimum width. Wide previews grow in width to keep the minimum height.
+        let cardWidth: CGFloat = max(Self.minCardWidth, (Self.minPreviewHeight * aspectRatio).rounded())
+        let previewHeight: CGFloat = (cardWidth / aspectRatio).rounded()
 
         return CGSize(
-            width: Self.cardWidth,
+            width: cardWidth,
             height: previewHeight + Self.cardTextAreaHeight,
         )
     }

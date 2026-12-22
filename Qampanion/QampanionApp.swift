@@ -100,7 +100,7 @@ struct QampanionApp: App {
         let qampanionSkillManager = QampanionCoreFactory.default.makeSkillManager()
         let qampanionAITokenProvider = QampanionCoreFactory.default.makeAITokenProvider()
 
-        let projectProvider = ProjectProvider(dataStore: qampanionDataStore, projectManger: qampanionProjectManager)
+        let projectProvider = ProjectProvider(dataStore: qampanionDataStore)
         let testCaseProvider = TestCaseProvider(
             dataStore: qampanionDataStore, snapshotsManager: qampanionSnapshotsManager,
         )
@@ -170,19 +170,5 @@ private extension QampanionApp {
             await projectSessionWorker.reset()
             openWindow(id: WindowType.project.rawValue, value: url)
         }
-    }
-
-    @ViewBuilder
-    func systemSheetContentView(viewModel: EmptyStateViewModel, isPresented: Binding<Bool>) -> some View {
-        VStack(alignment: .center, spacing: 24) {
-            EmptyStateView(viewModel)
-
-            Button("Common.OK") {
-                isPresented.wrappedValue = false
-            }
-            .buttonStyle(.primary(.small))
-            .frame(maxWidth: 250)
-        }
-        .padding()
     }
 }

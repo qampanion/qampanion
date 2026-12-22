@@ -37,9 +37,6 @@ actor ProjectPresenter: ProjectPresenting {
 
     private let projectProvider: ProjectProviding
     private let testCaseProvider: TestCaseProviding
-    private let testPlanProvider: TestPlanProviding
-    private let stepProvider: StepProviding
-    private let testResultProvider: TestResultProviding
     private let logsProvider: LogsProviding
 
     private let coreProjectManager: QampanionProjectManaging
@@ -60,9 +57,6 @@ actor ProjectPresenter: ProjectPresenting {
     init(
         projectProvider: ProjectProviding,
         testCaseProvider: TestCaseProviding,
-        testPlanProvider: TestPlanProviding,
-        stepProvider: StepProviding,
-        testResultProvider: TestResultProviding,
         logsProvider: LogsProviding,
         coreProjectManager: QampanionProjectManaging,
         coreDevicesManager: QampanionDevicesManaging,
@@ -76,9 +70,6 @@ actor ProjectPresenter: ProjectPresenting {
     ) {
         self.projectProvider = projectProvider
         self.testCaseProvider = testCaseProvider
-        self.testPlanProvider = testPlanProvider
-        self.stepProvider = stepProvider
-        self.testResultProvider = testResultProvider
         self.logsProvider = logsProvider
         self.coreProjectManager = coreProjectManager
         self.coreDevicesManager = coreDevicesManager
@@ -179,6 +170,8 @@ actor ProjectPresenter: ProjectPresenting {
                         throw ProjectError.deviceNotFound
                     }
 
+                    defer { await device.returnFocusToApp() }
+
                     analyticsService.track(eventName: .stepDebugLaunched)
 
                     for try await result in await coreTestCasesManager.debugRun(
@@ -196,7 +189,7 @@ actor ProjectPresenter: ProjectPresenting {
                         .error, message: "Scene.Project.Log.DebugTestStatusError_\(error.localizedDescription)",
                     )
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()
@@ -276,6 +269,8 @@ private extension ProjectPresenter {
                         throw ProjectError.deviceNotFound
                     }
 
+                    defer { await device.returnFocusToApp() }
+
                     let bundles = await coreBundlesManager.loadList(for: device)
                     let bundle = bundles.first(where: { $0.id == deviceAppID })
 
@@ -332,7 +327,7 @@ private extension ProjectPresenter {
                     )
 
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()
@@ -389,6 +384,8 @@ private extension ProjectPresenter {
                     guard let device = devices.first(where: { $0.id == deviceID }) else {
                         throw ProjectError.deviceNotFound
                     }
+
+                    defer { await device.returnFocusToApp() }
 
                     let bundles = await coreBundlesManager.loadList(for: device)
                     let bundle = bundles.first(where: { $0.id == deviceAppID })
@@ -452,7 +449,7 @@ private extension ProjectPresenter {
                     )
 
                     continuation.finish(throwing: error)
-                    throw error
+                    return
                 }
 
                 continuation.finish()

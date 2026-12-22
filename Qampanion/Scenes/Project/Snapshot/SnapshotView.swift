@@ -16,8 +16,6 @@ struct SnapshotView: View {
     @State
     private var snapshotImage: Image?
     @State
-    private var screenSize: CGSize = .zero
-    @State
     private var error: Error?
 
     @Environment(\.sendNotification)
@@ -62,7 +60,7 @@ private extension SnapshotView {
                 }
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 320)
+        .frame(maxWidth: .infinity, minHeight: snapshotImage == nil ? 320 : nil)
         .clipShape(RoundedRectangle(cornerRadius: 12))
     }
 
@@ -70,14 +68,10 @@ private extension SnapshotView {
     func snapshotView(_ snapshotImage: Image) -> some View {
         snapshotImage
             .resizable()
-            .scaledToFit()
             .aspectRatio(contentMode: .fit)
             .frame(maxWidth: .infinity)
             .background(Color.black)
             .clipShape(RoundedRectangle(cornerRadius: 12))
-            .readSize { size in
-                screenSize = size
-            }
     }
 
     @ViewBuilder

@@ -9,6 +9,8 @@ import Foundation
 import QampanionCore
 
 protocol DevicesSettingsPresenting: Sendable {
+    var creatableOperatingSystems: [OperatingSystemType] { get }
+
     func fetchData() async -> ViewState<[DevicesSettingsModels.DeviceItemViewModel]>
     func loadRuntimes(for system: OperatingSystemType) async throws(DevicesSettingsError) -> [DevicesSettingsModels
         .RuntimeViewModel]
@@ -24,6 +26,8 @@ protocol DevicesSettingsPresenting: Sendable {
     func checkConnection(with id: DevicesSettingsModels.DeviceItemViewModel.ID) async throws
         -> DevicesSettingsModels.DeviceItemViewModel
     func downloadRuntime(for system: OperatingSystemType) async throws
+    func loadPermissions() async -> [DevicesSettingsModels.PermissionViewModel]
+    func requestPermission(with id: DevicesSettingsModels.PermissionViewModel.ID) async
 }
 
 struct DevicesSettingsPresenter: DevicesSettingsPresenting {
@@ -37,6 +41,10 @@ struct DevicesSettingsPresenter: DevicesSettingsPresenting {
     private var devices: [Device]
 
     // MARK: Computed Properties
+
+    var creatableOperatingSystems: [OperatingSystemType] {
+        OperatingSystemType.allCases.filter { $0 != .macos }
+    }
 
     private var emptyStateViewModel: EmptyStateViewModel {
         EmptyStateViewModel.empty(
@@ -159,6 +167,10 @@ struct DevicesSettingsPresenter: DevicesSettingsPresenting {
             throw DevicesSettingsError.deviceNotFound
         }
 
+        if device.operatingSystem == .macos {
+            try await coreDevicesManager.boot(device)
+        }
+
         let status = try await coreDevicesManager.loadDeviceStatus(for: device)
 
         return makeViewModel(for: device, status: status)
@@ -166,6 +178,18 @@ struct DevicesSettingsPresenter: DevicesSettingsPresenting {
 
     func downloadRuntime(for system: OperatingSystemType) async throws {
         try await coreRuntimesManager.installRuntime(for: system)
+    }
+
+    func loadPermissions() async -> [DevicesSettingsModels.PermissionViewModel] {
+        let missing = await coreDevicesManager.loadMissingMacOSPermissions()
+
+        return MacOSPermission.allCases.map { makePermissionViewModel(for: $0, isGranted: !missing.contains($0)) }
+    }
+
+    func requestPermission(with id: DevicesSettingsModels.PermissionViewModel.ID) async {
+        if let permission = MacOSPermission(rawValue: id) {
+            await coreDevicesManager.requestMacOSPermission(permission)
+        }
     }
 }
 
@@ -178,9 +202,30 @@ private extension DevicesSettingsPresenter {
             name: device.name,
             status: status,
             details: device.operatingSystem.displayName,
-            icon: device.operatingSystem == .ios ? .deviceApplePhone : .deviceAndroidPhone,
+            icon: device.operatingSystem.icon,
             section: section(for: device),
+            showsPermissions: device.operatingSystem == .macos,
         )
+    }
+
+    func makePermissionViewModel(for permission: MacOSPermission, isGranted: Bool)
+        -> DevicesSettingsModels.PermissionViewModel {
+        DevicesSettingsModels.PermissionViewModel(
+            id: permission.rawValue,
+            title: permission.title,
+            isGranted: isGranted,
+            icon: isGranted ? .permissionGranted : .permissionMissing,
+            settingsURL: settingsURL(for: permission),
+        )
+    }
+
+    func settingsURL(for permission: MacOSPermission) -> URL? {
+        let pane = switch permission {
+        case .screenRecording: "Privacy_ScreenCapture"
+        case .accessibility: "Privacy_Accessibility"
+        }
+
+        return URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)")
     }
 
     func section(for device: Device) -> DevicesSettingsModels.DeviceSection {

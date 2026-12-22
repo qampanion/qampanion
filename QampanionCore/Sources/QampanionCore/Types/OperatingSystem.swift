@@ -12,6 +12,7 @@ public enum OperatingSystem: String, Codable, CaseIterable, Sendable {
     case ios
     case watchos
     case android
+    case macos
 
     // MARK: Computed Properties
 
@@ -20,6 +21,7 @@ public enum OperatingSystem: String, Codable, CaseIterable, Sendable {
         case .ios: "iOS"
         case .watchos: "watchOS"
         case .android: "Android"
+        case .macos: "macOS"
         }
     }
 }

@@ -187,6 +187,8 @@ final actor QampanionSystemUtilitiesManager: QampanionSystemUtilitiesManaging {
             }
 
             logger.info("Android platform utilities resolved")
+        case .macos:
+            logger.info("The macOS platform has no tools to install")
         }
     }
 }

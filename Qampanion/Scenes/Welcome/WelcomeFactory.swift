@@ -34,7 +34,6 @@ struct WelcomeFactory: SceneFactory {
                 coreProjectManager: coreProjectManager,
                 analyticsService: analyticsService,
                 demoProjectManager: demoProjectManager,
-                encoder: JSONEncoder(),
                 recentProjects: StorageWrapper(.local(UserDefaultsKey.recentProjects.rawValue), value: []),
             ),
             completion: context.completion,

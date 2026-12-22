@@ -93,7 +93,10 @@ actor SnapshotPresenter: SnapshotPresenting {
 
     func takeSnapshot() async throws {
         let device = try await projectProvider.activeDevice
+        defer { await device.returnFocusToApp() }
+
         let snapshotData = try await deviceManager.takeSnapshot(from: device)
+
         var stepDetails = try await stepDetails
 
         let projectURL = try await projectProvider.activeProjectURL

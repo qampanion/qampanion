@@ -19,6 +19,8 @@ protocol BundlesServicing: Sendable {
 
 enum BundlesServiceError: ServiceError, Sendable {
     case unableToExtractBundleIdentifier
+    case unsupportedMacOSBundle
+    case macOSSystemTargetNotAllowed
 
     // MARK: Computed Properties
 
@@ -26,6 +28,10 @@ enum BundlesServiceError: ServiceError, Sendable {
         switch self {
         case .unableToExtractBundleIdentifier:
             localized("Bundles.Error.UnableToExtractBundleIdentifier")
+        case .unsupportedMacOSBundle:
+            localized("Bundles.Error.UnsupportedMacOSBundle")
+        case .macOSSystemTargetNotAllowed:
+            localized("Bundles.Error.MacOSSystemTargetNotAllowed")
         }
     }
 

@@ -43,6 +43,7 @@ final actor QampanionRuntimesManager: QampanionRuntimesManaging {
 
     private let appleRuntimesService: any RuntimesServicing<AppleRuntimesService.Parameters>
     private let androidRuntimesService: any RuntimesServicing<Void>
+    private let macOSRuntimesService: any RuntimesServicing<Void>
 
     private let logger: Logger = Logger(QampanionRuntimesManager.self)
 
@@ -51,9 +52,11 @@ final actor QampanionRuntimesManager: QampanionRuntimesManaging {
     init(
         appleRuntimesService: any RuntimesServicing<AppleRuntimesService.Parameters>,
         androidRuntimesService: any RuntimesServicing<Void>,
+        macOSRuntimesService: any RuntimesServicing<Void>,
     ) {
         self.appleRuntimesService = appleRuntimesService
         self.androidRuntimesService = androidRuntimesService
+        self.macOSRuntimesService = macOSRuntimesService
     }
 
     // MARK: Functions
@@ -71,6 +74,8 @@ final actor QampanionRuntimesManager: QampanionRuntimesManaging {
                     }
                 case .android:
                     try await androidRuntimesService.loadRuntimes()
+                case .macos:
+                    try await macOSRuntimesService.loadRuntimes()
                 }
 
             logger.info("Loaded \(runtimes.count) runtimes for \(operatingSystem.rawValue)")
@@ -93,6 +98,8 @@ final actor QampanionRuntimesManager: QampanionRuntimesManaging {
                 try await appleRuntimesService.installRuntime(with: .watchos)
             case .android:
                 try await androidRuntimesService.installRuntime(with: ())
+            case .macos:
+                try await macOSRuntimesService.installRuntime(with: ())
             }
 
             logger.info("Runtime installed successfully for \(operatingSystem.rawValue)")

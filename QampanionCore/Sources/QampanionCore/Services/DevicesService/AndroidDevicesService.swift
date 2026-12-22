@@ -201,6 +201,7 @@ struct AndroidDevicesService: DevicesServicing {
         let serial = try await loadSerial(for: device)
         let devicePath = "/sdcard/tmp_\(snapshotID).png"
         let snapshotURL = directoryProvider.cacheDirectoryURL.appendingPathComponent("\(snapshotID).png")
+        defer { try? FileManager.default.removeItem(at: snapshotURL) }
 
         try await processService.perform(.adb, with: ["-s", serial, "shell", "screencap", "-p", devicePath])
         try await processService.perform(.adb, with: ["-s", serial, "pull", devicePath, snapshotURL.path()])
@@ -218,8 +219,6 @@ struct AndroidDevicesService: DevicesServicing {
         guard let resizedImageData = resizedCGImage.data else {
             throw DevicesServiceError.loadScreenshotImageFailed
         }
-
-        try FileManager.default.removeItem(at: snapshotURL)
 
         return SnapshotData(
             data: resizedImageData,
@@ -273,8 +272,11 @@ struct AndroidDevicesService: DevicesServicing {
             arguments = ["-s", serial, "shell", "input", "swipe", "\(from.x)", "\(from.y)", "\(to.x)", "\(to.y)"]
         case let .type(string):
             let resolvedString = string.substituting(environments: environments)
-            let escapedString = resolvedString.replacingOccurrences(of: " ", with: "%s")
-            arguments = ["-s", serial, "shell", "input", "text", escapedString]
+            // The device shell parses the arguments again, so the text goes in single quotes
+            let escapedString = resolvedString
+                .replacingOccurrences(of: " ", with: "%s")
+                .replacingOccurrences(of: "'", with: "'\\''")
+            arguments = ["-s", serial, "shell", "input", "text", "'\(escapedString)'"]
         case let .wait(duration):
             try await Task.sleep(for: .seconds(duration.seconds))
             return

@@ -8,6 +8,11 @@
 import SwiftUI
 
 enum SnapshotVisualEditorModels {
+    struct Content: Sendable {
+        let image: Image
+        let sheetWidth: CGFloat
+    }
+
     enum ConfigurableItem: Hashable, Identifiable {
         case action(ActionViewModel)
         case excludedZone(ExcludedZoneViewModel)

@@ -25,13 +25,10 @@ struct DependenciesSettingsFactory: SceneFactory {
         @InjectDependency
         var coreSystemUtilitiesManager: QampanionSystemUtilitiesManaging
         @InjectDependency
-        var coreDevicesManager: QampanionDevicesManaging
-        @InjectDependency
         var analyticsService: AnalyticsServicing
 
         let presenter = DependenciesSettingsPresenter(
             coreSystemUtilitiesManager: coreSystemUtilitiesManager,
-            coreDevicesManager: coreDevicesManager,
             analyticsService: analyticsService,
         )
 

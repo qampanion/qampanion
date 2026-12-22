@@ -26,8 +26,6 @@ struct StepDetailsFactory: SceneFactory {
         @InjectDependency
         var excludedZoneProvider: ExcludedZoneProviding
         @InjectDependency
-        var deviceManager: QampanionDevicesManaging
-        @InjectDependency
         var analyticsService: AnalyticsServicing
 
         let presenter = StepDetailsPresenter(
@@ -36,7 +34,6 @@ struct StepDetailsFactory: SceneFactory {
             stepProvider: stepProvider,
             actionProvider: actionProvider,
             excludedZoneProvider: excludedZoneProvider,
-            deviceManager: deviceManager,
             analyticsService: analyticsService,
         )
 

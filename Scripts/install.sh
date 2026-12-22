@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install Qampanion for AI agents.
-# Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both
+# Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|macos|all
 set -eu
 
 APPCAST_URL="https://github.com/qampanion/qampanion/releases/latest/download/appcast.xml"
@@ -31,7 +31,7 @@ cleanup() {
 trap cleanup EXIT
 
 usage() {
-    echo "Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|both" >&2
+    echo "Usage: curl -fsSL https://raw.githubusercontent.com/qampanion/qampanion/main/Scripts/install.sh | sh -s -- --platform ios|android|macos|all" >&2
 }
 
 platform=""
@@ -39,7 +39,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --platform)
             if [ $# -lt 2 ]; then
-                echo "Error: --platform needs a value (ios, android, or both)." >&2
+                echo "Error: --platform needs a value (ios, android, macos, or all)." >&2
                 usage
                 exit 1
             fi
@@ -65,11 +65,14 @@ case "$platform" in
     android)
         platforms_label="android"
         ;;
-    both)
+    macos)
+        platforms_label="macos"
+        ;;
+    all)
         platforms_label="ios, android"
         ;;
     *)
-        echo "Error: --platform is required and must be ios, android, or both." >&2
+        echo "Error: --platform is required and must be ios, android, macos, or all." >&2
         usage
         exit 1
         ;;
@@ -142,22 +145,18 @@ echo "==> Installing the skill for AI agents"
 
 step="installing dependencies"
 echo "==> Installing dependencies"
-case "$platform" in
-    ios)
-        "$BIN_DIR/qampanion" install-dependencies --platform apple
-        "$BIN_DIR/qampanion" install-runtime --os ios
-        ;;
-    android)
-        "$BIN_DIR/qampanion" install-dependencies --platform android
-        "$BIN_DIR/qampanion" install-runtime --os android
-        ;;
-    both)
-        "$BIN_DIR/qampanion" install-dependencies --platform apple
-        "$BIN_DIR/qampanion" install-runtime --os ios
-        "$BIN_DIR/qampanion" install-dependencies --platform android
-        "$BIN_DIR/qampanion" install-runtime --os android
-        ;;
-esac
+if [ "$platform" = "ios" ] || [ "$platform" = "all" ]; then
+    "$BIN_DIR/qampanion" install-dependencies --platform apple
+    "$BIN_DIR/qampanion" install-runtime --os ios
+fi
+if [ "$platform" = "android" ] || [ "$platform" = "all" ]; then
+    "$BIN_DIR/qampanion" install-dependencies --platform android
+    "$BIN_DIR/qampanion" install-runtime --os android
+fi
+if [ "$platform" = "macos" ] || [ "$platform" = "all" ]; then
+    # Shows the macOS permission prompts. macOS has no runtime to install.
+    "$BIN_DIR/qampanion" install-dependencies --platform macos
+fi
 
 echo
 echo "Qampanion and dependencies are installed successfully."
@@ -167,5 +166,20 @@ echo "1. Add the MCP server (stdio): /Applications/Qampanion.app/Contents/MacOS/
 echo "   If the MCP tools are not available after that, ask the user to restart the agent session."
 echo "2. Load the Qampanion skill."
 echo "3. Call check_dependencies. Make sure the selected platforms are healthy."
-echo "4. Create a device for each selected platform: $platforms_label."
+if [ "$platform" = "macos" ] || [ "$platform" = "all" ]; then
+    echo "   If a macOS permission is missing, ask the user to allow it in System Settings > Privacy & Security."
+    echo "   After the user allows Screen Recording, ask the user to restart the app that ran this script."
+fi
+case "$platform" in
+    macos)
+        echo "4. Use the device This Mac (ID this-mac). Do not create a device."
+        ;;
+    all)
+        echo "4. Create a device for each of these platforms: $platforms_label."
+        echo "   For macOS, use the device This Mac (ID this-mac). Do not create a macOS device."
+        ;;
+    *)
+        echo "4. Create a device for each selected platform: $platforms_label."
+        ;;
+esac
 echo "5. Tell the user which devices are ready."

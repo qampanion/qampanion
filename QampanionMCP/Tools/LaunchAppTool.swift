@@ -23,6 +23,7 @@ struct LaunchAppTool: MCPTool {
             name: "launch_app",
             description: "Install and launch an application on a device. Boots a virtual device if needed. "
                 + "Optionally uninstalls the app first (reinstall mode). "
+                + "On This Mac, reinstall mode only quits the app and does not reset its data. "
                 + "Use it when you want to start the app and control the device yourself, for example to explore "
                 + "the screens with get_ui_hierarchy and perform_action. "
                 + "Do not call it before run_test_case or run_test_plan: they boot the device, "

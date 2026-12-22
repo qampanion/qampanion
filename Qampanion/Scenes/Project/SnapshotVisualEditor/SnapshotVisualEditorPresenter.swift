@@ -9,7 +9,7 @@ import QampanionCore
 import SwiftUI
 
 protocol SnapshotVisualEditorPresenting: Sendable {
-    func loadSnapshot() async throws(SnapshotVisualEditorError) -> Image?
+    func loadSnapshot() async throws(SnapshotVisualEditorError) -> SnapshotVisualEditorModels.Content?
 
     func getConvertedLocalActionPosition(from actionPosition: CGPoint, in screenSize: CGSize) -> CGPoint
     func getConvertedTargetActionData(
@@ -77,7 +77,7 @@ struct SnapshotVisualEditorPresenter: SnapshotVisualEditorPresenting {
 
     // MARK: Functions
 
-    func loadSnapshot() async throws(SnapshotVisualEditorError) -> Image? {
+    func loadSnapshot() async throws(SnapshotVisualEditorError) -> SnapshotVisualEditorModels.Content? {
         do {
             let stepDetails = try await stepDetails
 
@@ -91,9 +91,14 @@ struct SnapshotVisualEditorPresenter: SnapshotVisualEditorPresenting {
 
             snapshotSize = metadata.size
 
-            return snapshotImage.map {
-                Image(nsImage: $0)
+            guard let snapshotImage else {
+                return nil
             }
+
+            return SnapshotVisualEditorModels.Content(
+                image: Image(nsImage: snapshotImage),
+                sheetWidth: metadata.size.width > metadata.size.height ? 720 : 280,
+            )
         } catch let error as LocalizedError {
             throw SnapshotVisualEditorError.loadingFailed(error)
         } catch {

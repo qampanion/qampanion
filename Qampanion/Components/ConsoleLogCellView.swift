@@ -37,7 +37,10 @@ struct ConsoleLogCellView: View {
                 .foregroundStyle(.textSecondary)
                 .textSelection(.enabled)
         }
-        .listRowBackground(viewModel.color.opacity(0.05))
+        .padding(.horizontal, 8)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(viewModel.color.opacity(0.05))
     }
 }
 

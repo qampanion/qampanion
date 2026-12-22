@@ -4,7 +4,7 @@
 
 **Test what your users see.**
 
-Qampanion creates and runs regression and E2E tests for iOS and Android apps.
+Qampanion creates and runs regression and E2E tests for iOS, Android and macOS apps.
 
 ![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)
 ![macOS 26](https://img.shields.io/badge/macOS-26-black)
@@ -13,7 +13,7 @@ Qampanion creates and runs regression and E2E tests for iOS and Android apps.
 
 ## What is Qampanion
 
-Qampanion is a macOS app for regression and E2E tests of iOS and Android apps.
+Qampanion is a macOS app for regression and E2E tests of iOS, Android and macOS apps.
 
 - Visual editor: you add test cases, steps, and actions in the app.
 - AI agent: you can use the CLI, the MCP server, and the skill.
@@ -23,7 +23,7 @@ You do not write test code for a normal step, and you do not set up a server. Qa
 
 ## Why Qampanion
 
-Many tools for mobile testing ask you to write code, run servers, or rent a device farm. That is a lot of work before the first test.
+Many tools for app testing ask you to write code, run servers, or rent a device farm. That is a lot of work before the first test.
 
 Qampanion is a companion for your tests. A user sees pixels, not element IDs, so Qampanion checks what the screen shows. You build tests in a visual editor on your Mac. An AI agent can write and run them for you, and you can open the app at any time to see the whole project and change it. Anyone on your team can automate regression tests for the whole app.
 
@@ -43,12 +43,12 @@ The app updates itself. To upgrade it with Homebrew, run `brew upgrade --cask --
 
 You need a Mac with Apple Silicon and macOS 26 or later.
 
-Install the testing tools in the app, or run `qampanion install-dependencies --platform apple` or `qampanion install-dependencies --platform android`.
+Install the testing tools in the app, or run `qampanion install-dependencies --platform apple` or `qampanion install-dependencies --platform android`. macOS apps need no testing tools, only [permissions](#test-macos-apps).
 
 ## Quick start
 
 1. Install Qampanion and open the app.
-2. Install the testing tools, add a device, and import your .app or .apk.
+2. Install the testing tools, add a device, and import your .app or .apk. For a macOS app, select the **This Mac** device.
 3. Create a test case, add steps, and click Launch.
 
 A full run removes the old build, installs it again, and runs every step. Read the [documentation](https://qampanion.com/docs/) for the full steps.
@@ -56,7 +56,8 @@ A full run removes the old build, installs it again, and runs every step. Read t
 ## Features
 
 - Test iOS and Android apps on simulators, emulators, and physical devices.
-- Organize test cases, steps, and actions in projects that support both platforms.
+- Test macOS apps on your Mac.
+- Organize test cases, steps, and actions in projects that support all three platforms.
 - Use default, linked, network request, and script steps with tap, tap element, long press, long press element, swipe, type, wait, assert visible, and assert not visible actions. Element actions find a UI element by its ID or text.
 - Compare expected and actual screenshots before actions when a step has an expected screenshot.
 - Set comparison thresholds and excluded zones for one step or a whole test case.
@@ -64,6 +65,18 @@ A full run removes the old build, installs it again, and runs every step. Read t
 - Run test plans and save test reports on your Mac.
 - Debug one step without reinstalling the app.
 - Create and run tests with the CLI, MCP server, or AI skill.
+
+## Test macOS apps
+
+The **This Mac** device (ID `this-mac`) runs your macOS app on the Mac that you use.
+
+1. Allow Screen Recording and Accessibility in System Settings > Privacy & Security. To request them from a terminal, run `qampanion install-dependencies --platform macos`.
+2. Check the permissions with `qampanion check-dependencies`.
+
+- macOS gives the permissions to the app that starts the test: Qampanion, your terminal, or your AI agent's app.
+- A test uses your mouse and keyboard. Do not use them while the test runs.
+- Qampanion resizes the app window to 1200×700 points when possible.
+- A local .app runs from its own folder. Qampanion does not copy it.
 
 ## CLI
 

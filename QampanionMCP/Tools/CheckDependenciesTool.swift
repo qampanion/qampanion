@@ -20,13 +20,18 @@ struct CheckDependenciesTool: MCPTool {
     var tool: Tool {
         Tool(
             name: "check_dependencies",
-            description: "Check Apple tools (Xcode, axe) and Android tools (JDK, Android SDK). "
+            description: "Check Apple tools (Xcode, axe), Android tools (JDK, Android SDK) and macOS permissions "
+                + "(screenRecording, accessibility) for This Mac. "
                 + "The JSON has `isHealthy`, `toolsDirectory`, `platforms`, and `installation`. "
                 + "Each utility has `type`, `version`, and `isInstalled`. "
-                + "Without `platform`, top-level `isHealthy` is true when either platform is ready. "
+                + "Without `platform`, top-level `isHealthy` is true when any platform is ready. "
                 + "With `platform`, it shows that platform's health. "
                 + "Read `platforms[].isHealthy` for the platform you need. "
-                + "A missing utility has `version: null`. `installation` is null when no installation was started. "
+                + "A missing utility or permission has `version: null`. "
+                + "A granted permission has `version: \"granted\"`. "
+                + "To grant missing macOS permissions, the user allows Screen Recording and Accessibility "
+                + "for the app that runs this server, in System Settings > Privacy & Security. "
+                + "`installation` is null when no installation was started. "
                 + "Install dependencies and runtimes only through QampanionCLI in a terminal.",
             inputSchema: .object([
                 "type": .string("object"),

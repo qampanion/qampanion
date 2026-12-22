@@ -23,12 +23,6 @@ struct ProjectFactory: SceneFactory {
         @InjectDependency
         var testCaseProvider: TestCaseProviding
         @InjectDependency
-        var testPlanProvider: TestPlanProviding
-        @InjectDependency
-        var stepProvider: StepProviding
-        @InjectDependency
-        var testResultProvider: TestResultProviding
-        @InjectDependency
         var coreProjectManager: QampanionProjectManaging
         @InjectDependency
         var coreDevicesManager: QampanionDevicesManaging
@@ -56,9 +50,6 @@ struct ProjectFactory: SceneFactory {
         let presenter = ProjectPresenter(
             projectProvider: projectProvider,
             testCaseProvider: testCaseProvider,
-            testPlanProvider: testPlanProvider,
-            stepProvider: stepProvider,
-            testResultProvider: testResultProvider,
             logsProvider: logsProvider,
             coreProjectManager: coreProjectManager,
             coreDevicesManager: coreDevicesManager,

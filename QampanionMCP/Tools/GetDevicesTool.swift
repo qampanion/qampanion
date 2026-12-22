@@ -21,8 +21,9 @@ struct GetDevicesTool: MCPTool {
             name: "get_devices",
             description: """
             Get list of available devices. Each device has a kind: virtual (simulator or emulator) or physical \
-            (connected iOS or Android device). A physical device with status `shutdown` is not ready. The user must \
-            unlock it or allow USB debugging. Boot and shutdown are unavailable for physical devices.
+            (This Mac, or a connected iOS or Android device). A physical device with status `shutdown` is not ready. \
+            The user must unlock the iOS or Android device or allow USB debugging. For This Mac, the user must grant \
+            the missing macOS permissions. Boot and shutdown are unavailable for physical devices.
             """,
             inputSchema: .object([
                 "type": .string("object"),
@@ -30,7 +31,7 @@ struct GetDevicesTool: MCPTool {
                     Arguments.operatingSystem.rawValue: .object([
                         "type": .string("string"),
                         "description": .string("Filter by operating system"),
-                        "enum": .array([.string("ios"), .string("android")]),
+                        "enum": .array([.string("ios"), .string("android"), .string("macos")]),
                     ])
                 ]),
             ]),

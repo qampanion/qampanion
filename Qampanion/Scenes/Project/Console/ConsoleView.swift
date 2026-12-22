@@ -5,6 +5,7 @@
 //  Created by Aleksey Pleshkov on 09.12.2026.
 //
 
+import Combine
 import SwiftUI
 
 struct ConsoleView: View {
@@ -17,6 +18,8 @@ struct ConsoleView: View {
     private var isPresented: Bool = false
     @State
     private var isDevicePreviewPresented: Bool = false
+    @State
+    private var isDevicePreviewAvailable: Bool = true
     @State
     private var searchText: String = ""
 
@@ -41,6 +44,9 @@ struct ConsoleView: View {
         .frame(minWidth: 0, minHeight: isPresented ? 200 : 32)
         .frame(maxWidth: .infinity, maxHeight: isPresented ? .infinity : 32)
         .background(Color.background)
+        .onChangeAsync(of: selectedDeviceID.wrappedValue, initial: true) { _ in
+            await requestToCheckDevicePreview()
+        }
         .onReceive(timer) { _ in
             await requestToLoadLogs()
         }
@@ -83,17 +89,19 @@ private extension ConsoleView {
                 logsStatsView(viewModel.stats)
             }
 
-            Button {
-                isDevicePreviewPresented.toggle()
-            } label: {
-                Image(systemName: SFSymbol.devicePhone.name)
-                    .font(.body)
-                    .foregroundStyle(.textSecondary)
-            }
-            .buttonStyle(.borderless)
-            .popover(isPresented: $isDevicePreviewPresented) {
-                DevicePreviewFactory.build(with: DevicePreviewFactory.Context(deviceID: selectedDeviceID))
-                    .frame(width: 320, height: 500)
+            if isDevicePreviewAvailable {
+                Button {
+                    isDevicePreviewPresented.toggle()
+                } label: {
+                    Image(systemName: SFSymbol.devicePhone.name)
+                        .font(.body)
+                        .foregroundStyle(.textSecondary)
+                }
+                .buttonStyle(.borderless)
+                .popover(isPresented: $isDevicePreviewPresented) {
+                    DevicePreviewFactory.build(with: DevicePreviewFactory.Context(deviceID: selectedDeviceID))
+                        .frame(width: 320, height: 500)
+                }
             }
 
             Button {
@@ -175,25 +183,21 @@ private extension ConsoleView {
         }
     }
 
-    @ViewBuilder
+    /// Uses a lazy stack, because a `List` on macOS estimates the row height and stops short of the last log.
     func consoleListView(_ logs: [ConsoleLogCellView.ViewModel]) -> some View {
-        ScrollViewReader { proxy in
-            List(logs, id: \.id) { item in
-                ConsoleLogCellView(viewModel: item)
-                    .equatable()
-                    .id(item.id)
-            }
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .background(Color.background)
-            .onChange(of: logs) { _, _ in
-                if let lastLog = logs.last {
-                    withAnimation(.easeInOut(duration: 0.3)) {
-                        proxy.scrollTo(lastLog.id, anchor: .bottom)
-                    }
+        ScrollView {
+            LazyVStack(spacing: 0) {
+                ForEach(logs) { item in
+                    ConsoleLogCellView(viewModel: item)
+                        .equatable()
+
+                    Divider()
                 }
             }
         }
+        .defaultScrollAnchor(.bottom, for: .initialOffset)
+        .defaultScrollAnchor(.bottom, for: .sizeChanges)
+        .background(Color.background)
     }
 
     @ViewBuilder
@@ -248,5 +252,9 @@ private extension ConsoleView {
 
     func requestToCopyLogs() async {
         await presenter.copyLogs()
+    }
+
+    func requestToCheckDevicePreview() async {
+        isDevicePreviewAvailable = await presenter.isDevicePreviewAvailable(deviceID: selectedDeviceID.wrappedValue)
     }
 }

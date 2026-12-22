@@ -27,7 +27,7 @@ enum Environments {
     }
 
     enum ContentVersions {
-        static let skill = "v1.2.0"
+        static let skill = "v1.3.0"
         static let demo = "v1.0.0"
     }
 

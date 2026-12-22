@@ -66,9 +66,7 @@ struct UpdateStepCommand: AsyncParsableCommand {
 
         let output = try updateStep(in: &testCase)
 
-        project.testCases[testCaseID.uuidString] = testCase
-
-        try await projectManager.update(project, at: url)
+        try await project.save(testCase: testCase, using: projectManager, at: url)
 
         if jsonArguments.isJSON {
             console.info(try output.jsonString())

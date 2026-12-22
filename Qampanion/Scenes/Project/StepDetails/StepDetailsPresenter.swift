@@ -36,7 +36,6 @@ actor StepDetailsPresenter: StepDetailsPresenting {
     private let stepProvider: StepProviding
     private let actionProvider: ActionProviding
     private let excludedZoneProvider: ExcludedZoneProviding
-    private let deviceManager: QampanionDevicesManaging
     private let analyticsService: AnalyticsServicing
 
     private let logger: Logger = Logger(StepDetailsPresenter.self)
@@ -63,7 +62,6 @@ actor StepDetailsPresenter: StepDetailsPresenting {
         stepProvider: StepProviding,
         actionProvider: ActionProviding,
         excludedZoneProvider: ExcludedZoneProviding,
-        deviceManager: QampanionDevicesManaging,
         analyticsService: AnalyticsServicing,
     ) {
         self.testCaseID = testCaseID
@@ -71,7 +69,6 @@ actor StepDetailsPresenter: StepDetailsPresenting {
         self.stepProvider = stepProvider
         self.actionProvider = actionProvider
         self.excludedZoneProvider = excludedZoneProvider
-        self.deviceManager = deviceManager
         self.analyticsService = analyticsService
     }
 

@@ -17,6 +17,8 @@ extension QampanionSystemUtilitiesManaging {
             return health.utilities.filter { $0.type == .xcode && !$0.isInstalled }
         case .android:
             return health.utilities.filter { $0.type.platform == .android && !$0.isInstalled }
+        case .macos:
+            return []
         }
     }
 

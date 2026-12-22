@@ -20,8 +20,10 @@ struct TestCaseExecutionWorkerHarness {
     let dataStore: QampanionDataStore
     let appleDevicesService: MockDevicesServicing
     let androidDevicesService: MockDevicesServicing
+    let macOSDevicesService: MockDevicesServicing
     let appleBundlesService: MockBundlesServicing
     let androidBundlesService: MockBundlesServicing
+    let macOSBundlesService: MockBundlesServicing
     let snapshotsService: MockSnapshotsServicing
     let snapshotsStorageService: MockSnapshotsStorageServicing
     let testResultsStorageService: MockTestResultsStorageServicing
@@ -42,8 +44,10 @@ struct TestCaseExecutionWorkerHarness {
         let dataStore = QampanionDataStore()
         let appleDevicesService = MockDevicesServicing()
         let androidDevicesService = MockDevicesServicing()
+        let macOSDevicesService = MockDevicesServicing()
         let appleBundlesService = MockBundlesServicing()
         let androidBundlesService = MockBundlesServicing()
+        let macOSBundlesService = MockBundlesServicing()
         let snapshotsService = MockSnapshotsServicing()
         let snapshotsStorageService = MockSnapshotsStorageServicing()
         let testResultsStorageService = MockTestResultsStorageServicing()
@@ -54,10 +58,13 @@ struct TestCaseExecutionWorkerHarness {
         given(testResultsStorageService).prepare(testCaseID: .any).willReturn()
         given(appleDevicesService).loadStatus(for: .any).willReturn(deviceStatus)
         given(androidDevicesService).loadStatus(for: .any).willReturn(deviceStatus)
+        given(macOSDevicesService).loadStatus(for: .any).willReturn(deviceStatus)
         given(appleDevicesService).boot(.any).willReturn()
         given(androidDevicesService).boot(.any).willReturn()
+        given(macOSDevicesService).boot(.any).willReturn()
         given(appleDevicesService).loadUIHierarchy(from: .any).willReturn([TestFixtures.uiElement()])
         given(androidDevicesService).loadUIHierarchy(from: .any).willReturn([TestFixtures.uiElement()])
+        given(macOSDevicesService).loadUIHierarchy(from: .any).willReturn([TestFixtures.uiElement()])
         given(aiTokenProvider).token(for: .any).willReturn(aiToken)
 
         await dataStore.setActiveProject(TestFixtures.project(), url: Self.projectURL)
@@ -67,8 +74,10 @@ struct TestCaseExecutionWorkerHarness {
             dataStore: dataStore,
             appleDevicesService: appleDevicesService,
             androidDevicesService: androidDevicesService,
+            macOSDevicesService: macOSDevicesService,
             appleBundlesService: appleBundlesService,
             androidBundlesService: androidBundlesService,
+            macOSBundlesService: macOSBundlesService,
             snapshotsService: snapshotsService,
             snapshotsStorageService: snapshotsStorageService,
             testResultsStorageService: testResultsStorageService,
@@ -98,6 +107,7 @@ struct TestCaseExecutionWorkerHarness {
     func stubActionPerformance() {
         given(appleDevicesService).perform(.any, device: .any, environments: .any).willReturn()
         given(androidDevicesService).perform(.any, device: .any, environments: .any).willReturn()
+        given(macOSDevicesService).perform(.any, device: .any, environments: .any).willReturn()
     }
 
     func stubBundleLifecycle() {
@@ -107,6 +117,9 @@ struct TestCaseExecutionWorkerHarness {
         given(androidBundlesService).uninstall(.any, on: .any).willReturn()
         given(androidBundlesService).install(.any, on: .any).willReturn()
         given(androidBundlesService).launch(.any, on: .any).willReturn()
+        given(macOSBundlesService).uninstall(.any, on: .any).willReturn()
+        given(macOSBundlesService).install(.any, on: .any).willReturn()
+        given(macOSBundlesService).launch(.any, on: .any).willReturn()
     }
 
     func makeWorker(selfHealingService: SelfHealingServicing) -> TestCaseExecutionWorker {
@@ -114,8 +127,10 @@ struct TestCaseExecutionWorkerHarness {
             dataStore: dataStore,
             appleDevicesService: appleDevicesService,
             androidDevicesService: androidDevicesService,
+            macOSDevicesService: macOSDevicesService,
             appleBundlesService: appleBundlesService,
             androidBundlesService: androidBundlesService,
+            macOSBundlesService: macOSBundlesService,
             snapshotsService: snapshotsService,
             snapshotsStorageService: snapshotsStorageService,
             testResultsStorageService: testResultsStorageService,

@@ -2078,6 +2078,46 @@
         }
       }
     },
+    "Scene.DevicesSettings.Permission.Granted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Granted"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Permission.NotGranted" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not granted"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Permission.GrantButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grant"
+          }
+        }
+      }
+    },
+    "Scene.DevicesSettings.Permission.OpenSettingsButton" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
     "Scene.DevicesSettings.PhysicalDevicesSection" : {
       "localizations" : {
         "en" : {

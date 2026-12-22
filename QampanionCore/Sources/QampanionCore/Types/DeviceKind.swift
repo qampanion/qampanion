@@ -20,6 +20,7 @@ public enum DeviceKind: String, Codable, CaseIterable, Sendable {
             switch operatingSystem {
             case .ios, .watchos: "\(operatingSystem.displayName) Simulator"
             case .android: "\(operatingSystem.displayName) Emulator"
+            case .macos: operatingSystem.displayName
             }
         case .physical:
             "\(operatingSystem.displayName) Device"

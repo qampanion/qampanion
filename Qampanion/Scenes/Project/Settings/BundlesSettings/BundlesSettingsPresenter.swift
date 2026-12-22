@@ -19,7 +19,6 @@ struct BundlesSettingsPresenter: BundlesSettingsPresenting {
     // MARK: Properties
 
     private let coreBundlesManager: QampanionBundlesManaging
-    private let projectProvider: ProjectProviding
     private let analyticsService: AnalyticsServicing
 
     @StorageWrapper
@@ -39,12 +38,10 @@ struct BundlesSettingsPresenter: BundlesSettingsPresenting {
 
     init(
         coreBundlesManager: QampanionBundlesManaging,
-        projectProvider: ProjectProviding,
         analyticsService: AnalyticsServicing,
         bundles: StorageWrapper<[AppBundle]>,
     ) {
         self.coreBundlesManager = coreBundlesManager
-        self.projectProvider = projectProvider
         self.analyticsService = analyticsService
         self._bundles = bundles
     }

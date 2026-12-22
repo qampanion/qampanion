@@ -348,45 +348,61 @@ struct TestCaseExecutionWorkerStepsTests {
     }
 
     @Test(
-        "Should mark the step and the action failed, rethrow and not run later actions when an action throws",
+        "Should return a failed result and not run later actions and steps when an action throws",
         .timeLimit(.minutes(1)),
     )
-    func performStopsStepAndRethrowsWhenActionFails() async throws {
+    func performReturnsFailedResultWhenActionFails() async throws {
         // given
         let harness = await makeSUT()
         let device = TestFixtures.device()
         let firstAction = TestFixtures.action(description: "Failing action")
         let secondAction = TestFixtures.action(description: "Later action")
         let step = TestFixtures.step(actions: [firstAction, secondAction])
-        let testCase = TestFixtures.testCase(steps: [.default(step)])
-        let recorder = TestResultRecorder()
+        let nextStep = TestFixtures.step(description: "Next step")
+        let testCase = TestFixtures.testCase(steps: [.default(step), .default(nextStep)])
         given(harness.appleDevicesService).perform(.value(firstAction), device: .any, environments: .any)
             .willThrow(DevicesServiceError.deviceNotFound)
 
         // when
-        await #expect {
-            try await harness.sut.perform(
-                testCase,
-                on: device,
-                bundle: nil,
-                with: TestFixtures.projectParameters(),
-                handler: { await recorder.record($0) },
-            )
-        } throws: { error in
-            guard case DevicesServiceError.deviceNotFound = error else { return false }
-            return true
-        }
+        let result = try await harness.sut.perform(
+            testCase,
+            on: device,
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { _ in },
+        )
 
         // then
-        let updates = await recorder.results
-        let lastUpdate = try #require(updates.last)
         let expectedReason = TestFailureReason.actionExecutionFailed(
             DevicesServiceError.deviceNotFound.localizedDescription
         )
-        #expect(lastUpdate.stepsStatuses[step.id] == .failed(expectedReason))
-        #expect(lastUpdate.actionsStatuses[firstAction.id] == .failed(expectedReason))
-        #expect(lastUpdate.actionsStatuses[secondAction.id] == nil)
+        #expect(result.status == .failed(expectedReason))
+        #expect(result.stepsStatuses[step.id] == .failed(expectedReason))
+        #expect(result.stepsStatuses[nextStep.id] == nil)
+        #expect(result.actionsStatuses[firstAction.id] == .failed(expectedReason))
+        #expect(result.actionsStatuses[secondAction.id] == nil)
         verify(harness.appleDevicesService).perform(.any, device: .any, environments: .any).called(.once)
+    }
+
+    @Test("Should throw CancellationError when an action is cancelled", .timeLimit(.minutes(1)))
+    func performRethrowsCancellationOfAction() async throws {
+        // given
+        let harness = await makeSUT()
+        let step = TestFixtures.step(actions: [TestFixtures.action()])
+        let testCase = TestFixtures.testCase(steps: [.default(step)])
+        given(harness.appleDevicesService).perform(.any, device: .any, environments: .any)
+            .willThrow(CancellationError())
+
+        // when
+        await #expect(throws: CancellationError.self) {
+            try await harness.sut.perform(
+                testCase,
+                on: TestFixtures.device(),
+                bundle: nil,
+                with: TestFixtures.projectParameters(),
+                handler: { _ in },
+            )
+        }
     }
 
     @Test(

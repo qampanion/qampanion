@@ -24,8 +24,6 @@ struct RootListFactory: SceneFactory {
 
     static func build(with context: Context) -> some View {
         @InjectDependency
-        var projectProvider: ProjectProviding
-        @InjectDependency
         var testCaseProvider: TestCaseProviding
         @InjectDependency
         var testPlanProvider: TestPlanProviding
@@ -36,7 +34,6 @@ struct RootListFactory: SceneFactory {
 
         RootListView(
             presenter: RootListPresenter(
-                projectProvider: projectProvider,
                 testCaseProvider: testCaseProvider,
                 testPlanProvider: testPlanProvider,
                 testResultProvider: testResultProvider,

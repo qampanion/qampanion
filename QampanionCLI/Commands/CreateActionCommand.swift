@@ -56,9 +56,7 @@ struct CreateActionCommand: AsyncParsableCommand {
 
         step.actions.append(action)
         testCase.steps[stepIndex] = .default(step)
-        project.testCases[testCaseID.uuidString] = testCase
-
-        try await projectManager.update(project, at: url)
+        try await project.save(testCase: testCase, using: projectManager, at: url)
 
         try console.output(action, arguments: jsonArguments) {
             "\(action.id) | \(action.description) | \(action.type.description)"

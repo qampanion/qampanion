@@ -79,9 +79,7 @@ struct CreateComparisonParameterCommand: AsyncParsableCommand {
 
         step.expectedResponseParameters.append(parameter)
         testCase.steps[stepIndex] = .networkRequest(step)
-        project.testCases[testCaseID.uuidString] = testCase
-
-        try await projectManager.update(project, at: url)
+        try await project.save(testCase: testCase, using: projectManager, at: url)
 
         try console.output(parameter, arguments: jsonArguments) {
             "\(parameter.id) | \(parameter.key) | \(comparisonType.rawValue)"
