@@ -22,6 +22,7 @@ How to write entries:
 - Adds the `macos` platform to the install script for AI agents.
 
 ### Changed
+- Changes the skill for AI agents to version 1.3.0, which covers macOS testing and test design.
 - Changes the `both` value of the install script to `all`, which installs iOS, Android and macOS support.
 - Changes the bundle list to keep a local macOS app in place. Removing it from the list does not delete the app.
 - Changes `perform-action` and the `perform_action` MCP tool to make the project optional.
