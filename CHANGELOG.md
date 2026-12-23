@@ -14,6 +14,11 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.82] - 2026-12-23
+
+### Fixed
+- Fixes the installation of the skill for AI agents, which failed with a checksum error.
+
 ## [0.0.81] - 2026-12-22
 
 ### Added
