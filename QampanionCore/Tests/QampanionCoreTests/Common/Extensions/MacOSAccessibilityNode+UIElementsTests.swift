@@ -260,6 +260,39 @@ struct MacOSAccessibilityNodeUIElementsTests {
         // then
         #expect(point == Point(x: 140, y: 70))
     }
+
+    @Test("Should put the items of an open menu last and drop the items outside the window")
+    func makeUIElementsAddsMenuItemsInsideWindow() {
+        // given
+        var sut = makeWindow(children: [makeNode(role: "AXButton", title: "Edit", frame: insideFrame)])
+        let menu = makeNode(role: "AXMenu", frame: CGRect(x: 110, y: 300, width: 100, height: 100), children: [
+            makeNode(role: "AXMenuItem", title: "Copy", frame: CGRect(x: 110, y: 300, width: 100, height: 50)),
+            makeNode(role: "AXMenuItem", title: "Paste", frame: CGRect(x: 110, y: 350, width: 100, height: 50)),
+        ])
+
+        // when
+        sut.appendMenu(menu)
+
+        // then
+        let elements = sut.makeUIElements(in: windowFrame, scaleFactor: 1)
+        #expect(elements.map(\.type) == ["Window", "Button", "Menu", "MenuItem"])
+        #expect(elements.last?.name == "Copy")
+    }
+
+    @Test("Should not add an open menu when the window already has its items")
+    func appendMenuSkipsMenuInTree() {
+        // given
+        let item = makeNode(role: "AXMenuItem", title: "Rename", frame: insideFrame)
+        let copy = makeNode(role: "AXMenu", frame: .zero, children: [item])
+        var sut = makeWindow(children: [makeNode(role: "AXCell", frame: insideFrame, children: [copy])])
+
+        // when
+        sut.appendMenu(makeNode(role: "AXMenu", frame: insideFrame, children: [item]))
+
+        // then
+        let elements = sut.makeUIElements(in: windowFrame, scaleFactor: 1)
+        #expect(elements.map(\.type) == ["Window", "Cell", "MenuItem"])
+    }
 }
 
 // MARK: - Helpers

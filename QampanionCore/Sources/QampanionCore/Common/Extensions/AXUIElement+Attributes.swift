@@ -70,6 +70,13 @@ extension AXUIElement {
         AXUIElementSetMessagingTimeout(self, seconds)
     }
 
+    /// Returns the deepest element at the point, in global points, and the AX result code.
+    func element(at point: CGPoint) -> (element: AXUIElement?, result: AXError) {
+        var element: AXUIElement?
+        let result = AXUIElementCopyElementAtPosition(self, Float(point.x), Float(point.y), &element)
+        return (element, result)
+    }
+
     /// Returns the window of the application element whose frame matches the frame, else the main window.
     func window(matching frame: CGRect) -> AXUIElement? {
         let windows = value(of: kAXWindowsAttribute, as: [AXUIElement].self) ?? []

@@ -9,6 +9,8 @@ import CoreGraphics
 
 /// Holds the raw accessibility values of one UI element and its children.
 struct MacOSAccessibilityNode: Hashable, Sendable {
+    // MARK: Properties
+
     /// AXRole, for example "AXButton"; an empty string when missing.
     let role: String
     /// AXSubrole or an empty string.
@@ -31,6 +33,26 @@ struct MacOSAccessibilityNode: Hashable, Sendable {
     let placeholder: String
     /// The frame in global points, or `nil` when AXPosition or AXSize is missing.
     let frame: CGRect?
-    /// The child nodes in AX order.
-    let children: [MacOSAccessibilityNode]
+    /// The child nodes in AX order. The open menus of the app are the last children of the window.
+    private(set) var children: [MacOSAccessibilityNode]
+
+    // MARK: Functions
+
+    /// Adds an open menu as the last child. Does nothing when the tree already has the items of the menu,
+    /// for example of the context menu of a list.
+    mutating func appendMenu(_ menu: MacOSAccessibilityNode) {
+        guard !menu.children.contains(where: contains) else {
+            return
+        }
+
+        children.append(menu)
+    }
+}
+
+// MARK: - Private Methods
+
+private extension MacOSAccessibilityNode {
+    func contains(_ node: MacOSAccessibilityNode) -> Bool {
+        children.contains { $0 == node || $0.contains(node) }
+    }
 }

@@ -216,7 +216,10 @@ private extension MacOSDevicesService {
         try ensurePermissions()
 
         return try await performActivated { target in
-            let tree = try await accessibilityService.loadTree(of: target.window)
+            let tree = try await accessibilityService.loadTree(
+                of: target.window,
+                menuWindows: windowService.loadMenuWindows(of: target.processIdentifier),
+            )
 
             if !tree.isComplete {
                 logger.warning("The accessibility tree of \(target.name) is not complete")
