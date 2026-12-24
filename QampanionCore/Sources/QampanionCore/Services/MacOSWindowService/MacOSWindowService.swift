@@ -16,6 +16,8 @@ protocol MacOSWindowServicing: Sendable {
     /// Returns the target window of the process: the focused window, else the main window, else the first
     /// standard window. Returns `nil` when the process has no such window on screen.
     func loadTargetWindow(of processIdentifier: pid_t) async throws -> MacOSWindow?
+    /// Returns the on-screen windows of the open menus of the process.
+    func loadMenuWindows(of processIdentifier: pid_t) -> [MacOSWindow]
     /// Sets the window size, in points. Moves the window into the visible frame of the main display when a part
     /// of it is off screen. Returns the window with its new frame.
     func resize(_ window: MacOSWindow, to size: CGSize) async throws -> MacOSWindow
@@ -59,6 +61,7 @@ struct MacOSWindowService: MacOSWindowServicing {
     private let resizeTimeout: Duration = .seconds(1)
     private let activationTimeout: Duration = .milliseconds(1500)
     private let pollInterval: Duration = .milliseconds(50)
+    private let menuWindowLayer = Int(CGWindowLevelForKey(.popUpMenuWindow))
 
     // MARK: Functions
 
@@ -74,6 +77,10 @@ struct MacOSWindowService: MacOSWindowServicing {
         }
         let largestWindow = windows.max { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
         return matchedWindow ?? largestWindow
+    }
+
+    func loadMenuWindows(of processIdentifier: pid_t) -> [MacOSWindow] {
+        loadScreenWindows(of: processIdentifier, layer: menuWindowLayer)
     }
 
     func resize(_ window: MacOSWindow, to size: CGSize) async throws -> MacOSWindow {
@@ -137,8 +144,8 @@ private extension MacOSWindowService {
         }
     }
 
-    /// Returns the on-screen windows of the process on layer 0, front to back.
-    func loadScreenWindows(of processIdentifier: pid_t) -> [MacOSWindow] {
+    /// Returns the on-screen windows of the process on the layer, front to back. Standard windows are on layer 0.
+    func loadScreenWindows(of processIdentifier: pid_t, layer: Int = 0) -> [MacOSWindow] {
         let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]
         guard let list = CGWindowListCopyWindowInfo(options, kCGNullWindowID) as? [[String: Any]] else {
             return []
@@ -147,7 +154,7 @@ private extension MacOSWindowService {
         return list.compactMap { info -> MacOSWindow? in
             guard
                 info[kCGWindowOwnerPID as String] as? pid_t == processIdentifier,
-                info[kCGWindowLayer as String] as? Int == 0,
+                info[kCGWindowLayer as String] as? Int == layer,
                 let number = info[kCGWindowNumber as String] as? CGWindowID,
                 let boundsInfo = info[kCGWindowBounds as String] as? NSDictionary,
                 let bounds = CGRect(dictionaryRepresentation: boundsInfo)

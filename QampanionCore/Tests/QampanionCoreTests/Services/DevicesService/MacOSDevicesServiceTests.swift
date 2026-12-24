@@ -371,6 +371,24 @@ struct MacOSDevicesServiceTests {
         #expect([elements[1].x, elements[1].y, elements[1].width, elements[1].height] == [100, 100, 100, 40])
     }
 
+    @Test("Should read the open menus of the target app together with the window", .timeLimit(.minutes(1)))
+    func loadUIHierarchyReadsMenuWindows() async throws {
+        // given
+        let harness = Harness()
+        harness.stubTarget()
+        harness.stubTree()
+        harness.stubActivation()
+
+        // when
+        _ = try await harness.sut.loadUIHierarchy(from: harness.device)
+
+        // then
+        verify(harness.windowService).loadMenuWindows(of: .value(100)).called(.once)
+        verify(harness.accessibilityService)
+            .loadTree(of: .value(harness.window), menuWindows: .value([harness.menuWindow]))
+            .called(.once)
+    }
+
     @Test(
         "Should activate the target, check the hit, click once, restore the cursor",
         .timeLimit(.minutes(1)),
@@ -444,7 +462,7 @@ struct MacOSDevicesServiceTests {
         try await harness.sut.perform(action, device: harness.device, environments: [])
 
         // then
-        verify(harness.accessibilityService).loadTree(of: .any).called(2)
+        verify(harness.accessibilityService).loadTree(of: .any, menuWindows: .any).called(2)
     }
 
     @Test("Should throw macOSSystemCallFailed when no read of the tree is complete", .timeLimit(.minutes(1)))
@@ -465,7 +483,7 @@ struct MacOSDevicesServiceTests {
         }
 
         // then
-        verify(harness.accessibilityService).loadTree(of: .any).called(3)
+        verify(harness.accessibilityService).loadTree(of: .any, menuWindows: .any).called(3)
     }
 
     @Test("Should throw elementStillVisible when the element stays in the tree", .timeLimit(.minutes(1)))
@@ -486,7 +504,7 @@ struct MacOSDevicesServiceTests {
         }
 
         // then
-        verify(harness.accessibilityService).loadTree(of: .any).called(3)
+        verify(harness.accessibilityService).loadTree(of: .any, menuWindows: .any).called(3)
     }
 
     @Test("Should resize the target window to 1200x700 before a tap, even without a snapshot step",
@@ -793,6 +811,11 @@ private final class Harness: Sendable {
         processIdentifier: 100,
         frame: CGRect(x: 50, y: 40, width: 800, height: 600),
     )
+    let menuWindow = MacOSWindow(
+        id: 8,
+        processIdentifier: 100,
+        frame: CGRect(x: 150, y: 180, width: 200, height: 100),
+    )
 
     private let recordedEvents = Mutex<[String]>([])
     private let treeReadCount = Mutex(0)
@@ -856,7 +879,8 @@ private final class Harness: Sendable {
     /// Stubs one tree for each read. The last tree repeats.
     func stubTrees(_ trees: [(hasButton: Bool, isComplete: Bool)]) {
         let button = makeNode(role: "AXButton", title: "Login", frame: CGRect(x: 150, y: 140, width: 100, height: 40))
-        given(accessibilityService).loadTree(of: .any).willProduce { [self] _ in
+        given(windowService).loadMenuWindows(of: .any).willReturn([menuWindow])
+        given(accessibilityService).loadTree(of: .any, menuWindows: .any).willProduce { [self] _, _ in
             let readCount = treeReadCount.withLock { count in
                 count += 1
                 return count
