@@ -14,6 +14,11 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.83] - 2026-12-24
+
+### Fixed
+- Fixes the UI hierarchy and element actions on This Mac, which did not find the items of an open menu.
+
 ## [0.0.82] - 2026-12-23
 
 ### Fixed
