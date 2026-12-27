@@ -19,6 +19,7 @@ struct TestCaseExecutionWorkerStepsTests {
     func performRunsStepsAndActionsInOrderAndPasses() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let firstAction = TestFixtures.action(description: "Open menu")
         let secondAction = TestFixtures.action(description: "Tap login")
@@ -307,9 +308,9 @@ struct TestCaseExecutionWorkerStepsTests {
         #expect(result.actionsStatuses[nextAction.id] == .passed)
     }
 
-    @Test("Should fail the step and the run with .internal and rethrow when the stored snapshot cannot be loaded",
+    @Test("Should return a failed result with .internal when the stored snapshot cannot be loaded",
           .timeLimit(.minutes(1)))
-    func performFailsRunAndRethrowsWhenSnapshotLoadFails() async throws {
+    func performReturnsFailedResultWhenSnapshotLoadFails() async throws {
         // given
         let harness = await makeSUT()
         let device = TestFixtures.device()
@@ -327,24 +328,138 @@ struct TestCaseExecutionWorkerStepsTests {
             .willThrow(FileStorageServiceError.fileNotFound)
 
         // when
-        await #expect {
-            try await harness.sut.perform(
-                testCase,
-                on: device,
-                bundle: nil,
-                with: TestFixtures.projectParameters(),
-                handler: { await recorder.record($0) },
-            )
-        } throws: { error in
-            guard case FileStorageServiceError.fileNotFound = error else { return false }
-            return true
-        }
+        let result = try await harness.sut.perform(
+            testCase,
+            on: device,
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { await recorder.record($0) },
+        )
 
         // then
         let updates = await recorder.results
         let expectedReason = TestFailureReason.internal(FileStorageServiceError.fileNotFound.localizedDescription)
+        #expect(result.status == .failed(expectedReason))
         #expect(updates.last?.status == .failed(expectedReason))
         #expect(updates.last?.stepsStatuses[step.id] == .failed(expectedReason))
+    }
+
+    @Test("Should save the screen of a step without a snapshot once before its actions and compare nothing",
+          .timeLimit(.minutes(1)))
+    func performSavesActualSnapshotOfStepWithoutSnapshot() async throws {
+        // given
+        let harness = await makeSUT()
+        let screen = TestFixtures.snapshot(gray: 200)
+        let step = TestFixtures.step(actions: [TestFixtures.action()])
+        let testCase = TestFixtures.testCase(steps: [.default(step)])
+        let events = Mutex<[String]>([])
+        given(harness.appleDevicesService).takeSnapshot(from: .any).willProduce { _ in
+            events.withLock { $0.append("snapshot") }
+            return screen
+        }
+        given(harness.appleDevicesService).perform(.any, device: .any, environments: .any).willProduce { _, _, _ in
+            events.withLock { $0.append("action") }
+        }
+        given(harness.testResultsStorageService).saveSnapshot(.any, at: .any, testCaseID: .any).willReturn()
+
+        // when
+        let result = try await harness.sut.perform(
+            testCase,
+            on: TestFixtures.device(),
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { _ in },
+        )
+
+        // then
+        let path = "actual/\(step.id.uuidString).png"
+        #expect(result.status == .passed)
+        #expect(events.withLock { $0 } == ["snapshot", "action"])
+        #expect(result.stepsRecords[step.id]?.actualPath == path)
+        #expect(result.stepsRecords[step.id]?.expectedPath == nil)
+        verify(harness.testResultsStorageService)
+            .saveSnapshot(.value(screen.data), at: .value(path), testCaseID: .value(testCase.id))
+            .called(.once)
+        verify(harness.snapshotsService).compare(.any, .any, scaleFactor: .any, excludedZones: .any).called(.never)
+    }
+
+    @Test(
+        "Should return a failed result and not run the actions and later steps when a snapshot fails",
+        .timeLimit(.minutes(1)),
+        arguments: [
+            (hasStepSnapshot: true, isSnapshotTaken: true),
+            (hasStepSnapshot: true, isSnapshotTaken: false),
+            (hasStepSnapshot: false, isSnapshotTaken: false),
+        ],
+    )
+    func performReturnsFailedResultWhenSnapshotFails(hasStepSnapshot: Bool, isSnapshotTaken: Bool) async throws {
+        // given
+        let harness = await makeSUT()
+        let snapshot = TestFixtures.snapshot()
+        let step = TestFixtures.step(
+            actions: [TestFixtures.action()],
+            snapshot: hasStepSnapshot ? snapshot.metadata : nil,
+        )
+        let nextStep = TestFixtures.step(description: "Next step")
+        let testCase = TestFixtures.testCase(steps: [.default(step), .default(nextStep)])
+        let recorder = TestResultRecorder()
+        let error: ServiceError =
+            isSnapshotTaken ? SnapshotsError.differentImageSizesReceived : DevicesServiceError.loadScreenshotImageFailed
+        given(harness.snapshotsStorageService)
+            .load(testCaseID: .any, stepID: .any, metadata: .any, projectURL: .any)
+            .willReturn(snapshot)
+        given(harness.appleDevicesService).takeSnapshot(from: .any).willProduce { _ in
+            guard isSnapshotTaken else { throw error }
+            return snapshot
+        }
+        given(harness.snapshotsService).compare(.any, .any, scaleFactor: .any, excludedZones: .any)
+            .willThrow(.differentImageSizesReceived)
+
+        // when
+        let result = try await harness.sut.perform(
+            testCase,
+            on: TestFixtures.device(),
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { await recorder.record($0) },
+        )
+
+        // then
+        let updates = await recorder.results
+        let expectedReason = TestFailureReason.internal(error.localizedDescription)
+        #expect(result.status == .failed(expectedReason))
+        #expect(result.stepsStatuses == [step.id: .failed(expectedReason)])
+        #expect(result.actionsStatuses.isEmpty)
+        #expect(updates.last?.status == result.status)
+        verify(harness.appleDevicesService).takeSnapshot(from: .any).called(.once)
+    }
+
+    @Test(
+        "Should throw CancellationError when a snapshot is cancelled",
+        .timeLimit(.minutes(1)),
+        arguments: [true, false],
+    )
+    func performRethrowsCancellationOfSnapshot(hasStepSnapshot: Bool) async throws {
+        // given
+        let harness = await makeSUT()
+        let snapshot = TestFixtures.snapshot()
+        let step = TestFixtures.step(snapshot: hasStepSnapshot ? snapshot.metadata : nil)
+        let testCase = TestFixtures.testCase(steps: [.default(step)])
+        given(harness.snapshotsStorageService)
+            .load(testCaseID: .any, stepID: .any, metadata: .any, projectURL: .any)
+            .willReturn(snapshot)
+        given(harness.appleDevicesService).takeSnapshot(from: .any).willThrow(CancellationError())
+
+        // when
+        await #expect(throws: CancellationError.self) {
+            try await harness.sut.perform(
+                testCase,
+                on: TestFixtures.device(),
+                bundle: nil,
+                with: TestFixtures.projectParameters(),
+                handler: { _ in },
+            )
+        }
     }
 
     @Test(
@@ -354,6 +469,7 @@ struct TestCaseExecutionWorkerStepsTests {
     func performReturnsFailedResultWhenActionFails() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let firstAction = TestFixtures.action(description: "Failing action")
         let secondAction = TestFixtures.action(description: "Later action")
@@ -388,6 +504,7 @@ struct TestCaseExecutionWorkerStepsTests {
     func performRethrowsCancellationOfAction() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let step = TestFixtures.step(actions: [TestFixtures.action()])
         let testCase = TestFixtures.testCase(steps: [.default(step)])
         given(harness.appleDevicesService).perform(.any, device: .any, environments: .any)
@@ -412,6 +529,7 @@ struct TestCaseExecutionWorkerStepsTests {
     func performThrowsCancelledKeepingPassedStepWhenCancelledDuringAction() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let dataStore = harness.dataStore
         let firstStep = TestFixtures.step(description: "First step")

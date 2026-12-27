@@ -245,12 +245,25 @@ private extension TestResultsStorageService {
                     expectedPath: record?.expectedPath,
                     diffPath: stepResult.snapshotMismatchInfo.map { URL(filePath: $0.diffPath).lastPathComponent },
                     failureReason: stepResult.failureReason,
-                    failureErrorMessage: stepResult.failureErrorMessage,
+                    failureErrorMessage: stepResult.failureErrorMessage.map { message in
+                        failedActionName(of: stepGroup, in: result).map { "\($0): \(message)" } ?? message
+                    },
                     children: children,
                 )
             )
         }
         return steps
+    }
+
+    func failedActionName(of stepGroup: StepGroupType, in result: TestResult) -> String? {
+        guard case let .default(step) = stepGroup else {
+            return nil
+        }
+
+        let failedAction = step.actions.first { action in
+            if case .failed = result.actionsStatuses[action.id] { true } else { false }
+        }
+        return failedAction.flatMap { $0.description.isEmpty ? nil : $0.description }
     }
 
     func mapKind(_ stepGroup: StepGroupType) -> OutputTestResult.StepInfo.Kind {

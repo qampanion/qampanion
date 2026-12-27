@@ -20,6 +20,7 @@ struct TestCaseExecutionWorkerLinkedStepsTests {
     func performRunsLinkedTestCaseAndForwardsProgress() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let childAction = TestFixtures.action(description: "Child tap")
         let childStep = TestFixtures.step(description: "Child step", actions: [childAction])
@@ -213,8 +214,8 @@ struct TestCaseExecutionWorkerLinkedStepsTests {
         #expect(result.stepsStatuses[nextStep.id] == .passed)
     }
 
-    @Test("Should throw testCaseNotFound when the linked test case is missing", .timeLimit(.minutes(1)))
-    func performThrowsTestCaseNotFoundWhenLinkedCaseIsMissing() async throws {
+    @Test("Should fail the linked step and the run when the linked test case is missing", .timeLimit(.minutes(1)))
+    func performFailsLinkedStepWhenLinkedCaseIsMissing() async throws {
         // given
         let harness = await makeSUT()
         let device = TestFixtures.device()
@@ -222,27 +223,22 @@ struct TestCaseExecutionWorkerLinkedStepsTests {
         let nextAction = TestFixtures.action()
         let nextStep = TestFixtures.step(description: "Next step", actions: [nextAction])
         let parentTestCase = TestFixtures.testCase(steps: [.linkedSteps(linkStep), .default(nextStep)])
-        let recorder = TestResultRecorder()
         try await harness.setProject(testCases: [parentTestCase])
         harness.stubActionPerformance()
 
         // when
-        await #expect {
-            try await harness.sut.perform(
-                parentTestCase,
-                on: device,
-                bundle: nil,
-                with: TestFixtures.projectParameters(),
-                handler: { await recorder.record($0) },
-            )
-        } throws: { error in
-            guard case .testCaseNotFound = error as? TestCaseExecutionError else { return false }
-            return true
-        }
+        let result = try await harness.sut.perform(
+            parentTestCase,
+            on: device,
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { _ in },
+        )
 
         // then
-        let updates = await recorder.results
-        #expect(updates.last?.stepsStatuses[nextStep.id] == nil)
+        let expectedReason = TestFailureReason.internal(TestCaseExecutionError.testCaseNotFound.errorMessage)
+        #expect(result.status == .failed(expectedReason))
+        #expect(result.stepsStatuses == [linkStep.id: .failed(expectedReason)])
         verify(harness.appleDevicesService).perform(.any, device: .any, environments: .any).called(.never)
     }
 }

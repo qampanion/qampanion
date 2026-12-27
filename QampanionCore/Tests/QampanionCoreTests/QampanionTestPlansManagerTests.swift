@@ -100,6 +100,7 @@ struct QampanionTestPlansManagerTests {
             executionWorker: HandlerCallingExecutionWorker(result: failedResult),
         )
         given(dataStore).activeProject.willReturn(project)
+        given(dataStore).performingTestCaseID.willReturn(testCase.id)
         given(dataStore).testPlanResults.willProduce { planResults.withLock { $0 } }
         given(dataStore).pruneTestPlanResults().willProduce { planResults.withLock { $0.removeAll() } }
         given(dataStore).setTestPlanResult(for: .any, result: .any).willProduce { _, result in
@@ -229,36 +230,98 @@ struct QampanionTestPlansManagerTests {
         await verify(dataStore).setPerformingTestCaseID(.value(nil)).calledEventually(.once)
     }
 
-    @Test("Should finish with an error and reset performing ID when execution fails", .timeLimit(.minutes(1)))
-    func runFinishesWithErrorAndResetsPerformingIDWhenExecutionFails() async throws {
+    @Test(
+        "Should save a failed result and run the next test case when a test case throws an error",
+        .timeLimit(.minutes(1)),
+        arguments: [false, true],
+    )
+    func runContinuesWhenTestCaseThrows(isSelfHealingEnabled: Bool) async throws {
         // given
-        let (sut, dataStore, executionWorker, testResultsStorageService) = makeSUT()
-        let testCase = makeTestCase()
-        let testPlan = makeTestPlan(testCaseIDs: [testCase.id])
-        let project = makeProject(testCases: [testCase], testPlans: [testPlan])
-        given(dataStore).activeProject.willReturn(project)
+        let (_, _, executionWorker, testResultsStorageService) = makeSUT()
+        let dataStore = QampanionDataStore()
+        let sut = QampanionTestPlansManager(
+            dataStore: dataStore,
+            testResultsStorageService: testResultsStorageService,
+            executionWorker: executionWorker,
+        )
+        let step = TestFixtures.step()
+        let failingCase = try makeTestCase(
+            id: #require(UUID(uuidString: "00000000-0000-0000-0000-000000000001")),
+            steps: [.default(step)],
+        )
+        let nextCase = try makeTestCase(id: #require(UUID(uuidString: "00000000-0000-0000-0000-000000000002")))
+        let testPlan = makeTestPlan(testCaseIDs: [failingCase.id, nextCase.id])
+        let project = makeProject(testCases: [failingCase, nextCase], testPlans: [testPlan])
+        let savedResults = Mutex<[TestResult]>([])
+        await dataStore.setActiveProject(project, url: URL(filePath: "/tmp/TestProject.qpn"))
+        given(testResultsStorageService).preparePlan(testPlanID: .any).willReturn()
+        given(testResultsStorageService).save(.any, info: .any)
+            .willProduce { result, _ in savedResults.withLock { $0.append(result) } }
+        given(testResultsStorageService).savePlan(.any).willReturn()
+        let perform: @Sendable (TestCase) throws -> TestResult = { testCase in
+            guard testCase.id == nextCase.id else { throw DevicesServiceError.launchFailed }
+            return makeTestResult(testCaseID: testCase.id)
+        }
+        given(executionWorker).perform(.any, on: .any, bundle: .any, with: .any, handler: .any)
+            .willProduce { testCase, _, _, _, _ in try perform(testCase) }
+        given(executionWorker).performWithSelfHealing(.any, on: .any, bundle: .any, with: .any, handler: .any)
+            .willProduce { testCase, _, _, _, _ in try perform(testCase) }
+
+        // when
+        let results = try await collectResults(
+            sut.run(
+                testPlanID: testPlan.id,
+                on: makeDevice(),
+                bundle: nil,
+                with: makeParameters(isSelfHealingEnabled: isSelfHealingEnabled),
+            )
+        )
+
+        // then
+        let expectedStatus = TestStatus.failed(.internal(DevicesServiceError.launchFailed.localizedDescription))
+        #expect(savedResults.withLock { $0.map(\.testCaseID) } == [failingCase.id, nextCase.id])
+        #expect(savedResults.withLock { $0.map(\.status) } == [expectedStatus, .passed])
+        #expect(savedResults.withLock { $0.first?.stepsStatuses } == [step.id: expectedStatus])
+        #expect(results.last?.status == expectedStatus)
+        #expect(results.compactMap(\.lastUpdatedResult?.lastUpdateType) == [.steps(StepGroupType.default(step)), .none])
+        verify(testResultsStorageService)
+            .savePlan(.matching { $0.cases.map(\.status) == [.failed, .passed] })
+            .called(.once)
+    }
+
+    @Test(
+        "Should yield a cancelled plan result and run no other test case when a test case ends after the cancel",
+        .timeLimit(.minutes(1)),
+        arguments: [false, true],
+    )
+    func runYieldsCancelledPlanResultWhenTestCaseEndsAfterCancel(isErrorThrown: Bool) async throws {
+        // given
+        let (sut, dataStore, executionWorker, testResultsStorageService) = makeSUT(performingTestCaseID: nil)
+        let testCases = [makeTestCase(), makeTestCase()]
+        let testPlan = makeTestPlan(testCaseIDs: Set(testCases.map(\.id)))
+        given(dataStore).activeProject.willReturn(makeProject(testCases: testCases, testPlans: [testPlan]))
         given(dataStore).testPlanResults.willReturn([:])
         given(dataStore).pruneTestPlanResults().willReturn()
         given(dataStore).setTestPlanResult(for: .any, result: .any).willReturn()
         given(dataStore).setPerformingTestCaseID(.any).willReturn()
-        given(testResultsStorageService).preparePlan(testPlanID: .value(testPlan.id)).willReturn()
+        given(testResultsStorageService).preparePlan(testPlanID: .any).willReturn()
+        given(testResultsStorageService).save(.any, info: .any).willReturn()
+        given(testResultsStorageService).savePlan(.any).willReturn()
         given(executionWorker).perform(.any, on: .any, bundle: .any, with: .any, handler: .any)
-            .willThrow(DevicesServiceError.deviceNotFound)
+            .willProduce { testCase, _, _, _, _ in
+                guard !isErrorThrown else { throw DevicesServiceError.launchFailed }
+                return makeTestResult(testCaseID: testCase.id)
+            }
 
         // when
-        await #expect {
-            try await collectResults(
-                sut.run(testPlanID: testPlan.id, on: makeDevice(), bundle: nil, with: makeParameters())
-            )
-        } throws: { error in
-            guard case .deviceNotFound = error as? DevicesServiceError else {
-                return false
-            }
-            return true
-        }
+        let results = try await collectResults(
+            sut.run(testPlanID: testPlan.id, on: makeDevice(), bundle: nil, with: makeParameters())
+        )
 
         // then
-        await verify(dataStore).setPerformingTestCaseID(.value(nil)).calledEventually(.once)
+        #expect(results.map(\.status) == [.cancelled])
+        verify(executionWorker).perform(.any, on: .any, bundle: .any, with: .any, handler: .any).called(.once)
+        verify(testResultsStorageService).savePlan(.any).called(.never)
     }
 
     @Test(
@@ -312,7 +375,7 @@ struct QampanionTestPlansManagerTests {
 // MARK: - Helpers
 
 private extension QampanionTestPlansManagerTests {
-    func makeSUT() -> (
+    func makeSUT(performingTestCaseID: TestCase.ID? = TestCase.ID()) -> (
         sut: QampanionTestPlansManager,
         dataStore: MockQampanionDataStoring,
         executionWorker: MockTestCaseExecutionWorking,
@@ -321,6 +384,7 @@ private extension QampanionTestPlansManagerTests {
         let dataStore = MockQampanionDataStoring()
         let testResultsStorageService = MockTestResultsStorageServicing()
         let executionWorker = MockTestCaseExecutionWorking()
+        given(dataStore).performingTestCaseID.willReturn(performingTestCaseID)
         let sut = QampanionTestPlansManager(
             dataStore: dataStore,
             testResultsStorageService: testResultsStorageService,
@@ -347,12 +411,12 @@ private extension QampanionTestPlansManagerTests {
         )
     }
 
-    func makeTestCase(id: TestCase.ID = TestCase.ID()) -> TestCase {
+    func makeTestCase(id: TestCase.ID = TestCase.ID(), steps: [StepGroupType] = []) -> TestCase {
         TestCase(
             id: id,
             name: "Test case",
             description: nil,
-            steps: [],
+            steps: steps,
             parameters: TestCaseParameters(),
             defaultValues: TestCaseDefaultValues(),
             deviceParameters: nil,

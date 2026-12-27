@@ -109,8 +109,8 @@ final actor QampanionReportsManager: QampanionReportsManaging {
             throw reportsError(error)
         }
 
+        let directoryURL: URL = directoryProvider.outputsDirectoryURL.appending(path: testPlanID.uuidString)
         var results: [TestCase.ID: OutputTestResult] = [:]
-        var slideImages: [TestCase.ID: Data] = [:]
         for item in plan.cases {
             let result: OutputTestResult
             do {
@@ -124,15 +124,14 @@ final actor QampanionReportsManager: QampanionReportsManaging {
                 continue
             }
 
-            let caseDirectoryURL: URL = try await writeReport(of: result)
+            try await writeReport(
+                of: result,
+                copyDirectoryURL: directoryURL.appending(path: item.testCaseID.uuidString),
+            )
             results[item.testCaseID] = result
-            if let path = reportRenderingService.planSlidePath(for: item, result: result) {
-                slideImages[item.testCaseID] = await readImage(at: caseDirectoryURL.appending(path: path))
-            }
         }
 
-        let directoryURL: URL = directoryProvider.outputsDirectoryURL.appending(path: testPlanID.uuidString)
-        let html: String = reportRenderingService.renderPlanHTML(plan, results: results, slideImages: slideImages)
+        let html: String = reportRenderingService.renderPlanHTML(plan, results: results)
         try await save(html, to: directoryURL.appending(path: ReportFileName.html))
         let markdown: String = reportRenderingService.renderPlanMarkdown(plan, results: results)
         try await save(markdown, to: directoryURL.appending(path: ReportFileName.markdown))
@@ -165,7 +164,10 @@ private extension QampanionReportsManager {
     }
 
     @discardableResult
-    func writeReport(of result: OutputTestResult) async throws(QampanionReportsError) -> URL {
+    func writeReport(
+        of result: OutputTestResult,
+        copyDirectoryURL: URL? = nil,
+    ) async throws(QampanionReportsError) -> URL {
         let directoryURL: URL = directoryProvider.outputsDirectoryURL.appending(path: result.testCaseID.uuidString)
 
         var images: [String: Data] = [:]
@@ -174,9 +176,11 @@ private extension QampanionReportsManager {
         }
 
         let html: String = reportRenderingService.renderHTML(result, images: images)
-        try await save(html, to: directoryURL.appending(path: ReportFileName.html))
         let markdown: String = reportRenderingService.renderMarkdown(result)
-        try await save(markdown, to: directoryURL.appending(path: ReportFileName.markdown))
+        for url in [directoryURL, copyDirectoryURL].compactMap({ $0 }) {
+            try await save(html, to: url.appending(path: ReportFileName.html))
+            try await save(markdown, to: url.appending(path: ReportFileName.markdown))
+        }
         await saveGIF(of: result, images: images, to: directoryURL.appending(path: ReportFileName.gif))
 
         logger.info("Saved report for test case \(result.testCaseID.uuidString)")
