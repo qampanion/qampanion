@@ -21,14 +21,16 @@ env:
   SWIFTFORMAT_SHA256: 0e72c4bbd35c795723fcb1d9baf672eecac1a9569fed1bd8afc2f79f0c0ce67b
   SWIFTLINT_VERSION: 0.65.1
   SWIFTLINT_SHA256: c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0
+  # The UI tests run for pull requests and for main. release.yml calls this workflow on a tag: no UI tests there.
+  RUN_UI_TESTS: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
 
 # The label xcode-27 is a GitHub-hosted macOS arm64 image with Xcode 27.
 # The project needs Xcode 27 or later (Swift 6.4) and macOS 26 or later.
 jobs:
-  lint:
-    name: lint
+  checks:
+    name: checks
     runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 75
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,16 +64,6 @@ jobs:
       - name: SwiftLint
         run: swiftlint lint --quiet --strict
 
-  test:
-    name: test
-    runs-on: xcode-27
-    timeout-minutes: 30
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Show the toolchain version
         run: |
           xcodebuild -version
@@ -81,29 +73,124 @@ jobs:
         working-directory: QampanionCore
         run: swift test
 
-  build:
-    name: build
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Show the toolchain version
-        run: |
-          xcodebuild -version
-          swift --version
-
       # Config/Local.xcconfig is not in the repository.
-      # The build works without it. Signing is off and nothing is archived.
+      # The build works without it. Config/Shared.xcconfig signs the app ad hoc (no team, no certificate).
+      # The UI tests launch this app, so it must be signed. Nothing is archived. The hardened runtime is off,
+      # because an ad-hoc signed app can not load its own frameworks with the library validation of this runtime.
       - name: Build the Qampanion scheme
         run: |
+          set -euo pipefail
           xcodebuild build \
             -workspace Qampanion.xcworkspace \
             -scheme Qampanion \
             -destination 'platform=macOS' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             -skipMacroValidation \
             -skipPackagePluginValidation \
-            CODE_SIGNING_ALLOWED=NO
+            ENABLE_HARDENED_RUNTIME=NO
+
+      - name: Find the built app
+        if: env.RUN_UI_TESTS == 'true'
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/DerivedData/Build/Products/Debug/Qampanion.app"
+          test -x "$app/Contents/MacOS/QampanionCLI"
+          echo "QAMPANION_UI_TEST_APP=$app" >> "$GITHUB_ENV"
+
+      # These values help to understand a failed first run: the permissions, the screen and the appearance.
+      - name: Print the UI test diagnostics
+        if: env.RUN_UI_TESTS == 'true'
+        timeout-minutes: 5
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/ui-test-results"
+          mkdir -p "$results"
+          {
+            echo "== macOS"
+            sw_vers
+            echo "== Appearance"
+            defaults read -g AppleInterfaceStyle 2> /dev/null || echo "Light (AppleInterfaceStyle is not set)"
+            echo "== Displays"
+            system_profiler SPDisplaysDataType | grep -E "Resolution|Display Type|Main Display|Mirror" \
+              || echo "no display information"
+            echo "== App signature"
+            codesign -dv "$QAMPANION_UI_TEST_APP" 2>&1 | grep -E "Signature|flags|TeamIdentifier" || true
+            echo "== check-dependencies"
+            "$QAMPANION_UI_TEST_APP/Contents/MacOS/QampanionCLI" check-dependencies --platform macos --json \
+              || echo "check-dependencies failed with exit code $?"
+          } 2>&1 | tee "$results/diagnostics.txt"
+
+      # This step does not block the merge yet: a failure shows as a red step and in the summary below.
+      # run-test-plan relaunches the app and takes the mouse and the focus of the runner.
+      - name: Run the UI tests
+        id: ui
+        if: env.RUN_UI_TESTS == 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/ui-test-results"
+          mkdir -p "$results"
+          cli="$QAMPANION_UI_TEST_APP/Contents/MacOS/QampanionCLI"
+          plan_id="$("$cli" get-test-plans --project Qampanion.qpn --json \
+            | jq -r '.[] | select(.name == "Smoke") | .id')"
+          if [ -z "$plan_id" ]; then
+            echo "::error::The test plan Smoke is not in Qampanion.qpn."
+            exit 1
+          fi
+          echo "plan_id=$plan_id" >> "$GITHUB_OUTPUT"
+          status=0
+          "$cli" run-test-plan \
+            --project Qampanion.qpn \
+            --bundle "$QAMPANION_UI_TEST_APP" \
+            --device-id this-mac \
+            --test-plan-id "$plan_id" 2>&1 | tee "$results/run-test-plan.log" || status=$?
+          exit "$status"
+
+      # The reports are in ~/Library/Caches/Qampanion/outputs/<test plan ID>/report.md (a test case has its own folder).
+      # The logs are in ~/Library/Caches/Qampanion/logs.
+      - name: Report the UI test result
+        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
+        timeout-minutes: 5
+        env:
+          UI_OUTCOME: ${{ steps.ui.outcome }}
+          PLAN_ID: ${{ steps.ui.outputs.plan_id }}
+        run: |
+          set -euo pipefail
+          cache="$HOME/Library/Caches/Qampanion"
+          results="$RUNNER_TEMP/ui-test-results"
+          mkdir -p "$results"
+          for folder in outputs logs; do
+            if [ -d "$cache/$folder" ]; then
+              cp -R "$cache/$folder" "$results/$folder"
+            fi
+          done
+          {
+            if [ "$UI_OUTCOME" = "success" ]; then
+              echo "## UI tests passed"
+            else
+              echo "## ❌ UI tests FAILED"
+              echo
+              echo "Result of the step: \`$UI_OUTCOME\`. The UI tests do not block the merge yet."
+            fi
+            echo
+            echo "All reports and logs are in the artifact \`ui-test-results-${GITHUB_RUN_ATTEMPT}\`."
+            echo
+            if [ -n "$PLAN_ID" ] && [ -f "$cache/outputs/$PLAN_ID/report.md" ]; then
+              cat "$cache/outputs/$PLAN_ID/report.md"
+            else
+              echo "The test plan made no report. Read run-test-plan.log in the artifact."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$UI_OUTCOME" != "success" ]; then
+            echo "::warning title=UI tests failed::The step result is $UI_OUTCOME. See the job summary and the artifact."
+          fi
+
+      - name: Upload the UI test results
+        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-test-results-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ui-test-results/
+          if-no-files-found: warn
+          retention-days: 14
