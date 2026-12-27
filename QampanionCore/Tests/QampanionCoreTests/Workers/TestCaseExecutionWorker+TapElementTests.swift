@@ -17,6 +17,7 @@ struct TestCaseExecutionWorkerTapElementTests {
     func performFailsActionWhenElementIsNotFound() async throws {
         // given
         let harness = await TestCaseExecutionWorkerHarness.make()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let action = try makeTapElementAction(id: "missing")
         let step = TestFixtures.step(actions: [action])

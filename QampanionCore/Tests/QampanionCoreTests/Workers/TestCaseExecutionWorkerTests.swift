@@ -123,6 +123,7 @@ struct TestCaseExecutionWorkerTests {
     ) async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device(operatingSystem: operatingSystem)
         let bundle = TestFixtures.bundle()
         let action = TestFixtures.action()

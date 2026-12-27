@@ -116,16 +116,23 @@ final actor QampanionTestPlansManager: QampanionTestPlansManaging {
 
                     let startedAt: Date = Date()
 
-                    let testResult =
-                        if parameters.isSelfHealingEnabled {
-                            try await self.executionWorker.performWithSelfHealing(
-                                testCase, on: device, bundle: bundle, with: parameters, handler: handler,
-                            )
-                        } else {
-                            try await self.executionWorker.perform(
-                                testCase, on: device, bundle: bundle, with: parameters, handler: handler,
-                            )
-                        }
+                    let testResult: TestResult
+                    do {
+                        testResult =
+                            if parameters.isSelfHealingEnabled {
+                                try await self.executionWorker.performWithSelfHealing(
+                                    testCase, on: device, bundle: bundle, with: parameters, handler: handler,
+                                )
+                            } else {
+                                try await self.executionWorker.perform(
+                                    testCase, on: device, bundle: bundle, with: parameters, handler: handler,
+                                )
+                            }
+                    } catch {
+                        testResult = try await self.makeFailedResult(
+                            of: testCase, in: testPlanID, after: error, handler: handler,
+                        )
+                    }
 
                     let finishedAt: Date = Date()
 
@@ -147,6 +154,9 @@ final actor QampanionTestPlansManager: QampanionTestPlansManaging {
                     )
 
                     self.logger.info("Test case `\(testCase.name)` completed on device `\(device.name)`")
+
+                    // A cancel during the last step does not stop the worker, and the next case resets the ID.
+                    try await self.checkCancellation(testResult)
                 }
 
                 self.logger.info("Test plan `\(testPlan.name)` completed on device `\(device.name)`")
@@ -203,5 +213,63 @@ final actor QampanionTestPlansManager: QampanionTestPlansManaging {
 
     func cancel() async {
         await dataStore.setPerformingTestCaseID(nil)
+    }
+}
+
+// MARK: - Private Methods
+
+private extension QampanionTestPlansManager {
+    func checkCancellation(_ testResult: TestResult) async throws(TestCaseExecutionError) {
+        guard await dataStore.performingTestCaseID == nil else {
+            return
+        }
+
+        var cancelledTestResult = testResult
+        cancelledTestResult.status = .cancelled
+        cancelledTestResult.lastUpdateType = .systemEvent(.cancelled)
+        throw .performingCancelled(cancelledTestResult)
+    }
+
+    /// Returns the failed result of a test case that stopped with an error, for example when the app did not launch.
+    /// Sends the update of the step and then of the test case, like the execution worker.
+    /// The first step that did not finish gets the error, because the reports show the reasons of the steps.
+    /// Throws when the run is cancelled.
+    func makeFailedResult(
+        of testCase: TestCase,
+        in testPlanID: TestPlan.ID,
+        after error: Error,
+        handler: @Sendable (TestResult) async -> Void,
+    ) async throws -> TestResult {
+        if case TestCaseExecutionError.performingCancelled = error {
+            throw error
+        }
+        guard !Task.isCancelled, !(error is CancellationError) else {
+            throw error
+        }
+
+        var testResult = await dataStore.testPlanResults[testPlanID]?.testCasesStatuses[testCase.id] ?? TestResult(
+            testCaseID: testCase.id,
+            status: .waiting,
+            stepsStatuses: [:],
+            actionsStatuses: [:],
+            lastUpdateType: .none,
+        )
+
+        try await checkCancellation(testResult)
+
+        logger.error("Test case `\(testCase.name)` stopped with an error: \(error.localizedDescription)")
+
+        if !testResult.isFailed {
+            let reason = TestFailureReason.internal(error.localizedDescription)
+            testResult.status = .failed(reason)
+            if let step = testCase.steps.first(where: { [nil, .running].contains(testResult.stepsStatuses[$0.id]) }) {
+                testResult.stepsStatuses[step.id] = .failed(reason)
+                testResult.lastUpdateType = .steps(step)
+                await handler(testResult)
+            }
+        }
+        testResult.lastUpdateType = .none
+        await handler(testResult)
+        return testResult
     }
 }

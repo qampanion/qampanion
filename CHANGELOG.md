@@ -14,6 +14,21 @@ How to write entries:
 
 ## [Unreleased]
 
+## [0.0.84] - 2026-12-27
+
+### Changed
+- Changes the test plan report to show why each test case failed.
+- Changes the test reports and the GIF to show the screen at the start of every default step, also without a snapshot.
+- Changes the test reports to name the failed action.
+- Changes the run of a single test case to write a report also when a snapshot or a network request ends with an error.
+
+### Fixed
+- Fixes test plans that stopped after an error, such as a wrong snapshot size or a failed app launch. The plan continues.
+- Fixes the "Open report" buttons of the test plan report, which did not work in Safari.
+
+### Removed
+- Removes the slideshow from the test plan report. The test case reports still have it.
+
 ## [0.0.83] - 2026-12-24
 
 ### Fixed

@@ -99,6 +99,14 @@ struct TestCaseExecutionWorkerHarness {
         given(testResultsStorageService).saveSnapshot(.any, at: .any, testCaseID: .any).willReturn()
     }
 
+    /// Stubs the screenshot at the start of a step. Tests that need their own screenshot do not call it.
+    func stubSnapshotTaking() {
+        given(appleDevicesService).takeSnapshot(from: .any).willReturn(TestFixtures.snapshot())
+        given(androidDevicesService).takeSnapshot(from: .any).willReturn(TestFixtures.snapshot())
+        given(macOSDevicesService).takeSnapshot(from: .any).willReturn(TestFixtures.snapshot())
+        stubOutputSnapshotSaving()
+    }
+
     func stubSnapshotSaving() {
         given(snapshotsStorageService).save(.any, testCaseID: .any, stepID: .any, projectURL: .any)
             .willProduce { snapshot, _, _, _ in snapshot.metadata }

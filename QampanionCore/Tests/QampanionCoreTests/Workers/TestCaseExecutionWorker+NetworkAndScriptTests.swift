@@ -61,6 +61,7 @@ struct TestCaseExecutionWorkerNetworkAndScriptTests {
     func performHandlesNetworkStatusMismatchByRequirement(isRequired: Bool) async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         StubURLProtocol.installGlobally()
         let url = try #require(URL(string: "https://example.com/\(UUID().uuidString)/status"))
@@ -193,6 +194,30 @@ struct TestCaseExecutionWorkerNetworkAndScriptTests {
         #expect(result.status == expectedRunStatus)
     }
 
+    @Test("Should return a failed result and not run later steps when the network request throws",
+          .timeLimit(.minutes(1)))
+    func performReturnsFailedResultWhenNetworkRequestThrows() async throws {
+        // given
+        let harness = await makeSUT()
+        // An unknown scheme fails without a network.
+        let step = TestFixtures.networkStep(url: "qampanion-test://\(UUID().uuidString)")
+        let nextStep = TestFixtures.step(description: "Next step")
+
+        // when
+        let result = try await harness.sut.perform(
+            TestFixtures.testCase(steps: [.networkRequest(step), .default(nextStep)]),
+            on: TestFixtures.device(),
+            bundle: nil,
+            with: TestFixtures.projectParameters(),
+            handler: { _ in },
+        )
+
+        // then
+        let isInternalFailure = if case .failed(.internal) = result.status { true } else { false }
+        #expect(isInternalFailure)
+        #expect(result.stepsStatuses == [step.id: result.status])
+    }
+
     @Test("Should pass an extracted network value to the next script step and send environmentUpdated when it matches",
           .timeLimit(.minutes(1)))
     func performPassesExtractedNetworkValueToScriptStep() async throws {
@@ -276,6 +301,7 @@ struct TestCaseExecutionWorkerNetworkAndScriptTests {
     func performHandlesScriptFailureByRequirement(isRequired: Bool) async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let message = "Script exited with code 1"
         let step = TestFixtures.scriptStep(isRequired: isRequired)

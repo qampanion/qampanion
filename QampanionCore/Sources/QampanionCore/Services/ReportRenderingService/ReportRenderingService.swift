@@ -10,14 +10,9 @@ import Foundation
 protocol ReportRenderingServicing: Sendable {
     func imagePaths(of result: OutputTestResult) -> [String]
     func slidePaths(of result: OutputTestResult) -> [String]
-    func planSlidePath(for item: OutputTestPlanResult.CaseInfo, result: OutputTestResult) -> String?
     func renderHTML(_ result: OutputTestResult, images: [String: Data]) -> String
     func renderMarkdown(_ result: OutputTestResult) -> String
-    func renderPlanHTML(
-        _ plan: OutputTestPlanResult,
-        results: [TestCase.ID: OutputTestResult],
-        slideImages: [TestCase.ID: Data],
-    ) -> String
+    func renderPlanHTML(_ plan: OutputTestPlanResult, results: [TestCase.ID: OutputTestResult]) -> String
     func renderPlanMarkdown(_ plan: OutputTestPlanResult, results: [TestCase.ID: OutputTestResult]) -> String
 }
 
@@ -32,16 +27,6 @@ struct ReportRenderingService: ReportRenderingServicing {
         numbered(result.steps).compactMap(\.step.actualPath)
     }
 
-    func planSlidePath(for item: OutputTestPlanResult.CaseInfo, result: OutputTestResult) -> String? {
-        let steps: [OutputTestResult.StepInfo] = numbered(result.steps).map(\.step)
-        let failedStep: OutputTestResult.StepInfo? =
-            item.status == .failed
-                ? steps.first { $0.status == .failed && $0.actualPath != nil }
-                : nil
-        let step: OutputTestResult.StepInfo? = failedStep ?? steps.last { $0.actualPath != nil }
-        return step?.actualPath
-    }
-
     func renderHTML(_ result: OutputTestResult, images: [String: Data]) -> String {
         let steps: [NumberedStep] = numbered(result.steps)
         let slides: [Slide] = steps.compactMap { item in
@@ -50,7 +35,6 @@ struct ReportRenderingService: ReportRenderingServicing {
                 imageAttributes: "data-from=\"actual-\(item.number)\"",
                 name: item.step.name,
                 caption: "\(item.number). \(item.step.name)",
-                link: nil,
             )
         }
         let counts: StatusCounts = StatusCounts(steps)
@@ -89,30 +73,15 @@ struct ReportRenderingService: ReportRenderingServicing {
         return lines.joined(separator: "\n") + "\n"
     }
 
-    func renderPlanHTML(
-        _ plan: OutputTestPlanResult,
-        results: [TestCase.ID: OutputTestResult],
-        slideImages: [TestCase.ID: Data],
-    ) -> String {
-        let slides: [Slide] = plan.cases.enumerated().compactMap { index, item in
-            slideImages[item.testCaseID].map {
-                Slide(
-                    imageAttributes: "src=\"\(dataURI($0))\"",
-                    name: item.name,
-                    caption: "\(index + 1). \(item.name)",
-                    link: "\(reportDirectory(of: item))/\(ReportFileName.html)",
-                )
-            }
-        }
+    func renderPlanHTML(_ plan: OutputTestPlanResult, results: [TestCase.ID: OutputTestResult]) -> String {
         let counts: StatusCounts = StatusCounts(statuses: plan.cases.map(\.status))
         let sections: [String] = [
             htmlHeader(title: plan.testPlanName, status: plan.status, details: details(of: plan)),
             htmlSummary([(.passed, counts.passed), (.failed, counts.failed)]),
-            htmlPreview(slides),
             htmlCases(plan, results: results),
         ]
 
-        return htmlPage(title: plan.testPlanName, sections: sections, hasSlides: !slides.isEmpty, hasImages: false)
+        return htmlPage(title: plan.testPlanName, sections: sections, hasSlides: false, hasImages: false)
     }
 
     func renderPlanMarkdown(_ plan: OutputTestPlanResult, results: [TestCase.ID: OutputTestResult]) -> String {
@@ -126,15 +95,16 @@ struct ReportRenderingService: ReportRenderingServicing {
         lines += markdownList(details)
 
         lines += [
-            "", "## Test cases", "", "| # | Test case | Status | Duration | Report |",
-            "| --- | --- | --- | --- | --- |",
+            "", "## Test cases", "", "| # | Test case | Status | Duration | Reason | Report |",
+            "| --- | --- | --- | --- | --- | --- |",
         ]
         lines += plan.cases.enumerated().map { index, item in
             let link: String =
                 results[item.testCaseID] == nil
                     ? "" : "[Open report](\(encodePath(reportDirectory(of: item)))/\(ReportFileName.markdown))"
+            let reason: String = escapeMarkdown(failureText(of: results[item.testCaseID]) ?? "")
             return
-                "| \(index + 1) | \(escapeMarkdown(item.name)) | \(item.status.title) | \(formatDuration(item.duration)) | \(link) |"
+                "| \(index + 1) | \(escapeMarkdown(item.name)) | \(item.status.title) | \(formatDuration(item.duration)) | \(reason) | \(link) |"
         }
 
         return lines.joined(separator: "\n") + "\n"
@@ -197,10 +167,9 @@ private extension ReportRenderingService {
 
         let figures: String = slides.enumerated().map { index, slide in
             let image: String = "<img \(slide.imageAttributes) alt=\"\(escapeHTML(slide.name))\">"
-            let content: String = slide.link.map { "<a href=\"\(escapeHTML(encodePath($0)))\">\(image)</a>" } ?? image
             return """
             <figure data-slide\(index == 0 ? "" : " class=\"hidden\"")>
-            \(content)
+            \(image)
             <figcaption>\(escapeHTML(slide.caption))</figcaption>
             </figure>
             """
@@ -239,6 +208,8 @@ private extension ReportRenderingService {
                     : """
                     <a href="\(escapeHTML(encodePath(reportDirectory(of: item))))/\(ReportFileName.html)" class="btn">Open report</a>
                     """
+            let reason: String = failureText(of: results[item.testCaseID])
+                .map { "<p class=\"step-reason\">\(escapeHTML($0))</p>" } ?? ""
             return """
             <li class="card case">
             <span class="step-num">\(index + 1)</span>
@@ -246,6 +217,7 @@ private extension ReportRenderingService {
             <span class="\(item.status.badgeClass)">\(item.status.title)</span>
             <span class="step-time">\(formatDuration(item.duration))</span>
             \(link)
+            \(reason)
             </li>
             """
         }.joined(separator: "\n")
@@ -420,7 +392,7 @@ private extension ReportRenderingService {
     }
 
     func reportDirectory(of item: OutputTestPlanResult.CaseInfo) -> String {
-        "../\(item.testCaseID.uuidString)"
+        item.testCaseID.uuidString
     }
 
     func markdownList(_ details: [(label: String, value: String)]) -> [String] {
@@ -464,6 +436,19 @@ private extension ReportRenderingService {
         }
     }
 
+    /// Returns the name and the reason of the first failed step, or `nil` when no step failed.
+    func failureText(of result: OutputTestResult?) -> String? {
+        guard let step = result.flatMap({ firstFailedStep(in: $0.steps) }) else {
+            return nil
+        }
+        return [step.name, reasonText(of: step)].compactMap { $0 }.joined(separator: ": ")
+    }
+
+    /// Returns the failed step itself and not the linked step around it.
+    func firstFailedStep(in steps: [OutputTestResult.StepInfo]) -> OutputTestResult.StepInfo? {
+        steps.first { $0.status == .failed }.map { firstFailedStep(in: $0.children) ?? $0 }
+    }
+
     func formatDuration(_ duration: TimeInterval) -> String {
         guard duration >= 60 else {
             return String(format: "%.1f s", duration)
@@ -486,7 +471,7 @@ private extension ReportRenderingService {
     }
 
     func escapeMarkdown(_ text: String) -> String {
-        var escaped: String = text.replacing(/\s*\n\s*/, with: " ")
+        var escaped: String = text.replacing(/\s*\R\s*/, with: " ")
         for character in ["\\", "|", "*", "_", "`", "<", "["] {
             escaped = escaped.replacing(character, with: "\\" + character)
         }
@@ -559,7 +544,6 @@ private extension ReportRenderingService {
         let imageAttributes: String
         let name: String
         let caption: String
-        let link: String?
     }
 
     struct StatusCounts {

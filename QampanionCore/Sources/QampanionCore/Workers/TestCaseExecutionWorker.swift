@@ -272,7 +272,12 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                 if let linkedTestCaseID = step.testCaseID {
                     guard let linkedTestCase = try await dataStore.activeProject.testCases[linkedTestCaseID.uuidString]
                     else {
-                        throw TestCaseExecutionError.testCaseNotFound
+                        let reason = TestFailureReason.internal(TestCaseExecutionError.testCaseNotFound.errorMessage)
+                        testResult.status = .failed(reason)
+                        testResult.stepsStatuses[step.id] = .failed(reason)
+                        testResult.lastUpdateType = .steps(step)
+                        await handler(testResult)
+                        break
                     }
 
                     testResult = try await performLinkedTestCaseExecution(
@@ -405,6 +410,8 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                     stepSnapshotMetadata, stepID: step.id, testCaseID: testResult.testCaseID,
                 )
             } catch {
+                try await checkCancellation(after: error, testResult, stepID: step.id, actionID: nil)
+
                 logger.error("Failed to load snapshot for step `\(step.description)`: \(error.localizedDescription)")
 
                 testResult.status = .failed(.internal(error.localizedDescription))
@@ -412,7 +419,7 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                 testResult.lastUpdateType = .steps(step)
                 await handler(testResult)
 
-                throw error
+                return testResult
             }
 
             var isSnapshotMatched = false
@@ -461,6 +468,8 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                         )
                     }
                 } catch {
+                    try await checkCancellation(after: error, testResult, stepID: step.id, actionID: nil)
+
                     logger.error(
                         "Failed to take or compare snapshot for step `\(step.description)` on device `\(device.name)`: \(error.localizedDescription)"
                     )
@@ -470,11 +479,11 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                     testResult.lastUpdateType = .steps(step)
                     await handler(testResult)
 
-                    throw error
+                    return testResult
                 }
             }
 
-            await saveComparedSnapshots(expected: stepSnapshot, actual: actualSnapshot, for: step, in: &testResult)
+            await saveSnapshots(expected: stepSnapshot, actual: actualSnapshot, for: step, in: &testResult)
 
             // If step is required and snapshot did not match after multiple attempts, fail the step and test case
             if step.parameters.isRequiredStep, !isSnapshotMatched, let snapshotMismatchInfo {
@@ -500,6 +509,28 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
 
                 return testResult
             }
+        } else {
+            try await checkCancellation(testResult, stepID: step.id, actionID: nil)
+
+            logger.info("Taking snapshot for step `\(step.description)` on device `\(device.name)`")
+
+            do {
+                let deviceSnapshot = try await devicesService.takeSnapshot(from: device)
+                await saveSnapshots(expected: nil, actual: deviceSnapshot, for: step, in: &testResult)
+            } catch {
+                try await checkCancellation(after: error, testResult, stepID: step.id, actionID: nil)
+
+                logger.error(
+                    "Failed to take snapshot for step `\(step.description)` on device `\(device.name)`: \(error.localizedDescription)"
+                )
+
+                testResult.status = .failed(.internal(error.localizedDescription))
+                testResult.stepsStatuses[step.id] = .failed(.internal(error.localizedDescription))
+                testResult.lastUpdateType = .steps(step)
+                await handler(testResult)
+
+                return testResult
+            }
         }
 
         // Perform actions for the step
@@ -516,11 +547,7 @@ final actor TestCaseExecutionWorker: TestCaseExecutionWorking {
                 try await Task.sleep(for: .seconds(0.1))
                 try await devicesService.perform(actionItem, device: device, environments: environments)
             } catch {
-                try await checkCancellation(testResult, stepID: step.id, actionID: actionItem.id)
-
-                guard !Task.isCancelled, !isCancellation(error) else {
-                    throw CancellationError()
-                }
+                try await checkCancellation(after: error, testResult, stepID: step.id, actionID: actionItem.id)
 
                 logger.error(
                     "Action `\(actionItem.type.debugDescription)` failed for step `\(step.description)` on device `\(device.name)`: \(error.localizedDescription)"
@@ -700,12 +727,13 @@ extension TestCaseExecutionWorker {
             testResult.lastUpdateType = .steps(step)
             await handler(testResult)
         } catch {
+            try await checkCancellation(after: error, testResult, stepID: step.id, actionID: nil)
+
             logger.error("Network request step `\(step.description)` failed with error: \(error.localizedDescription)")
             testResult.status = .failed(.internal(error.localizedDescription))
             testResult.stepsStatuses[step.id] = .failed(.internal(error.localizedDescription))
             testResult.lastUpdateType = .steps(step)
             await handler(testResult)
-            throw error
         }
 
         return (testResult, environments)
@@ -1061,8 +1089,8 @@ extension TestCaseExecutionWorker {
 // MARK: - Private Helpers Methods
 
 private extension TestCaseExecutionWorker {
-    func saveComparedSnapshots(
-        expected: SnapshotData,
+    func saveSnapshots(
+        expected: SnapshotData?,
         actual: SnapshotData?,
         for step: Step,
         in testResult: inout TestResult,
@@ -1071,9 +1099,11 @@ private extension TestCaseExecutionWorker {
         let fileName = "\(location.prefix)\(step.id.uuidString).png"
         var record = testResult.stepsRecords[step.id] ?? TestResult.StepRecord()
 
-        record.expectedPath = await saveOutputSnapshot(
-            expected, at: "expected/\(fileName)", testCaseID: location.testCaseID,
-        )
+        if let expected {
+            record.expectedPath = await saveOutputSnapshot(
+                expected, at: "expected/\(fileName)", testCaseID: location.testCaseID,
+            )
+        }
         if let actual {
             record.actualPath = await saveOutputSnapshot(
                 actual, at: "actual/\(fileName)", testCaseID: location.testCaseID,
@@ -1135,6 +1165,16 @@ private extension TestCaseExecutionWorker {
         }
 
         throw TestCaseExecutionError.performingCancelled(cancelledTestResult)
+    }
+
+    /// Throws when the error comes from a cancelled run. Such an error must not fail the step.
+    func checkCancellation(after error: Error, _ testResult: TestResult, stepID: Step.ID, actionID: Action.ID?)
+        async throws {
+        try await checkCancellation(testResult, stepID: stepID, actionID: actionID)
+
+        guard !Task.isCancelled, !isCancellation(error) else {
+            throw CancellationError()
+        }
     }
 
     func performTrackingLastResult(

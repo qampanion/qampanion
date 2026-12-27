@@ -25,10 +25,10 @@ env:
 # The label xcode-27 is a GitHub-hosted macOS arm64 image with Xcode 27.
 # The project needs Xcode 27 or later (Swift 6.4) and macOS 26 or later.
 jobs:
-  lint:
-    name: lint
+  checks:
+    name: checks
     runs-on: xcode-27
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,16 +62,6 @@ jobs:
       - name: SwiftLint
         run: swiftlint lint --quiet --strict
 
-  test:
-    name: test
-    runs-on: xcode-27
-    timeout-minutes: 30
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
       - name: Show the toolchain version
         run: |
           xcodebuild -version
@@ -80,21 +70,6 @@ jobs:
       - name: Run the Core tests
         working-directory: QampanionCore
         run: swift test
-
-  build:
-    name: build
-    runs-on: xcode-27
-    timeout-minutes: 45
-    steps:
-      - name: Check out the repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Show the toolchain version
-        run: |
-          xcodebuild -version
-          swift --version
 
       # Config/Local.xcconfig is not in the repository.
       # The build works without it. Signing is off and nothing is archived.

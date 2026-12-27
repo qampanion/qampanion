@@ -91,7 +91,8 @@ struct MacOSBundlesService: BundlesServicing {
     }
 
     /// Saves the app as the target app and opens it.
-    /// Waits for its window, resizes the window and brings the app to the front.
+    /// Waits for its window, brings the app to the front and resizes the window.
+    /// The resize comes last, because Stage Manager shows the window of a background app as a small preview.
     func launch(_ bundle: AppBundle, on device: Device) async throws {
         try ensureIsAllowed(bundle)
 
@@ -104,8 +105,8 @@ struct MacOSBundlesService: BundlesServicing {
 
         let processIdentifier = try await appProcessService.launch(at: bundle.bundleURL, arguments: launchArguments)
         let window = try await waitForWindow(of: processIdentifier)
-        let resizedWindow = try await windowService.resizeToDefaultSize(window)
-        await bringToFront(resizedWindow)
+        await bringToFront(window)
+        _ = try await windowService.resizeToDefaultSize(window)
     }
 }
 

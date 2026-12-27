@@ -18,6 +18,7 @@ struct TestCaseExecutionWorkerSelfHealingTests {
     func performWithSelfHealingDoesNotCallAIWhenRunPasses() async throws {
         // given
         let harness = await makeSUT()
+        harness.stubSnapshotTaking()
         let device = TestFixtures.device()
         let step = TestFixtures.step(actions: [TestFixtures.action()])
         let testCase = TestFixtures.testCase(steps: [.default(step)])

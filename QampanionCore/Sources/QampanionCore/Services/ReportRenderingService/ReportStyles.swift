@@ -193,6 +193,7 @@ enum ReportStyles {
     .cases { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
     .case { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.75rem 1rem; }
     .case-name { flex: 1 1 12rem; font-weight: 600; overflow-wrap: anywhere; }
+    .case .step-reason { flex: 1 1 100%; margin-top: 0; }
     .healing { margin-top: 0.75rem; padding: 1rem; font-size: 0.875rem; overflow-wrap: anywhere; }
     .healing li + li { margin-top: 0.5rem; }
 

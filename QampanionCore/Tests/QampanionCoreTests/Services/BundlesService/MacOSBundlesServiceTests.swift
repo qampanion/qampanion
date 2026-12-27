@@ -253,8 +253,8 @@ struct MacOSBundlesServiceTests {
             "launch Demo.app -ApplePersistenceIgnoreState YES",
             "window 321 1",
             "window 321 2",
-            "resize 1200x700",
             "activate 321 raise",
+            "resize 1200x700",
         ])
     }
 
