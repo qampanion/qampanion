@@ -33,8 +33,7 @@ jobs:
     timeout-minutes: 75
     # Used by the comment job.
     outputs:
-      ui_comment: ${{ steps.report.outputs.comment }}
-      artifact_url: ${{ steps.upload.outputs.artifact-url }}
+      ui_comment: ${{ steps.publish.outputs.comment }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -271,7 +270,6 @@ jobs:
       # The plan report is written even when test cases fail. The reports and screenshots are in
       # ~/Library/Caches/Qampanion/outputs/<test plan ID>/. The logs are in ~/Library/Caches/Qampanion/logs.
       - name: Report the UI test result
-        id: report
         if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
         timeout-minutes: 5
         env:
@@ -297,19 +295,7 @@ jobs:
 
           versions="Runner: Qampanion ${QAMPANION_RUNNER_VERSION:-not installed}. App under test: Qampanion $QAMPANION_APP_VERSION (built in this run)."
 
-          {
-            echo "## $headline"
-            echo
-            echo "$versions"
-            echo
-            if [ -n "$PLAN_ID" ] && [ -f "$report" ]; then
-              cat "$report"
-            else
-              echo "The test plan made no report. Read run-test-plan.log in the artifact."
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
-
-          # The comment has the status lines and the table of the report. The links and long reasons are cut.
+          # The table of the report without the links (they point into the artifact) and with short reasons.
           {
             echo "### $headline"
             echo
@@ -337,13 +323,7 @@ jobs:
               echo "The test plan made no report."
               grep '^Error: ' "$results/run-test-plan.log" 2> /dev/null | tail -n 1 | cut -c1-200 || true
             fi
-          } > "$results/comment.md"
-          delimiter="COMMENT_$(uuidgen)"
-          {
-            echo "comment<<$delimiter"
-            cat "$results/comment.md"
-            echo "$delimiter"
-          } >> "$GITHUB_OUTPUT"
+          } > "$results/summary.md"
 
       - name: Upload the UI test results
         id: upload
@@ -354,6 +334,36 @@ jobs:
           path: ${{ runner.temp }}/ui-test-results/
           if-no-files-found: warn
           retention-days: 14
+
+      # The artifact link is known only after the upload. The same text goes to the job summary and to the PR comment.
+      - name: Publish the UI test result
+        id: publish
+        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
+        timeout-minutes: 5
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          ARTIFACT_NAME: ui-test-results-${{ github.run_attempt }}
+          PLAN_ID: ${{ steps.ui.outputs.plan_id }}
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/ui-test-results"
+          {
+            cat "$results/summary.md"
+            echo
+            if [ -n "$ARTIFACT_URL" ]; then
+              echo "Reports, screenshots and logs: [$ARTIFACT_NAME]($ARTIFACT_URL)."
+              echo "Download and unzip it, then open \`outputs/${PLAN_ID:-<test plan ID>}/report.html\` for the case reports."
+            else
+              echo "The artifact was not uploaded."
+            fi
+          } > "$results/publish.md"
+          cat "$results/publish.md" >> "$GITHUB_STEP_SUMMARY"
+          delimiter="COMMENT_$(uuidgen)"
+          {
+            echo "comment<<$delimiter"
+            cat "$results/publish.md"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
 
   # Needs the only write permission. It is skipped for pull requests from forks (read-only token) and on tags.
   # release.yml allows this permission in its ci job, or the release flow does not start.
@@ -377,7 +387,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           UI_COMMENT: ${{ needs.checks.outputs.ui_comment }}
-          ARTIFACT_URL: ${{ needs.checks.outputs.artifact_url }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           MARKER: "<!-- qampanion-ui-tests -->"
         run: |
@@ -387,9 +396,6 @@ jobs:
             echo "$UI_COMMENT"
             echo
             echo "[Run and summary]($RUN_URL)"
-            if [ -n "$ARTIFACT_URL" ]; then
-              echo " · [Reports and logs]($ARTIFACT_URL)"
-            fi
           } > "$RUNNER_TEMP/comment.md"
           # shellcheck disable=SC2016  # $ENV belongs to jq
           id="$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
