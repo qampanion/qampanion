@@ -59,8 +59,10 @@ jobs:
     name: ci
     needs: check
     uses: ./.github/workflows/ci.yml
+    # The comment job of ci.yml needs this permission. A tag run skips that job.
     permissions:
       contents: read
+      pull-requests: write
 
   release:
     name: release
