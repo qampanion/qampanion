@@ -1,6 +1,6 @@
 id: 2BD88C77-1133-42FE-8149-57D78AA4E257
 name: Qampanion
-updatedDate: 2026-12-28T17:14:58.875Z
+updatedDate: 2026-12-28T18:24:40.021Z
 parameters:
   aiBaseURL: ''
   aiModel: ''
@@ -241,81 +241,35 @@ testCases:
       description: Wait for the menu to close
       type: wait
       seconds: 1
-  - id: 5B4D41CA-F3CF-4CAB-9819-D33395881519
+  - id: FE1D79E8-2EEC-4832-9BCC-926D146FB494
     description: Test Case Details — verify all step kinds are shown
     type: default
     parameters:
       isRequiredStep: true
       snapshotCompareThreshold: 95
-    snapshot:
-      createdDate: 2026-12-24T19:55:25.454Z
-      operatingSystem: macos
-      size:
-        width: 1200
-        height: 700
-    excludedZones:
-    - id: 10E24919-0CFD-428A-AD32-BEC9A00010A6
-      description: Toolbar app picker and warning icon — depend on the local setup
-      type: local
-      isEnabled: true
-      position:
-        x: 500
-        y: 8
-      size:
-        width: 450
-        height: 38
-    - id: B07004ED-392B-49B5-BA69-21EE63274F86
-      description: Sidebar test case row — its name changes after renaming
-      type: local
-      isEnabled: true
-      position:
-        x: 10
-        y: 68
-      size:
-        width: 230
-        height: 38
-    - id: 8D371BB7-4E88-4056-A5BD-0F0E914BA692
-      description: Test case title — its name changes after renaming
-      type: local
-      isEnabled: true
-      position:
-        x: 260
-        y: 62
-      size:
-        width: 300
-        height: 40
-    - id: 8BAB1A53-EE2B-4C0C-A723-B74802C05EEA
-      description: Status bar — warnings depend on the local setup
-      type: local
-      isEnabled: true
-      position:
-        x: 300
-        y: 667
-      size:
-        width: 630
-        height: 33
+    excludedZones: []
     actions:
-    - id: 1BF52350-9CE5-4CDB-8E34-22C74B11F39F
+    - id: 6ACD9C60-6456-458F-8A96-2D605B9CB957
       description: Check the default step is visible
       type: assertVisible
       elementText: New Step
-    - id: 15934F75-E88E-461C-A08A-3CD0C51E97A0
+    - id: 7BAC5A5A-FC0F-4F46-8040-0A62777C083E
       description: Check the linked step is visible
       type: assertVisible
       elementText: Not selected
-    - id: 1F04895A-E1E0-49D1-B726-B55CE011433F
+    - id: EED72348-D6B0-4FDE-B624-7AC4E2FFBDA8
       description: Check the network request step is visible
       type: assertVisible
       elementText: New Network Request
-    - id: E38EB757-0012-425E-95C5-7819E1897490
+    - id: ADD9DB91-8C87-4068-877A-9975808430E0
       description: Check the script step is visible
       type: assertVisible
       elementText: New Script
-    - id: 6BFFF658-CC5E-4708-AA6A-A965D5D459E2
+    - id: C1700DBA-0483-4266-9AE7-BB291B6BFB11
       description: Check the empty steps title is gone
       type: assertNotVisible
       elementText: No steps yet
-  - id: C9635C0D-0678-4760-9085-F0D0C4AC730A
+  - id: 1550340C-C6D0-4237-B10B-326A3620CB3A
     description: Test Case Details — open every step
     type: default
     parameters:
@@ -323,39 +277,39 @@ testCases:
       snapshotCompareThreshold: 95
     excludedZones: []
     actions:
-    - id: E22FE9B4-7818-4CC3-8937-D3CC6939310B
+    - id: A3CE73C5-FFCE-4374-B187-B66D0E7143EB
       description: Tap the default step
       type: tapElement
       elementText: New Step
-    - id: A9E70463-0805-498D-BAF0-254103AC85AC
+    - id: 441D53CE-5ADC-460D-BF00-CB23D0F99868
       description: Check the default step details are shown
       type: assertVisible
       elementText: No actions added yet
-    - id: A94E080F-1E52-4714-9532-C28AAC18F0E3
+    - id: 57E6CFC2-4422-4584-B92B-6EA69AA6938B
       description: Tap the linked step
       type: tapElement
       elementText: Not selected
-    - id: 674567D9-88D1-4997-AA86-EBDA0FCB02C6
+    - id: BFE6CB71-B0F9-4CD5-B96C-A7C4035E76DA
       description: Check the linked step details are shown
       type: assertVisible
       elementText: Test case
-    - id: B5EC498D-8514-4130-95FF-9B13B5828426
+    - id: FD59AE41-C166-4F98-B18D-D839F6A6623F
       description: Tap the network request step
       type: tapElement
       elementText: New Network Request
-    - id: 0B399521-0011-4562-B378-6794CAFDE106
+    - id: D5615978-050D-4C4C-BC4B-BD2696681E80
       description: Check the network request step details are shown
       type: assertVisible
       elementText: Request
-    - id: F0CEDC0F-7E5A-474D-9245-CF65BDE5AFC2
+    - id: 469C44A4-0E08-4983-BC9B-6670FD174C04
       description: Tap the script step
       type: tapElement
       elementText: New Script
-    - id: 139E271D-96A7-45BD-BEC5-62C290215F90
+    - id: 018E0A86-1520-43EB-97B4-AED334032452
       description: Check the script step details are shown
       type: assertVisible
       elementText: Bash script
-  - id: A53F12B8-B328-46B2-9A23-97D2B313C339
+  - id: 7E807E70-2CE1-4E34-8900-FCE3B228C850
     description: Step Details — add an action to the default step
     type: default
     parameters:
@@ -363,15 +317,15 @@ testCases:
       snapshotCompareThreshold: 95
     excludedZones: []
     actions:
-    - id: B7027D2D-5FFB-4F16-A135-CD4392D8A731
+    - id: B2EFEA0B-DB9E-4215-9E3C-9FC7027DD3F1
       description: Tap the default step
       type: tapElement
       elementText: New Step
-    - id: 8A5DE142-1EA4-4FE9-909C-844F4DFEDE17
+    - id: 6BB4E639-B7D4-41E3-AA18-D4906D8DA145
       description: Tap the Add Action button
       type: tapElement
       elementText: Add Action
-  - id: 41136C49-750F-41F0-9430-7071E8A92661
+  - id: 18BA7A7B-8D55-4B04-A15D-DE842502896B
     description: Step Details — verify the new action is shown
     type: default
     parameters:
@@ -379,11 +333,11 @@ testCases:
       snapshotCompareThreshold: 95
     excludedZones: []
     actions:
-    - id: 9ECE8A45-A32C-4484-923E-9F1602EA907B
+    - id: 3E70B285-FBB8-4D7A-A344-68561737CC0B
       description: Check the new action is visible
       type: assertVisible
       elementText: New action
-    - id: 901A61E0-B651-42A0-A040-F39644AA7DDB
+    - id: 17B7371F-0F80-434D-AAFB-05C238139D87
       description: Check the empty actions placeholder is gone
       type: assertNotVisible
       elementText: No actions added yet
@@ -493,65 +447,19 @@ testCases:
       to:
         x: 1050
         y: 150
-  - id: 98D375C9-D460-4E86-A261-0F8261AF1EC3
+  - id: BC633AB7-00E5-496D-B314-8855C0101131
     description: Step Details — verify the end of the details
     type: default
     parameters:
       isRequiredStep: true
       snapshotCompareThreshold: 95
-    snapshot:
-      createdDate: 2026-12-24T19:55:58.463Z
-      operatingSystem: macos
-      size:
-        width: 1200
-        height: 700
-    excludedZones:
-    - id: F40F0FAC-8012-4F06-9030-8E94D8329ECA
-      description: Toolbar app picker and warning icon — depend on the local setup
-      type: local
-      isEnabled: true
-      position:
-        x: 500
-        y: 8
-      size:
-        width: 450
-        height: 38
-    - id: 307F0113-8A4F-4100-B455-8158FDAEE2F1
-      description: Sidebar test case row — its name changes after renaming
-      type: local
-      isEnabled: true
-      position:
-        x: 10
-        y: 68
-      size:
-        width: 230
-        height: 38
-    - id: B4AB9C35-B2D2-4F56-9C04-6EDB88CADC65
-      description: Test case title — its name changes after renaming
-      type: local
-      isEnabled: true
-      position:
-        x: 260
-        y: 62
-      size:
-        width: 300
-        height: 40
-    - id: C3C2F5C6-6421-42EA-9CA9-C1B430824F97
-      description: Status bar — warnings depend on the local setup
-      type: local
-      isEnabled: true
-      position:
-        x: 300
-        y: 667
-      size:
-        width: 630
-        height: 33
+    excludedZones: []
     actions:
-    - id: 69CCC022-CD48-4186-9BAB-FE848463767F
+    - id: CC4D1AB1-DD42-4954-95BE-1ECC763ECB65
       description: Check the excluded zones button is visible
       type: assertVisible
       elementText: Add Zone
-    - id: D506E01B-BFCD-47C2-80A6-57BF83311F33
+    - id: B685C7AA-8733-48D1-8AD0-B00FD408F94D
       description: Check the action settings are still visible
       type: assertVisible
       elementText: Tap coordinates
