@@ -1,0 +1,638 @@
+id: 2BD88C77-1133-42FE-8149-57D78AA4E257
+name: Qampanion
+updatedDate: 2026-12-28T18:24:40.021Z
+parameters:
+  aiBaseURL: ''
+  aiModel: ''
+  environments: []
+  isSelfHealingEnabled: false
+  selfHealingMaxCallsPerStep: 2
+  selfHealingMaxCallsPerTestCase: 5
+  selfHealingPrompt: ''
+testCases:
+- id: 6C5FC059-4FE5-4F72-8855-AA348D3532B4
+  name: Open Empty Project Flow
+  description: Verify that an empty project opens and shows the empty state
+  createdDate: 2026-12-24T19:04:21.227Z
+  updatedDate: 2026-12-24T19:04:21.227Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: D3F536B1-CC91-4C8D-BA62-6F2775E879DC
+    description: Create and open an empty sandbox project
+    type: script
+    isRequired: true
+    script: |-
+      set -eu
+      APP="${QAMPANION_UI_TEST_APP:-/Applications/Qampanion.app}"
+      RUNNER="${QAMPANION_UI_TEST_RUNNER:-/Applications/Qampanion.app/Contents/MacOS/QampanionCLI}"
+      DIR="${TMPDIR:-/tmp}/qampanion-ui-tests"
+      rm -rf "$DIR" && mkdir -p "$DIR"
+      "$RUNNER" create-project --path "$DIR" --name Sandbox > /dev/null
+      open -a "$APP" "$DIR/Sandbox.qpn"
+  - id: 0337EDAD-89C9-4FC0-A8E7-A49E3D4756D8
+    description: Empty Project Screen — verify the empty state is shown
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: FED0D29F-B8AB-4564-9A2F-D60039AA9FEC
+      description: Check the empty state title is visible
+      type: assertVisible
+      elementText: No test cases yet
+    - id: 754A5329-04DB-48B2-BB8F-78EB425E9644
+      description: Check the Create Test Case button is visible
+      type: assertVisible
+      elementText: Create Test Case
+- id: EA0D0F1C-CD12-4B7C-B4EA-948040B7074A
+  name: Test Case Creating Flow
+  description: Verify that a user can create a test case in an empty project
+  createdDate: 2026-12-24T19:04:21.351Z
+  updatedDate: 2026-12-24T19:04:21.351Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: 23426ADD-56C2-4C6A-9D86-258A6928065C
+    description: Open Empty Project
+    type: linkedSteps
+    isRequired: true
+    testCaseID: 6C5FC059-4FE5-4F72-8855-AA348D3532B4
+  - id: 095CB515-9CBF-44E8-A425-E68CC1724BB3
+    description: Empty Project Screen — create a test case
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: DD050975-424D-460C-B5BA-CEC3728CC0CB
+      description: Tap the Create Test Case button
+      type: tapElement
+      elementText: Create Test Case
+  - id: BE728090-B7C7-4820-B21D-F7FCF43EBB83
+    description: Test Case List — verify the new test case is shown
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 4701BC04-3C09-4311-90FC-5814228FA7B9
+      description: Check the new test case is visible
+      type: assertVisible
+      elementText: New test case
+    - id: 71C3FA8A-E826-4283-ABBE-772D916C7DB6
+      description: Check the empty state is gone
+      type: assertNotVisible
+      elementText: No test cases yet
+- id: 573B9BDB-62D4-49AF-91BC-E24D43B57BF6
+  name: Test Case Opening Flow
+  description: Verify that a user can open a new test case and see its empty step list
+  createdDate: 2026-12-24T19:04:21.530Z
+  updatedDate: 2026-12-24T19:04:21.530Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: 12557730-A2FB-4469-BFD1-2925F246B3CE
+    description: Create Test Case
+    type: linkedSteps
+    isRequired: true
+    testCaseID: EA0D0F1C-CD12-4B7C-B4EA-948040B7074A
+  - id: FD2C2B2A-DD50-49D1-BD4C-A83C1D0035DF
+    description: Test Case List — finish renaming and open the test case
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 1316EF23-2A03-4D13-8F53-BB52DC8E9A62
+      description: Tap the Cases heading to finish renaming
+      type: tapElement
+      elementText: Cases
+    - id: D6E896CA-D3B4-45C6-991E-7291FEE58012
+      description: Wait for the rename to finish
+      type: wait
+      seconds: 1
+    - id: B66ADC5E-95D0-4DF9-BFCD-C0F6383CCC24
+      description: Tap the new test case
+      type: tapElement
+      elementText: New test case
+    - id: 1C5D82B2-43EB-41E6-A7E4-33C1428D546D
+      description: Wait for the selection
+      type: wait
+      seconds: 1
+    - id: E0E20049-9A3C-468D-B4B3-94EB7DCDDB99
+      description: Tap the new test case again
+      type: tapElement
+      elementText: New test case
+  - id: AE02D4DA-DB78-4685-BF0E-D3747D2FED81
+    description: Test Case Details — verify the empty step list is shown
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 18350C2E-EB65-46C8-B100-FF53C1D0B59B
+      description: Check the empty steps title is visible
+      type: assertVisible
+      elementText: No steps yet
+    - id: C8CA8868-36B2-4FED-9308-6C6BCED227BF
+      description: Check the Create Step menu is visible
+      type: assertVisible
+      elementText: Create Step
+- id: 7904FDE2-9D4A-4F74-AEA5-5256E7848B8F
+  name: Step Creating Flow
+  description: Verify that a user can create a step of every kind, open each of them and add an action
+  createdDate: 2026-12-24T19:04:21.785Z
+  updatedDate: 2026-12-24T19:04:21.785Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: E23A5668-68A1-4CF4-87FC-5A4BF135DADA
+    description: Open Test Case
+    type: linkedSteps
+    isRequired: true
+    testCaseID: 573B9BDB-62D4-49AF-91BC-E24D43B57BF6
+  - id: C344C1D5-A278-46A7-8871-E49CE62F2398
+    description: Test Case Details — create a step of every kind
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: DAEE1824-2FF1-4DA5-95F6-DE25D7E07961
+      description: Tap the Create Step menu
+      type: tapElement
+      elementText: Create Step
+    - id: D69B6124-C9F9-47E8-B970-7F8A21D06D3A
+      description: Wait for the menu to open
+      type: wait
+      seconds: 1
+    - id: 5B722F7D-68EB-4729-8A83-06861A346781
+      description: Tap the Create Default Step item
+      type: tapElement
+      elementText: Create Default Step
+    - id: E0ADE21C-8E06-4023-AF9D-0DAC5399824D
+      description: Wait for the menu to close
+      type: wait
+      seconds: 1
+    - id: D6D8BD09-D85F-4C3B-AC5F-9F3EE5B5A3C4
+      description: Tap the Create Step menu
+      type: tapElement
+      elementText: Create Step
+    - id: 663B6141-4B37-423E-9A71-46772DAB5D01
+      description: Wait for the menu to open
+      type: wait
+      seconds: 1
+    - id: 5FEB2B82-203F-428E-9B69-790B30766366
+      description: Tap the Create Linked Step item
+      type: tapElement
+      elementText: Create Linked Step
+    - id: E6487212-93E8-4D38-AFE6-4B1522942771
+      description: Wait for the menu to close
+      type: wait
+      seconds: 1
+    - id: 1ED8309B-BCB5-40CE-A083-CB2F3AA324D6
+      description: Tap the Create Step menu
+      type: tapElement
+      elementText: Create Step
+    - id: 63393799-BF7A-4C5B-B60C-CC8795E87669
+      description: Wait for the menu to open
+      type: wait
+      seconds: 1
+    - id: 32382F73-5331-4D44-AC32-B7D3F3876EA4
+      description: Tap the Create Network Request Step item
+      type: tapElement
+      elementText: Create Network Request Step
+    - id: 7593BF94-5937-4A7E-B471-81EEDC1630D4
+      description: Wait for the menu to close
+      type: wait
+      seconds: 1
+    - id: 4BF07970-1B1E-4127-8C4D-9FDD02241933
+      description: Tap the Create Step menu
+      type: tapElement
+      elementText: Create Step
+    - id: ABE79E2C-C75A-41DF-9F6A-099178C08A19
+      description: Wait for the menu to open
+      type: wait
+      seconds: 1
+    - id: 72C9C6DD-DB93-43A9-BDDE-7A2FA4836C6F
+      description: Tap the Create Script Step item
+      type: tapElement
+      elementText: Create Script Step
+    - id: 2A9C3BEC-FF60-4D0B-99A5-16906AB587A8
+      description: Wait for the menu to close
+      type: wait
+      seconds: 1
+  - id: FE1D79E8-2EEC-4832-9BCC-926D146FB494
+    description: Test Case Details — verify all step kinds are shown
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 6ACD9C60-6456-458F-8A96-2D605B9CB957
+      description: Check the default step is visible
+      type: assertVisible
+      elementText: New Step
+    - id: 7BAC5A5A-FC0F-4F46-8040-0A62777C083E
+      description: Check the linked step is visible
+      type: assertVisible
+      elementText: Not selected
+    - id: EED72348-D6B0-4FDE-B624-7AC4E2FFBDA8
+      description: Check the network request step is visible
+      type: assertVisible
+      elementText: New Network Request
+    - id: ADD9DB91-8C87-4068-877A-9975808430E0
+      description: Check the script step is visible
+      type: assertVisible
+      elementText: New Script
+    - id: C1700DBA-0483-4266-9AE7-BB291B6BFB11
+      description: Check the empty steps title is gone
+      type: assertNotVisible
+      elementText: No steps yet
+  - id: 1550340C-C6D0-4237-B10B-326A3620CB3A
+    description: Test Case Details — open every step
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: A3CE73C5-FFCE-4374-B187-B66D0E7143EB
+      description: Tap the default step
+      type: tapElement
+      elementText: New Step
+    - id: 441D53CE-5ADC-460D-BF00-CB23D0F99868
+      description: Check the default step details are shown
+      type: assertVisible
+      elementText: No actions added yet
+    - id: 57E6CFC2-4422-4584-B92B-6EA69AA6938B
+      description: Tap the linked step
+      type: tapElement
+      elementText: Not selected
+    - id: BFE6CB71-B0F9-4CD5-B96C-A7C4035E76DA
+      description: Check the linked step details are shown
+      type: assertVisible
+      elementText: Test case
+    - id: FD59AE41-C166-4F98-B18D-D839F6A6623F
+      description: Tap the network request step
+      type: tapElement
+      elementText: New Network Request
+    - id: D5615978-050D-4C4C-BC4B-BD2696681E80
+      description: Check the network request step details are shown
+      type: assertVisible
+      elementText: Request
+    - id: 469C44A4-0E08-4983-BC9B-6670FD174C04
+      description: Tap the script step
+      type: tapElement
+      elementText: New Script
+    - id: 018E0A86-1520-43EB-97B4-AED334032452
+      description: Check the script step details are shown
+      type: assertVisible
+      elementText: Bash script
+  - id: 7E807E70-2CE1-4E34-8900-FCE3B228C850
+    description: Step Details — add an action to the default step
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: B2EFEA0B-DB9E-4215-9E3C-9FC7027DD3F1
+      description: Tap the default step
+      type: tapElement
+      elementText: New Step
+    - id: 6BB4E639-B7D4-41E3-AA18-D4906D8DA145
+      description: Tap the Add Action button
+      type: tapElement
+      elementText: Add Action
+  - id: 18BA7A7B-8D55-4B04-A15D-DE842502896B
+    description: Step Details — verify the new action is shown
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 3E70B285-FBB8-4D7A-A344-68561737CC0B
+      description: Check the new action is visible
+      type: assertVisible
+      elementText: New action
+    - id: 17B7371F-0F80-434D-AAFB-05C238139D87
+      description: Check the empty actions placeholder is gone
+      type: assertNotVisible
+      elementText: No actions added yet
+- id: E3A198E8-0034-41BD-AEAD-2BE71897E768
+  name: Action Settings Flow
+  description: Verify that a user can open the settings of an action and reach the end of the step details
+  createdDate: 2026-12-24T19:04:22.993Z
+  updatedDate: 2026-12-24T19:04:22.993Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: 1DF445B8-4F9C-447A-B4D3-53E393B0FD07
+    description: Open Test Case
+    type: linkedSteps
+    isRequired: true
+    testCaseID: 573B9BDB-62D4-49AF-91BC-E24D43B57BF6
+  - id: A8F7723F-31A0-4D66-B541-9FBB3A72FE89
+    description: Test Case Details — create a default step
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: DAC06E71-BF81-42E1-B024-E05E30AC3952
+      description: Tap the Create Step menu
+      type: tapElement
+      elementText: Create Step
+    - id: 41DBFAA5-95ED-4E17-8580-64B47ECB11F8
+      description: Wait for the menu to open
+      type: wait
+      seconds: 1
+    - id: 50AFC10A-0D31-4D85-8C9D-BB1DFBF86D30
+      description: Tap the Create Default Step item
+      type: tapElement
+      elementText: Create Default Step
+    - id: 308B2732-8F12-4911-9829-4F7D814AA7CE
+      description: Wait for the menu to close
+      type: wait
+      seconds: 1
+    - id: F10E7DED-F932-4CB7-B345-F903AE598E54
+      description: Check the new step is visible
+      type: assertVisible
+      elementText: New Step
+  - id: 2F2A22A4-7388-4E16-8CDB-60DA9573983D
+    description: Step Details — add an action
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 475149D8-9C81-4C7F-8AE8-5ECEAFF232C6
+      description: Tap the new step
+      type: tapElement
+      elementText: New Step
+    - id: BF5EC25A-C5EA-4475-BB8B-F1B6CDB03491
+      description: Tap the Add Action button
+      type: tapElement
+      elementText: Add Action
+    - id: CE181848-DF9A-4BB1-AD0D-23F9485837B0
+      description: Check the new action is visible
+      type: assertVisible
+      elementText: New action
+  - id: FD0DAFA0-E287-4236-9E63-147304331A6C
+    description: Step Details — expand the action settings
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 6AF671B7-4AA0-4E24-8AEE-D6C8F5C70303
+      description: Tap the new action
+      type: tapElement
+      elementText: New action
+    - id: 03A1C6F3-6381-4711-9618-91487E3E7ECF
+      description: Check the action settings are expanded
+      type: assertVisible
+      elementText: Go Down
+  - id: 9CF49DAB-0DDE-4136-9B00-54B64447C6E8
+    description: Step Details — scroll to the end of the details
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 9AF8FCBB-DE38-4C33-AACB-2A831E008B65
+      description: Scroll the step details to the bottom
+      type: swipe
+      from:
+        x: 1050
+        y: 600
+      to:
+        x: 1050
+        y: 150
+    - id: FE654AE5-7D34-4FB0-B989-393C0DB1F285
+      description: Scroll the step details to the bottom again
+      type: swipe
+      from:
+        x: 1050
+        y: 600
+      to:
+        x: 1050
+        y: 150
+  - id: BC633AB7-00E5-496D-B314-8855C0101131
+    description: Step Details — verify the end of the details
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: CC4D1AB1-DD42-4954-95BE-1ECC763ECB65
+      description: Check the excluded zones button is visible
+      type: assertVisible
+      elementText: Add Zone
+    - id: B685C7AA-8733-48D1-8AD0-B00FD408F94D
+      description: Check the action settings are still visible
+      type: assertVisible
+      elementText: Tap coordinates
+- id: 820C8C32-8CA0-48FE-BCCF-63BE8C19CEA8
+  name: Project Settings Flow
+  description: Verify that every main section of the project settings opens and shows its basic elements
+  createdDate: 2026-12-24T19:04:23.766Z
+  updatedDate: 2026-12-24T19:04:23.766Z
+  parameters:
+    snapshotsCompareTimeInterval: 1
+  defaultValues:
+    excludedZones: []
+    snapshotThreshold: 95
+  steps:
+  - id: 436C7177-C844-4374-9FC5-912F2A45F8AF
+    description: Open Test Case
+    type: linkedSteps
+    isRequired: true
+    testCaseID: 573B9BDB-62D4-49AF-91BC-E24D43B57BF6
+  - id: F0CF2154-C34A-477D-B6F8-6A2E038099BC
+    description: Test Case Details — open the project settings
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: C9949335-0F89-419C-BAC2-0B99589DAD12
+      description: Tap the Settings button
+      type: tapElement
+      elementText: Settings
+  - id: 73FA5057-E245-4DD3-A925-90FC900CDAE6
+    description: Project Settings — verify the Project section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 93C84D02-22E1-4499-9A60-B8DF5A487E68
+      description: Check the General heading is visible
+      type: assertVisible
+      elementText: General
+    - id: BA4282D2-9D4B-443B-876F-E619850B26C4
+      description: Check the project name field is visible
+      type: assertVisible
+      elementText: Project name
+    - id: 9EC14CC5-ED6E-4233-9C02-804E1A2296B9
+      description: Check the Environments heading is visible
+      type: assertVisible
+      elementText: Environments
+    - id: 5D8C4304-0181-4FE5-A974-B0D1470BEBD5
+      description: Check the Create Environment button is visible
+      type: assertVisible
+      elementText: Create Environment
+  - id: 3ADD2E1D-0AE2-4FD5-A936-CA70451CBCA8
+    description: Project Settings — open and verify the Dependencies section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: D861EB70-4BDB-4B7D-AF24-8FB9BAD36F15
+      description: Tap the Dependencies section
+      type: tapElement
+      elementText: Dependencies
+    - id: 2D528C95-285E-415B-9D22-08E9618869BF
+      description: Check the required dependencies title is visible
+      type: assertVisible
+      elementText: Required Dependencies
+    - id: 7DE90EE1-3B06-4BF2-9EBC-ECFEBFC48BE7
+      description: Check the dependencies directory link is visible
+      type: assertVisible
+      elementText: Open Dependencies Directory
+  - id: 3D3477AC-0C03-41F6-8649-71FD1AB1874F
+    description: Project Settings — open and verify the Devices section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 2EAC3A7D-D6A9-49A1-A039-14E3B4B74FEA
+      description: Tap the Devices section
+      type: tapElement
+      elementText: Devices
+    - id: 61C35DD9-813D-4061-BBC4-84FAB37E4772
+      description: Check the device creation heading is visible
+      type: assertVisible
+      elementText: Device creation
+    - id: 773F9EBD-36E4-441C-BE35-3C339F37EF14
+      description: Check the operating system choice is visible
+      type: assertVisible
+      elementText: Operating system
+    - id: 16261189-CFB9-425E-80DD-94AF2A3797E7
+      description: Check the Create Device button is visible
+      type: assertVisible
+      elementText: Create Device
+  - id: BFC8212F-935B-4B2F-8427-0D6BF333237F
+    description: Project Settings — open and verify the Applications section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 0E7DB2D0-C270-4E30-8953-B152BA654816
+      description: Tap the Applications section
+      type: tapElement
+      elementText: Applications
+    - id: D1BB53F3-5B85-4643-81D2-3F57BD356AAC
+      description: Check the import heading is visible
+      type: assertVisible
+      elementText: Import application
+    - id: 03739034-A017-45AA-ADDF-07C5A3A0E223
+      description: Check the imported applications heading is visible
+      type: assertVisible
+      elementText: Imported applications
+  - id: 5662EF18-EFD9-4522-8510-AD25740BCFC7
+    description: Project Settings — open and verify the CLI/MCP section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: A902374B-FD5B-49FC-A226-86D55BD758F9
+      description: Tap the CLI/MCP section
+      type: tapElement
+      elementText: CLI/MCP
+    - id: 59EFC970-AAE4-4857-AE16-5498F53955A1
+      description: Check the additional tools title is visible
+      type: assertVisible
+      elementText: Additional Tools
+    - id: BBB7E53D-FF14-4A8D-AA46-EBF25C23A5E3
+      description: Check the MCP heading is visible
+      type: assertVisible
+      elementText: MCP
+    - id: 88A88692-DBED-48FE-8169-7FB16658B4E7
+      description: Check the Install AI Skill button is visible
+      type: assertVisible
+      elementText: Install AI Skill
+  - id: 73499267-EDA3-4E1F-B12E-8645809F9A1A
+    description: Project Settings — open and verify the Data & Privacy section
+    type: default
+    parameters:
+      isRequiredStep: true
+      snapshotCompareThreshold: 95
+    excludedZones: []
+    actions:
+    - id: 75209141-7289-4226-8EAB-F640D0C2784D
+      description: Tap the Data and Privacy section
+      type: tapElement
+      elementText: Data & Privacy
+    - id: DE8F888B-084C-4856-90E3-3EEB0BC02A19
+      description: Check the storage heading is visible
+      type: assertVisible
+      elementText: Storage
+    - id: 36736D37-B8FD-41BF-9C7F-A734A1464C22
+      description: Check the Open Cache Folder button is visible
+      type: assertVisible
+      elementText: Open Cache Folder
+testPlans:
+- id: 95697AD6-86D7-44BD-87FE-C36E3B593FBC
+  name: Smoke
+  description: Verify the main empty-project flows of the app
+  createdDate: 2026-12-24T19:04:24.884Z
+  updatedDate: 2026-12-24T19:04:24.884Z
+  testCaseIDs:
+  - 573B9BDB-62D4-49AF-91BC-E24D43B57BF6
+  - 6C5FC059-4FE5-4F72-8855-AA348D3532B4
+  - 7904FDE2-9D4A-4F74-AEA5-5256E7848B8F
+  - 820C8C32-8CA0-48FE-BCCF-63BE8C19CEA8
+  - E3A198E8-0034-41BD-AEAD-2BE71897E768
+  - EA0D0F1C-CD12-4B7C-B4EA-948040B7074A

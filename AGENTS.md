@@ -236,6 +236,22 @@ Swift Package Manager finds new Core files. Do not add file entries to `project.
 - Do not use `Issue.record`, `Task.sleep`, `try!`, `DispatchSemaphore` or `.serialized`.
 - Put shared builders in `QampanionCore/Tests/QampanionCoreTests/Support/`. The temporary folder helper is in `.../Helpers/TemporaryDirectory.swift`.
 
+## UI tests
+
+UI tests of the app are in `Qampanion.qpn` (plan `Smoke`). CI runs them on every pull request.
+
+- After you change what the user sees or does in the app, ask if you should add or update UI tests.
+  Ask when the work is done, before you open the pull request.
+- Name the changed screens and the test scenarios that you propose.
+- Do not add or change tests until the user agrees.
+- Always load the `qampanion` skill before you create or change tests, and follow it.
+  If the skill is not available, tell the user and do not write the tests.
+- Tests find elements by their text. If you rename or remove a text, say which tests can fail.
+- Do not ask for changes that the user cannot see, for example a refactoring.
+- Edit the project only with the Qampanion CLI or MCP. Add new test cases to the `Smoke` plan.
+- Check elements. Do not add snapshots until the owners agree.
+- The repository is public. Keep personal data, private paths and device names out of the project.
+
 ## Commits and pull requests
 
 - Use Conventional Commits: `feat(core): ...`, `fix(cli): ...`, `test(core): ...`, `docs: ...`.
