@@ -21,8 +21,8 @@ env:
   SWIFTFORMAT_SHA256: 0e72c4bbd35c795723fcb1d9baf672eecac1a9569fed1bd8afc2f79f0c0ce67b
   SWIFTLINT_VERSION: 0.65.1
   SWIFTLINT_SHA256: c1e429b0599cf1b516f369a2d9ec04eaf0e436f3c12b637df8851fa52ff694d0
-  # No UI tests on a tag: release.yml calls this workflow there.
-  RUN_UI_TESTS: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/main' }}
+  # The test plan Smoke in Qampanion.qpn. No UI tests on a tag: release.yml calls this workflow there.
+  UI_TEST_PLAN_ID: 95697AD6-86D7-44BD-87FE-C36E3B593FBC
 
 # The label xcode-27 is a GitHub-hosted macOS arm64 image with Xcode 27.
 # The project needs Xcode 27 or later (Swift 6.4) and macOS 26 or later.
@@ -33,7 +33,7 @@ jobs:
     timeout-minutes: 75
     # Used by the comment job.
     outputs:
-      ui_comment: ${{ steps.publish.outputs.comment }}
+      ui_report: ${{ steps.publish.outputs.report }}
     steps:
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -92,317 +92,98 @@ jobs:
             -skipPackagePluginValidation \
             ENABLE_HARDENED_RUNTIME=NO
 
-      - name: Find the built app
-        if: env.RUN_UI_TESTS == 'true'
-        run: |
-          set -euo pipefail
-          app="$RUNNER_TEMP/DerivedData/Build/Products/Debug/Qampanion.app"
-          test -x "$app/Contents/MacOS/QampanionCLI"
-          {
-            echo "QAMPANION_UI_TEST_APP=$app"
-            echo "QAMPANION_APP_VERSION=$("$app/Contents/MacOS/QampanionCLI" --version)"
-          } >> "$GITHUB_ENV"
+      # The runner starts at 1024x768. The app window is wider, so the step details would be off the screen.
+      - name: Set the display resolution
+        if: github.ref_type != 'tag'
+        run: swift Scripts/set-display-resolution.swift
 
       # The test runner is the released Qampanion. The app under test is the app built in this run.
-      # A fully qualified cask name trusts only this cask. A failure shows up as a failed UI test step.
+      # A fully qualified cask name trusts only this cask.
       - name: Install the released Qampanion as the test runner
-        id: runner
-        if: env.RUN_UI_TESTS == 'true'
-        continue-on-error: true
-        timeout-minutes: 15
-        env:
-          HOMEBREW_NO_ANALYTICS: 1
-          HOMEBREW_NO_ENV_HINTS: 1
+        if: github.ref_type != 'tag'
         run: |
-          set -euo pipefail
           brew install --cask qampanion/tap/qampanion
-          runner="$(brew --prefix)/bin/qampanion"
-          test -x "$runner"
-          {
-            echo "QAMPANION_UI_TEST_RUNNER=$runner"
-            echo "QAMPANION_RUNNER_VERSION=$("$runner" --version)"
-          } >> "$GITHUB_ENV"
+          qampanion --version
 
-      # On a small display the app window is smaller than 1200x700 and the snapshots can not be compared.
-      - name: Set the display resolution
-        if: env.RUN_UI_TESTS == 'true'
-        continue-on-error: true
-        timeout-minutes: 5
-        run: |
-          set -euo pipefail
-          results="$RUNNER_TEMP/ui-test-results"
-          mkdir -p "$results"
-          cat > "$RUNNER_TEMP/display.swift" <<'SWIFT'
-          import CoreGraphics
-          import Foundation
-
-          let minWidth = 1920
-          let minHeight = 1080
-
-          func describe(_ mode: CGDisplayMode) -> String {
-              "\(mode.width)x\(mode.height) (\(mode.pixelWidth)x\(mode.pixelHeight) pixels, \(Int(mode.refreshRate)) Hz)"
-          }
-
-          var ids = [CGDirectDisplayID](repeating: 0, count: 16)
-          var count: UInt32 = 0
-          guard CGGetActiveDisplayList(UInt32(ids.count), &ids, &count) == .success, count > 0 else {
-              print("No active display.")
-              exit(0)
-          }
-
-          let active = Array(ids.prefix(Int(count)))
-          let main = CGMainDisplayID()
-          let display = active.contains(main) ? main : active[0]
-          print("Active displays: \(count). Using display \(display).")
-
-          guard let current = CGDisplayCopyDisplayMode(display) else {
-              print("No current mode.")
-              exit(0)
-          }
-          print("Current mode: \(describe(current))")
-
-          let options = [kCGDisplayShowDuplicateLowResolutionModes: true] as CFDictionary
-          let modes = (CGDisplayCopyAllDisplayModes(display, options) as? [CGDisplayMode] ?? [])
-              .filter { $0.isUsableForDesktopGUI() }
-          print("Available modes:")
-          for mode in modes.sorted(by: { ($0.width, $0.height) < ($1.width, $1.height) }) {
-              print("  \(describe(mode))")
-          }
-
-          if current.width >= minWidth, current.height >= minHeight {
-              print("The current mode is large enough. No change.")
-              exit(0)
-          }
-
-          let candidates = modes.filter { $0.width >= minWidth && $0.height >= minHeight }
-          guard let target = candidates.min(by: {
-              ($0.width * $0.height, -$0.refreshRate) < ($1.width * $1.height, -$1.refreshRate)
-          }) else {
-              print("::warning::No display mode of \(minWidth)x\(minHeight) or more exists. The mode stays as it is.")
-              exit(0)
-          }
-
-          print("Setting mode: \(describe(target))")
-          var config: CGDisplayConfigRef?
-          guard CGBeginDisplayConfiguration(&config) == .success, let config else {
-              print("::warning::Can not begin the display configuration.")
-              exit(0)
-          }
-          CGConfigureDisplayWithDisplayMode(config, display, target, nil)
-          let result = CGCompleteDisplayConfiguration(config, .forSession)
-          if result != .success {
-              print("::warning::Setting the display mode failed with code \(result.rawValue).")
-              exit(0)
-          }
-
-          Thread.sleep(forTimeInterval: 2)
-          if let after = CGDisplayCopyDisplayMode(display) {
-              print("Mode after the change: \(describe(after))")
-          }
-          SWIFT
-          swift "$RUNNER_TEMP/display.swift" 2>&1 | tee "$results/display.txt" || echo "::warning::The display script failed."
-
-      - name: Print the UI test diagnostics
-        if: env.RUN_UI_TESTS == 'true'
-        timeout-minutes: 5
-        run: |
-          set -euo pipefail
-          results="$RUNNER_TEMP/ui-test-results"
-          mkdir -p "$results"
-          {
-            echo "== macOS"
-            sw_vers
-            echo "== Appearance"
-            defaults read -g AppleInterfaceStyle 2> /dev/null || echo "Light (AppleInterfaceStyle is not set)"
-            echo "== Displays"
-            system_profiler SPDisplaysDataType | grep -E "Resolution|Display Type|Main Display|Mirror" \
-              || echo "no display information"
-            echo "== App signature"
-            codesign -dv "$QAMPANION_UI_TEST_APP" 2>&1 | grep -E "Signature|flags|TeamIdentifier" || true
-            echo "== Versions"
-            echo "runner: ${QAMPANION_RUNNER_VERSION:-not installed}"
-            echo "app under test: $QAMPANION_APP_VERSION"
-            echo "== check-dependencies"
-            if [ -n "${QAMPANION_UI_TEST_RUNNER:-}" ]; then
-              "$QAMPANION_UI_TEST_RUNNER" check-dependencies --platform macos --json \
-                || echo "check-dependencies failed with exit code $?"
-            else
-              echo "skipped: the runner is not installed"
-            fi
-          } 2>&1 | tee "$results/diagnostics.txt"
-
-      # Does not block the merge yet. A failure shows as a red step, in the summary and in the PR comment.
+      # A failed test case fails this job, so it blocks the merge.
       - name: Run the UI tests
-        id: ui
-        if: env.RUN_UI_TESTS == 'true'
-        continue-on-error: true
+        if: github.ref_type != 'tag'
         timeout-minutes: 20
+        # The setup script of the test plan opens this app.
         env:
-          INSTALL_OUTCOME: ${{ steps.runner.outcome }}
+          QAMPANION_UI_TEST_APP: ${{ runner.temp }}/DerivedData/Build/Products/Debug/Qampanion.app
         run: |
-          set -euo pipefail
-          if [ "$INSTALL_OUTCOME" != "success" ]; then
-            echo "::error::The released Qampanion is not installed, so the UI tests can not run."
-            exit 1
-          fi
-          results="$RUNNER_TEMP/ui-test-results"
-          mkdir -p "$results"
-          cli="$QAMPANION_UI_TEST_RUNNER"
-          {
-            echo "Runner: Qampanion $QAMPANION_RUNNER_VERSION"
-            echo "App under test: Qampanion $QAMPANION_APP_VERSION"
-          } | tee "$results/run-test-plan.log"
-          plan_id="$("$cli" get-test-plans --project Qampanion.qpn --json \
-            | jq -r '.[] | select(.name == "Smoke") | .id')"
-          if [ -z "$plan_id" ]; then
-            echo "::error::The test plan Smoke is not in Qampanion.qpn."
-            exit 1
-          fi
-          echo "plan_id=$plan_id" >> "$GITHUB_OUTPUT"
-          status=0
-          "$cli" run-test-plan \
+          qampanion run-test-plan \
             --project Qampanion.qpn \
             --bundle "$QAMPANION_UI_TEST_APP" \
             --device-id this-mac \
-            --test-plan-id "$plan_id" 2>&1 | tee -a "$results/run-test-plan.log" || status=$?
-          exit "$status"
-
-      # The plan report is written even when test cases fail. The reports and screenshots are in
-      # ~/Library/Caches/Qampanion/outputs/<test plan ID>/. The logs are in ~/Library/Caches/Qampanion/logs.
-      - name: Report the UI test result
-        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
-        timeout-minutes: 5
-        env:
-          UI_OUTCOME: ${{ steps.ui.outcome }}
-          PLAN_ID: ${{ steps.ui.outputs.plan_id }}
-        run: |
-          set -euo pipefail
-          cache="$HOME/Library/Caches/Qampanion"
-          results="$RUNNER_TEMP/ui-test-results"
-          report="$cache/outputs/$PLAN_ID/report.md"
-          mkdir -p "$results"
-          for folder in outputs logs; do
-            if [ -d "$cache/$folder" ]; then
-              cp -R "$cache/$folder" "$results/$folder"
-            fi
-          done
-
-          if [ "$UI_OUTCOME" = "success" ]; then
-            headline="UI tests passed"
-          else
-            headline="❌ UI tests failed. They do not block the merge yet."
-          fi
-
-          versions="Runner: Qampanion ${QAMPANION_RUNNER_VERSION:-not installed}. App under test: Qampanion $QAMPANION_APP_VERSION (built in this run)."
-
-          # The table of the report without the links (they point into the artifact) and with short reasons.
-          {
-            echo "### $headline"
-            echo
-            echo "$versions"
-            echo
-            if [ -n "$PLAN_ID" ] && [ -f "$report" ]; then
-              awk -F '|' '
-                function trim(text) { gsub(/^ +| +$/, "", text); return text }
-                /^- \*\*(Status|Test cases):/ { print; next }
-                /^\| #/ {
-                  for (i = 2; i < NF; i++) { column[trim($i)] = i }
-                  print ""
-                  print "| Test case | Status | Duration | Reason |"
-                  print "| --- | --- | --- | --- |"
-                  next
-                }
-                /^\| ---/ { next }
-                /^\|/ {
-                  reason = trim($(column["Reason"] ? column["Reason"] : NF))
-                  if (!column["Reason"]) { reason = "" }
-                  if (length(reason) > 160) { reason = substr(reason, 1, 160) "..." }
-                  print "| " trim($column["Test case"]) " | " trim($column["Status"]) " | " trim($column["Duration"]) " | " reason " |"
-                }' "$report"
-            else
-              echo "The test plan made no report."
-              grep '^Error: ' "$results/run-test-plan.log" 2> /dev/null | tail -n 1 | cut -c1-200 || true
-            fi
-          } > "$results/summary.md"
+            --test-plan-id "$UI_TEST_PLAN_ID"
 
       - name: Upload the UI test results
         id: upload
-        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
+        if: ${{ !cancelled() && github.ref_type != 'tag' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ui-test-results-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/ui-test-results/
-          if-no-files-found: warn
+          path: |
+            ~/Library/Caches/Qampanion/outputs/
+            ~/Library/Caches/Qampanion/logs/
+          if-no-files-found: ignore
           retention-days: 14
 
-      # The artifact link is known only after the upload. The same text goes to the job summary and to the PR comment.
-      - name: Publish the UI test result
+      # The report of Qampanion as it is. Only the last table column is cut: its links work only inside the artifact.
+      - name: Publish the UI test report
         id: publish
-        if: always() && env.RUN_UI_TESTS == 'true' && steps.ui.outcome != 'skipped'
-        timeout-minutes: 5
+        if: ${{ !cancelled() && github.ref_type != 'tag' }}
         env:
           ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
-          ARTIFACT_NAME: ui-test-results-${{ github.run_attempt }}
-          PLAN_ID: ${{ steps.ui.outputs.plan_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          set -euo pipefail
-          results="$RUNNER_TEMP/ui-test-results"
+          report="$HOME/Library/Caches/Qampanion/outputs/$UI_TEST_PLAN_ID/report.md"
+          delimiter="REPORT_$(uuidgen)"
           {
-            cat "$results/summary.md"
-            echo
-            if [ -n "$ARTIFACT_URL" ]; then
-              echo "Reports, screenshots and logs: [$ARTIFACT_NAME]($ARTIFACT_URL)."
-              echo "Download and unzip it, then open \`outputs/${PLAN_ID:-<test plan ID>}/report.html\` for the case reports."
+            if [ -f "$report" ]; then
+              sed -E 's/[^|]*\|$//' "$report"
             else
-              echo "The artifact was not uploaded."
+              echo "**The UI tests made no report.** Open the CI run to see the failed step."
             fi
-          } > "$results/publish.md"
-          cat "$results/publish.md" >> "$GITHUB_STEP_SUMMARY"
-          delimiter="COMMENT_$(uuidgen)"
-          {
-            echo "comment<<$delimiter"
-            cat "$results/publish.md"
-            echo "$delimiter"
-          } >> "$GITHUB_OUTPUT"
+            echo
+            echo "[CI run]($RUN_URL)${ARTIFACT_URL:+, [reports, screenshots and logs]($ARTIFACT_URL)}"
+          } > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          { echo "report<<$delimiter"; cat "$RUNNER_TEMP/report.md"; echo "$delimiter"; } >> "$GITHUB_OUTPUT"
 
-  # Needs the only write permission. It is skipped for pull requests from forks (read-only token) and on tags.
+  # A separate job, because the job that runs pull request code must not get a write token.
+  # It is skipped for pull requests from forks (read-only token) and on tags.
   # release.yml allows this permission in its ci job, or the release flow does not start.
   comment:
     name: comment
     needs: checks
     if: >-
-      always()
+      !cancelled()
       && github.event_name == 'pull_request'
       && github.event.pull_request.head.repo.full_name == github.repository
-      && needs.checks.outputs.ui_comment != ''
+      && needs.checks.outputs.ui_report != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       pull-requests: write
     steps:
+      # Not "gh pr comment --edit-last": the CLA bot writes its comment as the same user.
       - name: Write the UI test comment
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          UI_COMMENT: ${{ needs.checks.outputs.ui_comment }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          MARKER: "<!-- qampanion-ui-tests -->"
+          BODY: |
+            <!-- qampanion-ui-tests -->
+            ${{ needs.checks.outputs.ui_report }}
         run: |
-          set -euo pipefail
-          {
-            echo "$MARKER"
-            echo "$UI_COMMENT"
-            echo
-            echo "[Run and summary]($RUN_URL)"
-          } > "$RUNNER_TEMP/comment.md"
-          # shellcheck disable=SC2016  # $ENV belongs to jq
-          id="$(gh api --paginate "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
-            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith($ENV.MARKER))) | .id' \
-            | sed -n 1p)"
+          id="$(gh api "repos/$GH_REPO/issues/$PR_NUMBER/comments?per_page=100" --jq 'first(.[]
+            | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- qampanion-ui-tests -->")))
+            | .id)')"
           if [ -n "$id" ]; then
-            gh api --method PATCH "repos/$GH_REPO/issues/comments/$id" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+            gh api --method PATCH "repos/$GH_REPO/issues/comments/$id" -f body="$BODY" --silent
           else
-            gh api --method POST "repos/$GH_REPO/issues/$PR_NUMBER/comments" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null
+            gh pr comment "$PR_NUMBER" --body "$BODY"
           fi
