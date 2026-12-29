@@ -109,10 +109,13 @@ jobs:
       - name: Run the UI tests
         if: github.ref_type != 'tag'
         timeout-minutes: 20
+        # The setup script of the test plan opens this app.
+        env:
+          QAMPANION_UI_TEST_APP: ${{ runner.temp }}/DerivedData/Build/Products/Debug/Qampanion.app
         run: |
           qampanion run-test-plan \
             --project Qampanion.qpn \
-            --bundle "$RUNNER_TEMP/DerivedData/Build/Products/Debug/Qampanion.app" \
+            --bundle "$QAMPANION_UI_TEST_APP" \
             --device-id this-mac \
             --test-plan-id "$UI_TEST_PLAN_ID"
 
